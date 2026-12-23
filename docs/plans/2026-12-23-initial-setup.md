@@ -1,6 +1,6 @@
 # Plan: initial setup — Glimmer 1.5 on the Mac, controlled from the PC
 
-Status: **[in progress]** — Created 23/12/2026 — Phases 1 and 2 complete on 23/12/2026 (SSH key auth; Splash 1.9.1 serving Muse Glimmer 1.5 from the PC through the SSH tunnel); Phase 3 (baseline TTFT and decode measurements) is next.
+Status: **[in progress]** — Created 23/12/2026. Phases 1-4 complete on 23/12/2026 (SSH key auth, Splash 1.9.1 serving Muse Glimmer 1.5, baseline TTFT/decode, TTFT optimization). Phase 5 (tool calling and real tasks) is pending; Phase 6 is partially done (Inkling 2 Mini benchmarked on Splash, tool calling validated; vision and real coding tasks pending).
 
 ## Goal
 
@@ -97,11 +97,12 @@ Acceptance criteria:
 
 Thinking Machines' Apache 2.0 model (~26.4B total / ~3.4B active): strongest published screen grounding (ScreenSpot Pro 76.5) and MCP Atlas tool use (82.7), but well behind Glimmer in code/agent benchmarks (Terminal-Bench 4.1: 5.6 vs 34.9; DeepSWE 1.1: 48.2 vs 74.1). Runs after the Glimmer baseline exists; one model at a time.
 
-- [ ] Load `lmstudio-community/Inkling-2-Mini-MLX-4bit` (~17 GB) on Splash; try the Strata SQ-20 package (19.4 GB) only if the MLX build disappoints
-- [ ] Measure with the Phase 3 method: cold/warm TTFT, decode tok/s at 4k/32k, peak memory (expect ~31 GB at 400k context with 8-bit KV; MTPLX limits 48 GB Macs to ~434k)
-- [ ] Validate tool calling and vision/screen grounding (its strongest area)
-- [ ] Run the same 5-10 coding tasks from Phase 5 and record pass/fail + time
-- [ ] Document the outcome in `docs/models/inkling-2-mini.md` and `docs/models/comparison.md`; revisit ADR 0001 only if the role changes
+- [x] Load `lmstudio-community/Inkling-2-Mini-MLX-4bit` (17.29 GB) on Splash 1.9.1; 586,577-token context with int8 KV. The Strata SQ-20 package (19.4 GB) was not tried.
+- [x] Measure with the Phase 3 method: cold/warm TTFT, decode tok/s at 4k/11k/32k, peak memory (18.3-19.3 GB)
+- [x] Validate tool calling (`auto` and `required`, plus the tool-result loop) and record it in `agent-tool-calls.md`
+- [ ] Validate vision/screen grounding (its strongest area) with an image prompt
+- [ ] Run the same 5-10 coding tasks from Phase 5 and record pass/fail + time (Phase 5 is not done yet)
+- [x] Document the outcome in `docs/models/inkling-2-mini.md` and `docs/models/comparison.md`; revisit ADR 0001 only if the role changes
 
 Acceptance criteria:
 

@@ -15,7 +15,21 @@ After a restart with the persistent cache kept, the 10.4k agent prompt produced 
 
 oMLX 0.8.9 comparison (same prompt, `a8_prefill_enabled` on, DFlash2 block 8; `ttft-omlx.csv`): 51.5 s cold TTFT (10,466 tokens, ~203 tok/s prefill), 0.33–0.54 s warm, 58–85 tok/s decode. Splash is 2.3x faster at cold prefill and ~1.4x at decode on this Mac.
 
-## Planned result files
+## Inkling 2 Mini
+
+Measured on 2026-12-23 with the same Mac, flags and method (Splash 1.9.1, MLX 4-bit affine, Inkling's DFlash2 draft; `ttft-inkling.csv`):
+
+| Prompt | Prompt tokens | Cold TTFT | Warm TTFT | Decode tok/s | Peak memory |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Agent | 4,840 | 3.8 s | 0.13 s | 152–168 | 18.7 GB |
+| Agent | 11,092 | 8.9 s | 0.16 s | 115–145 | 18.3 GB |
+| Agent | 25,664 | 18.6 s | 0.42 s | 117 | 19.2 GB |
+
+The same 13,150-token target renders as 11,092 tokens with Inkling's tokenizer and 10,389 with Glimmer's, so compare prefill speed rather than seconds: ~1,250 tok/s vs ~470 tok/s, a ~2.5-3x gain. Decode is equal or better and peak memory is ~2 GB lower. The 25,664-token cold run reported 573 tok/s decode; that is an outlier of the short 256-token sample (the warm run gave 117 tok/s).
+
+Tool-calling notes live in `agent-tool-calls.md`.
+
+## Result files
 
 | File | What it records |
 | --- | --- |

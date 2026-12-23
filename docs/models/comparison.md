@@ -23,6 +23,8 @@ Community oMLX measurements (older engine versions, M4 Max with 40-core GPU):
 | Generation, 128k | 93-100 tok/s | 44-89 tok/s | 26-37 tok/s |
 | Prompt read | ~1,400 tok/s | ~400-1,200 tok/s | ~200-250 tok/s (oMLX 0.8.7); **532 tok/s on Splash 1.9.0** |
 
+Measured on our M4 Max with Splash 1.9.1 ([results](../benchmarks/results/README.md)): Inkling 2 Mini 4-bit prefills at ~1,250-1,380 tok/s (2.5-3x Glimmer's ~400-470 tok/s), decodes 115-168 tok/s and peaks at 18.3-19.3 GB; Glimmer decodes 85-115 tok/s and peaks at 20.5-21.0 GB.
+
 Glimmer numbers depend heavily on the engine and draft model: Splash 1.9.0 + DFlash2 on M4 Max 64 GB reached ~95 tok/s average generation (67 single-stream tuned), 532 tok/s prefill, 21.5 s TTFT for a 10.7k prompt; oMLX 0.8.7 + DFlash2 was 66 tok/s, 251 tok/s prefill, 43.3 s; without draft ~30 tok/s.
 
 ## Published code/agent benchmarks

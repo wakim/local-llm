@@ -21,3 +21,20 @@ Thinking Machines' open-weights model (Apache 2.0, released 2025-11-20 per notes
 ## Benchmarks
 
 Published comparisons are in [published benchmarks](../benchmarks/published.md). It wins ScreenSpot Pro (76.5 vs 72.6 Glimmer / 70.0 Qwen4) and has an MCP Atlas tool-use score of 82.7, but trails badly in Terminal-Bench 4.1 (5.6 vs 34.9) and DeepSWE 1.1 (48.2 vs 74.1).
+
+## Measured on our M4 Max 48 GB (2026-12-23)
+
+Splash 1.9.1, `lmstudio-community/Inkling-2-Mini-MLX-4bit` (MLX 4-bit affine) with its DFlash2 draft, flags `--reasoning-effort low --persistent-cache --idle-release off --max-memory 28G`, measured from the PC through the SSH tunnel with `scripts/bench_ttft.py`:
+
+| Prompt | Prompt tokens | Cold TTFT | Warm TTFT | Decode tok/s | Peak memory |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Agent | 4,840 | 3.8 s | 0.13 s | 152–168 | 18.7 GB |
+| Agent | 11,092 | 8.9 s | 0.16 s | 115–145 | 18.3 GB |
+| Agent | 25,664 | 18.6 s | 0.42 s | 117 | 19.2 GB |
+
+- The server reported a 586,577-token context with int8 KV cache; weights plus routed experts fit in ~18 GB, well inside the 28 GB cap.
+- Prefill is ~1,250-1,380 tok/s, about 2.5-3x faster than Muse Glimmer 1.5 on the same Mac (~400-470 tok/s); decode is equal or better and peak memory is ~2 GB lower.
+- Tool calling: structured `tool_calls` work with `tool_choice` `auto` and `required` (see [results/agent-tool-calls.md](../benchmarks/results/agent-tool-calls.md)).
+- Vision is enabled by the server (`vision: true`, text/image/pdf inputs) but screen grounding has not been tested yet, and neither have real coding tasks.
+
+Role so far: a strong candidate for vision/grounding and tool use, not yet for primary coding until the real-task comparison runs.
