@@ -1,6 +1,6 @@
 # Plan: initial setup — Glimmer 1.5 on the Mac, controlled from the PC
 
-Status: **[in progress]** — Created 23/12/2026 — Phase 1 (SSH access) complete on 23/12/2026 (macOS 26.7.2 on the M4 Max); Phase 2 (Splash + Glimmer install) is next and waits for confirmation before installing packages or downloading the ~19 GB model.
+Status: **[in progress]** — Created 23/12/2026 — Phases 1 and 2 complete on 23/12/2026 (SSH key auth; Splash 1.9.1 serving Muse Glimmer 1.5 from the PC through the SSH tunnel); Phase 3 (baseline TTFT and decode measurements) is next.
 
 ## Goal
 
@@ -43,12 +43,12 @@ Acceptance criteria:
 
 ### Phase 2 — Install Splash and Glimmer
 
-- [ ] Install Homebrew if missing; install `incoai/tap/splash` (>= 1.9.1)
-- [ ] Start `splash serve` with `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX`, `--reasoning-effort low`, `--persistent-cache`, `--idle-release off`, `--max-memory 28G`
-- [ ] Wait for model + DFlash2 draft download; confirm `Ready`
-- [ ] Open SSH tunnel `ssh -N -L 8000:127.0.0.1:8000 macbook`
-- [ ] Verify `GET /v1/models` and a chat completion from the PC
-- [ ] Check memory/thermal state and swap
+- [x] Install Homebrew if missing; install `incoai/tap/splash` (>= 1.9.1) — Homebrew 7.0.22, Splash 1.9.1
+- [x] Start `splash serve` with `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX`, `--reasoning-effort low`, `--persistent-cache`, `--idle-release off`, `--max-memory 28G`
+- [x] Wait for model + DFlash2 draft download; confirm `Ready` — context 1,036,177 tokens
+- [x] Open SSH tunnel `ssh -N -L 8000:127.0.0.1:8000 macbook`
+- [x] Verify `GET /v1/models` and a chat completion from the PC — chat answered in ~1.9 s (109 completion tokens, 73 reasoning) with prefix-cache reuse
+- [x] Check memory/thermal state and swap — swap 0 M used, memory pressure normal, thermal pressure Nominal
 
 Acceptance criteria:
 
