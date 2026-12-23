@@ -36,6 +36,8 @@ Upstream blockers (do not retry the engine until these are closed or a newer eng
 - [#11184](https://github.com/Niko1221/Strata/issues/11184) - fix: target the macOS deployment target in the Metal compile
 - [#11081](https://github.com/Niko1221/Strata/issues/11081) - fix: pass `-mmacosx-version-min` when compiling Metal shaders
 
+Installed on this Mac: Strata.app 0.2.40, terminal/control 0.1.92, Glimmer engine 0.1.91 (macos-arm64-metal). Re-checked the signed feed on 2026-12-23: it still ships `strata-glimmer-0.1.91-macos-arm64-metal` (the 0.1.92 in the feed is the Control, not the engine), so no engine with the fix exists yet. The PR branch only changes `engine/src/glimmer/CMakeLists.txt`; reusing it means rebuilding the engine, which needs full Xcode (the Command Line Tools here have no Metal compiler).
+
 Path to run it:
 
 1. CLI: `/Applications/Strata.app/Contents/Resources/control/bin/strata` (Strata.app 0.2.40+ bundles its own Python 3.12; no extra deps).
