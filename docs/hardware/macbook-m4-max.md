@@ -4,8 +4,8 @@
 
 - Apple M4 Max, 48 GB unified memory, 1 TB SSD
 - GPU: 40-core class (same GPU core count used by most 48 GB community benchmarks)
-- OS: macOS 26.4 or newer (meets Splash's M3+ and macOS 26.4+ requirement)
-- Exact macOS version to be confirmed with `sw_vers` once SSH is available
+- OS: macOS 26.7.2 (build 25G332), confirmed with `sw_vers` over SSH on 23/12/2026 (meets Splash's M3+ and macOS 26.4+ requirement)
+- Disk free: ~896 GB available on `/` (confirmed 23/12/2026)
 
 ## Role
 

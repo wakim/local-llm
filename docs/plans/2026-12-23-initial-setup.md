@@ -1,6 +1,6 @@
 # Plan: initial setup — Glimmer 1.5 on the Mac, controlled from the PC
 
-Status: **[in progress]** — Created 23/12/2026 — Documentation scaffold complete; waiting for Mac Remote Login to configure SSH.
+Status: **[in progress]** — Created 23/12/2026 — Phase 1 (SSH access) complete on 23/12/2026 (macOS 26.7.2 on the M4 Max); Phase 2 (Splash + Glimmer install) is next and waits for confirmation before installing packages or downloading the ~19 GB model.
 
 ## Goal
 
@@ -29,12 +29,12 @@ Run Muse Glimmer 1.5 30B on the MacBook M4 Max 48 GB with the fastest practical 
 
 ### Phase 1 — SSH access (PC -> Mac)
 
-- [ ] User enables System Settings > General > Sharing > Remote Login on the Mac, for their user
-- [ ] User sends `<MAC_USER>` and `<MAC_IP>` (never the password)
-- [ ] Agent creates a dedicated ed25519 key on the PC and shares the public key / authorization command
-- [ ] Authorize key on the Mac; add `Host macbook` to `~/.ssh/config`
-- [ ] Test `ssh macbook` (key-only) and collect facts: `sw_vers`, `uname -m`, `sysctl machdep.cpu.brand_string`, disk free, `brew --version`
-- [ ] Set Mac to stay awake on AC (`pmset -c sleep 0`), High Power mode
+- [x] User enables System Settings > General > Sharing > Remote Login on the Mac, for their user
+- [x] User sends `<MAC_USER>` and `<MAC_IP>` (never the password); the LAN IP was discovered from the PC by scanning for port 22
+- [x] Agent creates a dedicated ed25519 key on the PC (`~/.ssh/id_ed25519_macbook`) and shares the public key / authorization command
+- [x] Authorize key on the Mac; add `Host macbook` to `~/.ssh/config`
+- [x] Test `ssh macbook` (key-only) and collect facts: macOS 26.7.2 (25G332), arm64, Apple M4 Max, ~896 GB free on `/`, Homebrew not installed
+- [ ] Set Mac to stay awake on AC (`pmset -c sleep 0`), High Power mode (needs the user's `sudo` on the Mac)
 
 Acceptance criteria:
 
@@ -102,8 +102,9 @@ Acceptance criteria:
 
 ## Open questions
 
-- Exact macOS version on the Mac (expected 26.4+).
-- Is Homebrew already installed on the Mac? Is disk free >= 40 GB?
+- ~~Exact macOS version on the Mac~~ — resolved 23/12/2026: macOS 26.7.2 (25G332).
+- ~~Is Homebrew already installed on the Mac? Is disk free >= 40 GB?~~ — resolved 23/12/2026: Homebrew not installed; ~896 GB free.
+- The Mac's LAN IP is DHCP-assigned and changed during setup: reserve it on the router or use the Mac's `.local` hostname in `HostName` for a stable `Host macbook`.
 - Which client will use the API first: OpenCode on the PC, Claude Code, or curl/scripts?
 - Do we want to keep vision enabled or use `--language-only`?
 
