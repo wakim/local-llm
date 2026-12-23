@@ -1,0 +1,17 @@
+# Engine comparison
+
+| Engine | Platform / requirements | Glimmer 1.5 support | Speed on M4 Max / comparable chip | Best for | Risks / notes |
+| --- | --- | --- | --- | --- | --- |
+| **Splash 1.9.1+** | macOS 26.4+, Apple M3+ (official); M1/M2 fork | Yes (>= 1.9.0), DFlash2 auto, 1M context, vision | M4 Max 64 GB: ~95 tok/s, 532 tok/s prefill, 21.5 s TTFT for 10.7k (1.9.0) | Primary engine for Glimmer; fastest prefill/decode; coding agents | Validate tool_calls with official build; M1 fork issue #196; experimental INT8 prefill not confirmed on M4 |
+| **oMLX 0.8.9+** | macOS 15+, M1-M5, app or brew | Yes (MLX builds, DFlash2 via settings), Prefill Accelerator and A8 prefill | M4 Max: 66 tok/s / 251 prefill with 0.8.7 + DFlash2; 0.8.9 decode faster; A8 prefill +34-54% on M5 Max | Fallback if Splash tool calls fail; polished app + SSD cache; test A8 prefill for TTFT | Needs helper machine for Prefill Accelerator V2 (not our RTX 4050); Glimmer settings manual |
+| **Strata 0.2.39+** | macOS, MIT app, `.strata` packages | Likely via packages (not primary focus) | M5 Ultra 512k: 220 tok/s gen, 1m42 prefill; no M4 Max data | Qwen4/Inkling packages; LAN access + Tailscale | New bugfix, unmeasured on M4 Max; vendor quality claims |
+| **llama.cpp** | Any; `brew upgrade llama.cpp` | GGUF (`meta-models/...:Q4_K`), vision/video from build b13489 | M5 Ultra 512k: 113 tok/s, 4m26 prefill | Compatibility fallback | Slowest prefill/long context |
+| **MTPLX** | Mac fork | Inkling-focused | Claims 85 vs 58 tok/s on Inkling (author's own test) | Optional Inkling tuning | Self-reported; limits context per Mac (434k on 48 GB) |
+| **Splash M1 fork (paperniuk)** | M1/M2 | Glimmer MLX works | M1 Max: ~37.9 tok/s decode (issue report) | M1/M2 only | Structured tool_calls missing for Glimmer MLX per issue #196 |
+
+## Decision summary
+
+1. **Primary:** Splash 1.9.1 + Shiftedx Glimmer MLX + DFlash2, `--reasoning-effort low`, persistent cache, model kept loaded.
+2. **Optimize TTFT:** lean agent prompt/tools, prewarm prefix, test Splash INT8 prefill env flag, and benchmark oMLX 0.8.9 with `a8_prefill_enabled` head-to-head on the M4 Max.
+3. **Fallback:** oMLX 0.8.9 if tool calls or stability issues arise.
+4. **Long context / quick answers:** Qwen4-35B-A3B (oMLX/Strata), not Glimmer.

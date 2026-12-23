@@ -1,0 +1,116 @@
+# Plan: initial setup — Glimmer 1.5 on the Mac, controlled from the PC
+
+Status: **[in progress]** — Created 23/12/2026 — Documentation scaffold complete; waiting for Mac Remote Login to configure SSH.
+
+## Goal
+
+Run Muse Glimmer 1.5 30B on the MacBook M4 Max 48 GB with the fastest practical engine, control the Mac from the Windows PC over SSH, consume the API from this PC, and reduce the cold first-token latency (~20 s baseline on a 10.7k prompt) wherever possible.
+
+## Non-goals
+
+- Splitting or distributing a model across PC + Mac (not worthwhile with a 6 GB RTX 4050 Laptop).
+- Installing Mistral 5 Flash/Nano locally (server-class memory).
+- Running CI or GitHub Actions in this repo (documentation only for now).
+- Storing secrets, private keys, or real LAN IPs in this public repo.
+
+## Where
+
+- Local checkout: `C:\Users\wakim\Projects\local-llm`
+- Remote: `https://github.com/wakim/local-llm` (public)
+- Mac is the inference host; Windows PC is the SSH client and agent host.
+
+## Steps
+
+### Phase 0 — Documentation repository
+
+- [x] Research documentation (hardware, models, engines, benchmarks, guides, ADR, sources)
+- [ ] Commit and push to GitHub (`wakim/local-llm`, public)
+- [ ] Verify README links and no sensitive data
+
+### Phase 1 — SSH access (PC -> Mac)
+
+- [ ] User enables System Settings > General > Sharing > Remote Login on the Mac, for their user
+- [ ] User sends `<MAC_USER>` and `<MAC_IP>` (never the password)
+- [ ] Agent creates a dedicated ed25519 key on the PC and shares the public key / authorization command
+- [ ] Authorize key on the Mac; add `Host macbook` to `~/.ssh/config`
+- [ ] Test `ssh macbook` (key-only) and collect facts: `sw_vers`, `uname -m`, `sysctl machdep.cpu.brand_string`, disk free, `brew --version`
+- [ ] Set Mac to stay awake on AC (`pmset -c sleep 0`), High Power mode
+
+Acceptance criteria:
+
+- `ssh macbook "sw_vers"` works without a password from the PC.
+- Agent can run read-only commands on the Mac via SSH.
+
+### Phase 2 — Install Splash and Glimmer
+
+- [ ] Install Homebrew if missing; install `incoai/tap/splash` (>= 1.9.1)
+- [ ] Start `splash serve` with `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX`, `--reasoning-effort low`, `--persistent-cache`, `--idle-release off`, `--max-memory 28G`
+- [ ] Wait for model + DFlash2 draft download; confirm `Ready`
+- [ ] Open SSH tunnel `ssh -N -L 8000:127.0.0.1:8000 macbook`
+- [ ] Verify `GET /v1/models` and a chat completion from the PC
+- [ ] Check memory/thermal state and swap
+
+Acceptance criteria:
+
+- Chat completion works from the PC via tunnel.
+- Model runs within memory limits with no swap thrash.
+
+### Phase 3 — Baseline measurements
+
+- [ ] Cold TTFT on ~10.7k-token agent prompt, engine version and flags recorded
+- [ ] Warm TTFT (2nd/3rd turn same prefix)
+- [ ] Restart with persistent cache and measure cached TTFT
+- [ ] Decode tok/s at 4k/32k context
+- [ ] Peak memory
+- [ ] Save to `docs/benchmarks/results/ttft-splash.csv`
+
+Acceptance criteria:
+
+- Baseline CSV committed; numbers reproducible with the documented method.
+
+### Phase 4 — TTFT optimization
+
+- [ ] Add a prewarm step/script that warms the system prompt + tools prefix after start
+- [ ] Measure lean-prompt variant (4-6k tokens vs 10.7k)
+- [ ] Test Splash experimental `SPLASH_GLIMMER_INT8_PREFILL=1` + `--activations auto` if supported; compare TTFT and output quality
+- [ ] Benchmark oMLX 0.8.9 with `a8_prefill_enabled` on the same prompt (prefill/decode) as alternative
+- [ ] Decide final engine/flags; update ADR 0001
+
+Acceptance criteria:
+
+- Cold/warm TTFT documented for each tested config.
+- Chosen config has measured improvement and acceptable quality.
+
+### Phase 5 — Tool-calling validation and adoption
+
+- [ ] Verify structured `tool_calls` on official Splash (auto and required)
+- [ ] If failing, evaluate oMLX 0.8.9 with same weights; record result
+- [ ] Run 5-10 real coding tasks (or Core-19 later) and record pass/fail + time
+- [ ] Document final config and how OpenCode/agent on the PC points to `http://127.0.0.1:8000/v1`
+
+Acceptance criteria:
+
+- An agent on the PC successfully uses the Mac endpoint for a real task.
+- Results and final decision are committed.
+
+## Rules
+
+- Never commit keys, tokens, `.dev.vars`, or real IPs; public repo.
+- Confirm with the user before installing packages, downloading large files (~19 GB), deleting files, or changing system settings on the Mac.
+- `sudo` commands (e.g., `pmset`, `sysctl`) are run by the user in a local Terminal on the Mac, not by the agent.
+- One model at a time; keep Mac on AC power while serving.
+
+## Open questions
+
+- Exact macOS version on the Mac (expected 26.4+).
+- Is Homebrew already installed on the Mac? Is disk free >= 40 GB?
+- Which client will use the API first: OpenCode on the PC, Claude Code, or curl/scripts?
+- Do we want to keep vision enabled or use `--language-only`?
+
+## References
+
+- [SSH access guide](../guides/ssh-access.md)
+- [Install Glimmer runbook](../guides/install-glimmer.md)
+- [TTFT optimization](../guides/optimize-ttft.md)
+- [Benchmark method](../guides/benchmarks.md)
+- [ADR 0001 — Splash for Glimmer](../decisions/0001-splash-for-glimmer.md)
