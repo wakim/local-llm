@@ -24,15 +24,15 @@ Mac inference engine and structured package ecosystem by `Niko1221`: https://git
 - Strata's quality claims (e.g., Qwen4 Balanced picks same token as original 96.8%, Inkling SQ-20 lossless) are vendor measurements on their own tests and not directly comparable to ISTA's numbers.
 - The recommendation to default to ISTA in Strata's MODELS.md is written for Qwen3.8-Flash-Next, a larger model.
 
-## Glimmer 1.5 on Strata (pending, noted 2026-12-23)
+## Glimmer 1.5 on Strata (noted 2026-12-23)
 
-As of 2026-12-23 there is **no official `strata-engine` package for Muse Glimmer 1.5**. Only community packages exist: `alesha-pro/Muse-Glimmer-1.5-30B-Uncensored-Strata` (different, uncensored weights) and `Xylolabs/Muse-Glimmer-1.5-30B-Strata-tt-model`. Do not benchmark those as if they were the Shiftedx weights; official packages currently cover Qwen4-35B-A3B, Inkling 2 Mini, Hy4-Flash and NemoChonk.
+Glimmer runs on Strata from **GGUF**, not from a `.strata` package: the Strata README lists ISTA-DASLab GSQ-RCO (recommended: IQ2_XS 10.99, IQ2_S 11.81, IQ3_XXS 12.63, IQ3_S 13.44 GB), Unsloth (UD-Q4_K_XL 14.61 GB, NVFP4 15.24 GB, ...), and Meta INT4-Q4_K (14.61 GB), with built-in sidecars DFlash-2 drafter (1.88 GB) and Vision mmproj (Q8_0 2.06 GB / BF16 3.85 GB). There is no official `strata-engine` `.strata` package for Glimmer as of 2026-12-23; the community `alesha-pro/...-Uncensored-Strata` and `Xylolabs/...-tt-model` repos use different weights, so do not benchmark them as the Shiftedx model.
 
-When an official Glimmer package appears (watch https://huggingface.co/strata-engine):
+Path to run it:
 
-1. The Strata.app 0.2.40+ bundle ships the terminal CLI: `/Applications/Strata.app/Contents/Resources/control/bin/strata` (own Python, no extra deps).
-2. `strata update` fetches the darwin-arm64 engine from the signed feed; `strata scan <package>` says what a downloaded `.strata` file is; `strata downloads add` fetches the missing files.
-3. Serve headless: `strata launch --model-path <pkg> --no-tui --port 8000 --access local` (effort low, one model at a time; stop Splash first).
+1. CLI: `/Applications/Strata.app/Contents/Resources/control/bin/strata` (Strata.app 0.2.40+ bundles its own Python 3.12; no extra deps).
+2. `strata update` fetches the engine from the signed feed (macos-arm64-metal 0.1.91, ~4 MB).
+3. Download the GGUFs from Hugging Face into one folder, `strata scan <folder>` to see what it recognizes, then `strata launch --model-path <gguf> --no-tui --port 8000 --access local` (stop Splash first, one model at a time).
 4. Benchmark with the same ~10.7k prompt and `scripts/bench_ttft.py`, save `docs/benchmarks/results/ttft-strata.csv`, and compare with the Splash 1.9.1 baseline.
 
 ## Config recommendations from the research session
