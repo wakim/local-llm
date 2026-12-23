@@ -15,6 +15,13 @@ Method: one `tools` entry (`get_weather`, a JSON schema with `city` required and
 
 Verdict: structured `tool_calls` work in both modes, the arguments are valid JSON matching the schema, and `auto` only calls a tool when the prompt needs one.
 
-## Splash 1.9.1 + Muse Glimmer 1.5 (pending)
+## Splash 1.9.1 + Muse Glimmer 1.5 (2026-12-23)
 
-Not yet validated (Phase 5 of the plan).
+| Case | Result |
+| --- | --- |
+| `tool_choice: auto`, weather question | `finish_reason=tool_calls`, one call: `get_weather({"city":"Sao Paulo","units":"metric"})`, with a short content preamble |
+| `tool_choice: required`, same question | `finish_reason=tool_calls`, same structured call |
+| Tool result fed back | final answer `The weather in Sao Paulo is 24 °C and partly cloudy.`, `finish_reason=stop` |
+| `tool_choice: auto`, "Say hello in one word" | `finish_reason=stop`, no `tool_calls`, content `Hello` |
+
+Verdict: structured `tool_calls` work in both modes, the arguments are valid JSON matching the schema, and `auto` only calls a tool when the prompt needs one.

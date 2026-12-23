@@ -83,8 +83,8 @@ Acceptance criteria:
 
 ### Phase 5 — Tool-calling validation and adoption
 
-- [ ] Verify structured `tool_calls` on official Splash (auto and required)
-- [ ] If failing, evaluate oMLX 0.8.9 with same weights; record result
+- [x] Verify structured `tool_calls` on official Splash (auto and required) — Glimmer 1.5 and Inkling 2 Mini both pass (see `docs/benchmarks/results/agent-tool-calls.md`)
+- [x] If failing, evaluate oMLX 0.8.9 with same weights; record result — not needed, Splash passed
 - [ ] Run 5-10 real coding tasks (or Core-19 later) and record pass/fail + time
 - [ ] Document final config and how OpenCode/agent on the PC points to `http://127.0.0.1:8000/v1`
 
