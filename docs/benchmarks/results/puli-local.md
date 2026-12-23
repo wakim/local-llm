@@ -17,6 +17,11 @@ Measured on 2026-12-23 on the MacBook Pro 16" (M4 Max, 48 GB, macOS 26.7.2) with
 | 2 | "Explain in a few paragraphs how ternary quantization works..." | low | 69 | 575 | 0.7 s | 47 tok/s | 9.5 GB | 19.2 s |
 | 3 | 4.1k-token file prompt (inference notes + question) | low | 4,138 | 169 | 16.4 s | 45 tok/s | 10.5 GB | 26.5 s |
 | 4 | "List three differences between prefill and decode..." | high | 69 | 372 | 0.7 s | 47 tok/s | 9.5 GB | 15.0 s |
+| 5 | "Why does a Python dict lookup run in O(1)?" | low | 76 | 116 | 0.7 s | 47 tok/s | 9.5 GB | - |
+| 6 | same question | high | 76 | 200 | 0.7 s | 47 tok/s | 9.5 GB | - (no answer: hit the limit while thinking) |
+| 7 | same question | high | 76 | 293 | 0.7 s | 47 tok/s | 9.5 GB | 19.4 s |
+
+Runs 5 and 6 were made in one SSH call that took 26.7 s in total (two model loads); the wall time per run is therefore not listed.
 
 ## Observations
 
@@ -25,8 +30,14 @@ Measured on 2026-12-23 on the MacBook Pro 16" (M4 Max, 48 GB, macOS 26.7.2) with
 - Quality spot checks only: answers were correct and well formed on these prompts (the ice-floats answer was right). No tool-calling test here - the MLX runner has no tools flag; that needs `chat.py` or the vLLM route with the ATEM chat template.
 - The Windows PC was not tried: the RTX 4050 Laptop has 6 GB VRAM, less than the ~7 GB packed weights plus KV cache, and the packed CUDA runner needs Triton and a Transformers release with Muse Glimmer 1.5 support.
 
+## Splash
+
+Splash cannot serve Puli. The weights use the packed ternary format `glimmer-ternary-v2`, which only the repository loaders (`puli_mlx.py`, `chat.py`) read; the only way to feed a conventional MLX engine would be `unpack.py` to 16 bits (~56 GB), which does not fit in the Mac's 48 GB. There is no engine-side speedup to chase here. The available optimizations are the DFlash 2 draft, shorter prompts, a lower `--strength` and a smaller `--max-tokens`.
+
+`--strength high` thinks first and the thinking counts toward `--max-tokens`: with 200 it produced no answer, with 700 it answered after 293 output tokens. Use 600+ for `high`. Its answer was more precise (it named collision resolution) than `low`'s, which was correct but simpler.
+
 ## Next steps
 
-- Try `--draft` (DFlash 2, separate 5.5 GB download) to reproduce the 66 tok/s claim.
+- Try `--draft` (DFlash 2, separate 5.5 GB download, pending user confirmation) on short and 6k+ prompts to reproduce the card's crossover (66 tok/s short, slower after 6k tokens).
 - Validate tool calls through the vLLM unpack route (`unpack.py` + `vllm serve`).
 - Run the same prompts through Glimmer 1.5 on Splash for a side-by-side quality comparison.
