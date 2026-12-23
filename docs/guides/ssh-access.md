@@ -66,6 +66,21 @@ Placeholders used in this public doc: `<MAC_USER>` (macOS account), `<MAC_IP>` (
   Then on the PC, `http://127.0.0.1:8000` (OpenAI-compatible API) reaches the Mac. Coding agents/OpenCode on the PC use `baseURL = http://127.0.0.1:8000/v1`.
 - **Run long jobs with tmux or nohup** on the Mac so an SSH drop doesn't kill the server. `splash serve` prints `Ready`; keep the terminal/session open. oMLX can also run as a background service (`omlx start`).
 
+### When the Mac's IP changes
+
+The LAN address is DHCP-assigned, so `HostName` can go stale. Two defenses:
+
+- Use the Bonjour name as `HostName` (e.g. `My-Mac.local`): it follows the Mac across IP changes on the same LAN.
+- Or run the rediscovery script, which scans the subnet for port 22, checks each candidate with the `User`/`IdentityFile` already in your alias block, and rewrites `HostName` (keeping a `config.bak` backup):
+
+  ~~~powershell
+  ./scripts/find-mac.ps1                              # try the alias first, then scan
+  ./scripts/find-mac.ps1 -SkipMdns                    # scan right away
+  ./scripts/find-mac.ps1 -Subnet 192.168.1 -TimeoutMs 1500
+  ~~~
+
+  It stores nothing of its own (no addresses, users or keys), so it is safe to share.
+
 ## 4. How the OpenCode agent on the PC uses this
 
 Once `macbook` is in `~/.ssh/config`, the agent can run commands directly through the PC shell, for example:
