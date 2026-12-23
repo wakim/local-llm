@@ -57,12 +57,12 @@ Acceptance criteria:
 
 ### Phase 3 — Baseline measurements
 
-- [ ] Cold TTFT on ~10.7k-token agent prompt, engine version and flags recorded
-- [ ] Warm TTFT (2nd/3rd turn same prefix)
-- [ ] Restart with persistent cache and measure cached TTFT
-- [ ] Decode tok/s at 4k/32k context
-- [ ] Peak memory
-- [ ] Save to `docs/benchmarks/results/ttft-splash.csv`
+- [x] Cold TTFT on ~10.7k-token agent prompt, engine version and flags recorded — 22.2 s for 10,389 prompt tokens
+- [x] Warm TTFT (2nd/3rd turn same prefix) — 0.24 s
+- [x] Restart with persistent cache and measure cached TTFT — 0.29–0.44 s
+- [x] Decode tok/s at 4k/32k context — 115 tok/s at 4.7k, 91–99 tok/s at 29.3k
+- [x] Peak memory — 20.4–21.0 GB
+- [x] Save to `docs/benchmarks/results/ttft-splash.csv`
 
 Acceptance criteria:
 
