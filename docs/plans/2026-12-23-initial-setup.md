@@ -93,6 +93,21 @@ Acceptance criteria:
 - An agent on the PC successfully uses the Mac endpoint for a real task.
 - Results and final decision are committed.
 
+### Phase 6 (optional) — Explore Inkling 2 Mini
+
+Thinking Machines' Apache 2.0 model (~26.4B total / ~3.4B active): strongest published screen grounding (ScreenSpot Pro 76.5) and MCP Atlas tool use (82.7), but well behind Glimmer in code/agent benchmarks (Terminal-Bench 4.1: 5.6 vs 34.9; DeepSWE 1.1: 48.2 vs 74.1). Runs after the Glimmer baseline exists; one model at a time.
+
+- [ ] Load `lmstudio-community/Inkling-2-Mini-MLX-4bit` (~17 GB) on Splash; try the Strata SQ-20 package (19.4 GB) only if the MLX build disappoints
+- [ ] Measure with the Phase 3 method: cold/warm TTFT, decode tok/s at 4k/32k, peak memory (expect ~31 GB at 400k context with 8-bit KV; MTPLX limits 48 GB Macs to ~434k)
+- [ ] Validate tool calling and vision/screen grounding (its strongest area)
+- [ ] Run the same 5-10 coding tasks from Phase 5 and record pass/fail + time
+- [ ] Document the outcome in `docs/models/inkling-2-mini.md` and `docs/models/comparison.md`; revisit ADR 0001 only if the role changes
+
+Acceptance criteria:
+
+- Measured numbers for Inkling 2 Mini on this M4 Max saved under `docs/benchmarks/results/` (or a documented decision not to pursue it).
+- A clear role decision: primary, secondary (vision/grounding), or rejected.
+
 ## Rules
 
 - Never commit keys, tokens, `.dev.vars`, or real IPs; public repo.
