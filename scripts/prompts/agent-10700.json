@@ -1,0 +1,203 @@
+{
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a coding agent operating a workspace through tools. Follow the rules below strictly.\n\n[0000] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0001] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0002] Draft rows are verified against the target model before any of them is committed to the output.\n[0003] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0004] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0005] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0006] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0007] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0008] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0009] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0010] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0011] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0012] Draft rows are verified against the target model before any of them is committed to the output.\n[0013] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0014] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0015] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0016] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0017] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0018] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0019] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0020] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0021] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0022] Draft rows are verified against the target model before any of them is committed to the output.\n[0023] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0024] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0025] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0026] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0027] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0028] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0029] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0030] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0031] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0032] Draft rows are verified against the target model before any of them is committed to the output.\n[0033] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0034] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0035] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0036] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0037] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0038] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0039] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0040] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0041] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0042] Draft rows are verified against the target model before any of them is committed to the output.\n[0043] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0044] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0045] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0046] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0047] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0048] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0049] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0050] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0051] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0052] Draft rows are verified against the target model before any of them is committed to the output.\n[0053] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0054] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0055] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0056] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0057] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0058] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0059] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0060] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0061] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0062] Draft rows are verified against the target model before any of them is committed to the output.\n[0063] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0064] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0065] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0066] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0067] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0068] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0069] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0070] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0071] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0072] Draft rows are verified against the target model before any of them is committed to the output.\n[0073] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0074] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0075] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0076] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0077] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0078] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0079] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0080] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0081] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0082] Draft rows are verified against the target model before any of them is committed to the output.\n[0083] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0084] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0085] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0086] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0087] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0088] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0089] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0090] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0091] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0092] Draft rows are verified against the target model before any of them is committed to the output.\n[0093] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0094] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0095] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0096] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0097] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0098] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0099] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0100] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0101] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0102] Draft rows are verified against the target model before any of them is committed to the output.\n[0103] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0104] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0105] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0106] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0107] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0108] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0109] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0110] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0111] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0112] Draft rows are verified against the target model before any of them is committed to the output.\n[0113] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0114] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0115] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0116] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0117] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0118] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0119] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0120] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0121] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0122] Draft rows are verified against the target model before any of them is committed to the output.\n[0123] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0124] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0125] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0126] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0127] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0128] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0129] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0130] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0131] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0132] Draft rows are verified against the target model before any of them is committed to the output.\n[0133] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0134] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0135] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0136] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0137] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0138] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0139] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0140] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0141] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0142] Draft rows are verified against the target model before any of them is committed to the output.\n[0143] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0144] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0145] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0146] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0147] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0148] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0149] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0150] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight."
+  },
+  {
+   "role": "user",
+   "content": "Repository context:\n[0000] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0001] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0002] Draft rows are verified against the target model before any of them is committed to the output.\n[0003] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0004] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0005] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0006] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0007] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0008] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0009] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0010] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0011] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0012] Draft rows are verified against the target model before any of them is committed to the output.\n[0013] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0014] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0015] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0016] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0017] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0018] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0019] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0020] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0021] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0022] Draft rows are verified against the target model before any of them is committed to the output.\n[0023] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0024] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0025] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0026] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0027] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0028] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0029] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0030] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0031] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0032] Draft rows are verified against the target model before any of them is committed to the output.\n[0033] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0034] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0035] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0036] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0037] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0038] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0039] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0040] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0041] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0042] Draft rows are verified against the target model before any of them is committed to the output.\n[0043] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0044] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0045] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0046] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0047] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0048] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0049] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0050] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0051] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0052] Draft rows are verified against the target model before any of them is committed to the output.\n[0053] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0054] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0055] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0056] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0057] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0058] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0059] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0060] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0061] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0062] Draft rows are verified against the target model before any of them is committed to the output.\n[0063] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0064] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0065] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0066] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0067] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0068] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0069] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0070] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0071] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0072] Draft rows are verified against the target model before any of them is committed to the output.\n[0073] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0074] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0075] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0076] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0077] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0078] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0079] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0080] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0081] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0082] Draft rows are verified against the target model before any of them is committed to the output.\n[0083] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0084] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0085] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0086] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0087] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0088] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0089] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0090] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0091] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0092] Draft rows are verified against the target model before any of them is committed to the output.\n[0093] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0094] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0095] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0096] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0097] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0098] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0099] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0100] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0101] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0102] Draft rows are verified against the target model before any of them is committed to the output.\n[0103] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0104] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0105] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0106] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0107] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0108] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0109] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0110] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0111] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0112] Draft rows are verified against the target model before any of them is committed to the output.\n[0113] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0114] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0115] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0116] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0117] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0118] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0119] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0120] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0121] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0122] Draft rows are verified against the target model before any of them is committed to the output.\n[0123] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0124] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0125] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0126] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0127] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0128] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0129] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0130] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0131] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0132] Draft rows are verified against the target model before any of them is committed to the output.\n[0133] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0134] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0135] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0136] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0137] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0138] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0139] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0140] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n[0141] Every request is admitted only after the scheduler reserves its worst-case memory, so a long prompt cannot starve a short one.\n[0142] Draft rows are verified against the target model before any of them is committed to the output.\n[0143] Prefix reuse is tracked at block granularity; a cached block is served from disk when memory no longer holds it.\n[0144] Tool schemas are rendered into the system prompt by the chat template, which changes the prefix whenever a tool changes.\n[0145] A sliding window model keeps only the last N attention entries of each layer, so its cache grows slower than the context.\n[0146] Speculative decoding pays off while acceptance stays above the cost of verifying the extra rows.\n[0147] The server reports thermal pressure and memory pressure in /status, which makes throttling visible to clients.\n[0148] Long prefill is split into chunks so that decoding requests keep their token cadence beside it.\n[0149] Persistent caches survive restarts and turn a cold first token into a warm one.\n[0150] The engine keeps the KV cache in fixed-size blocks and evicts the least recently used block when the budget is tight.\n\nTask: find why the tests fail after the cache change and propose a minimal patch."
+  }
+ ],
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "read_file",
+    "description": "Read a text file from the workspace.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Path relative to the workspace root."
+      },
+      "start_line": {
+       "type": "integer"
+      },
+      "end_line": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "path",
+      "start_line",
+      "end_line"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "write_file",
+    "description": "Create or overwrite a file with the given content.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      },
+      "content": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "edit_file",
+    "description": "Replace an exact string in a file.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      },
+      "old_string": {
+       "type": "string"
+      },
+      "new_string": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "old_string",
+      "new_string"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "list_dir",
+    "description": "List the entries of a directory.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      },
+      "recursive": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "path",
+      "recursive"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "run_command",
+    "description": "Run a shell command and return stdout, stderr and the exit code.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "command": {
+       "type": "string"
+      },
+      "timeout_s": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "command",
+      "timeout_s"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "search_text",
+    "description": "Search the workspace for a regular expression.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "pattern": {
+       "type": "string"
+      },
+      "glob": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "pattern",
+      "glob"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_url",
+    "description": "Fetch an http(s) URL and return the body as text.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string"
+      },
+      "max_bytes": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "url",
+      "max_bytes"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_weather",
+    "description": "Return the current weather for a city.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "units": {
+       "type": "string",
+       "enum": [
+        "metric",
+        "imperial"
+       ]
+      }
+     },
+     "required": [
+      "city",
+      "units"
+     ]
+    }
+   }
+  }
+ ]
+}

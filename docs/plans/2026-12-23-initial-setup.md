@@ -72,7 +72,7 @@ Acceptance criteria:
 
 - [x] Add a prewarm step/script that warms the system prompt + tools prefix after start — `scripts/prewarm.py`; the first real request after prewarm came in at 0.281 s instead of 22.2 s
 - [x] Measure lean-prompt variant (4-6k tokens vs 10.7k) — 4,749 tokens: 11.8 s cold; 1,133 tokens: 2.5 s (vs 22.2 s at 10,389)
-- [x] Test Splash experimental `SPLASH_GLIMMER_INT8_PREFILL=1` + `--activations auto` if supported; compare TTFT and output quality — no gain: 22.6 s cold vs 22.2 s baseline; the env var does not change the M4 runtime precision (activations stay bf16)
+- [x] Test Splash experimental `SPLASH_GLIMMER_INT8_PREFILL=1` + `--activations auto` if supported; compare TTFT and output quality — no gain: 22.6 s cold vs 22.2 s baseline; the env var does not change the M4 runtime precision, and `--activations auto` also resolves to bf16 throughout on this GPU
 - [ ] Benchmark oMLX 0.8.9 with `a8_prefill_enabled` on the same prompt (prefill/decode) as alternative
 - [ ] Decide final engine/flags; update ADR 0001
 
