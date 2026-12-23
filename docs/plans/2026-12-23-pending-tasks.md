@@ -13,7 +13,7 @@ Status values: `todo`, `waiting-user` (needs the user at the Mac or router), `bl
 | T03 | Vision/screen-grounding smoke test for Inkling 2 Mini | agent | todo | [#4](https://github.com/wakim/local-llm/issues/4) | Needs an image prompt; the server reports text/image/pdf inputs |
 | T04 | Run the model-validation suite: hard gates first, then ToolCall-15, coding-agent-bench and local-agent-evals | agent | todo | [#5](https://github.com/wakim/local-llm/issues/5) | The suite is documented but has never run; needs a clean commit and the Mac serving one model |
 | T05 | Compare Puli and Glimmer on the same prompts for answer quality | agent | todo | [#6](https://github.com/wakim/local-llm/issues/6) | Needs Splash up for Glimmer and the MLX runner for Puli |
-| T06 | Set the Mac to stay awake on AC and High Power mode (`pmset -c sleep 0`) | user | waiting-user | [#7](https://github.com/wakim/local-llm/issues/7) | Needs `sudo` on the Mac |
+| T06 | Set the Mac to stay awake on AC and High Power mode (`pmset -c sleep 0`) | user | done | [#7](https://github.com/wakim/local-llm/issues/7) | Done 2026-12-23, confirmed by the user |
 | T07 | Verify and run the skyfall backlog cards (SKY-001 to SKY-006) | agent | blocked | [#8](https://github.com/wakim/local-llm/issues/8) | Needs a macOS 27+ / Swift 6.4+ toolchain; the Mac has macOS 26.7.2 and Swift 6.3.3 |
 
 ## Done recently
