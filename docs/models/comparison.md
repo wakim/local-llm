@@ -47,6 +47,7 @@ The benchmark ranking and caveats are detailed in [published benchmarks](../benc
 
 ## Other December 2026 releases (not local candidates)
 
+- **GLM-5.4 Uncensored GSQ-RCO IQ1_M** (AtomicChat, Dec 23): 743B text-only MoE abliterated at IQ1_M, 185 GB across 5 GGUF shards, 1M context. Needs llama.cpp GLM Loop support (PR #35707); does not fit 48 GB RAM, only SSD offload. Tracked as T08 ([model card](glm-5.4-uncensored.md)).
 - **Mistral 5 Flash / Nano** (Dec 17): Flash 422B/24B active, 1M context, API pricing ~$0.21/$0.60 per 1M tokens; Nano 95B/7B active. Both need server-class memory locally.
 - **MedGemma 2** (Google, Dec 2026): medical focus, 26B / ~4B active and E4B variant.
 - **Gemini Helium** (Google, Dec 18): closed, efficiency/high-volume focus, not named Flash.

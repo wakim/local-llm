@@ -15,6 +15,7 @@ Status values: `todo`, `waiting-user` (needs the user at the Mac or router), `bl
 | T05 | Compare Puli and Glimmer on the same prompts for answer quality | agent | todo | [#6](https://github.com/wakim/local-llm/issues/6) | Needs Splash up for Glimmer and the MLX runner for Puli |
 | T06 | Set the Mac to stay awake on AC and High Power mode (`pmset -c sleep 0`) | user | done | [#7](https://github.com/wakim/local-llm/issues/7) | Done 2026-12-23, confirmed by the user |
 | T07 | Verify and run the skyfall backlog cards (SKY-001 to SKY-006) | agent | blocked | [#8](https://github.com/wakim/local-llm/issues/8) | macOS 27.3.1 is in place (23/12/2026); still needs a Swift 6.4+ toolchain, to confirm after the update |
+| T08 | Evaluate GLM-5.4 Uncensored GSQ-RCO IQ1_M (AtomicChat, 185 GB) on the Mac | agent | todo | [#9](https://github.com/wakim/local-llm/issues/9) | [Model card](../models/glm-5.4-uncensored.md); 743B text-only MoE, 185 GB across 5 GGUF shards. Blocked on llama.cpp GLM Loop support (PR #35707) or Atomic Chat support; needs heavy SSD offload on the 48 GB Mac and upstream has only verified 8x 40 GB A100s |
 
 ## Done recently
 
