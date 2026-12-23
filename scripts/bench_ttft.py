@@ -128,6 +128,8 @@ def main():
     ap.add_argument("--notes", default="")
     ap.add_argument("--csv", default="")
     ap.add_argument("--save-prompts", action="store_true")
+    ap.add_argument("--quant", default="MLX 4-bit QAD INT4")
+    ap.add_argument("--draft", default="DFlash2")
     ap.add_argument("--engine", default="splash")
     ap.add_argument("--engine-version", default="1.9.1")
     ap.add_argument("--flags", default="--reasoning-effort low --persistent-cache --idle-release off --max-memory 28G")
@@ -169,8 +171,8 @@ def main():
             "engine": args.engine,
             "engine_version": args.engine_version,
             "model": args.model,
-            "quant": "MLX 4-bit QAD INT4",
-            "draft": "DFlash2",
+            "quant": args.quant,
+            "draft": args.draft,
             "flags": args.flags,
             "prompt_tokens": prompt_tokens,
             "run_kind": f"{args.kind}-{args.target_tokens}",
