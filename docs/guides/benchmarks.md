@@ -25,14 +25,14 @@ From the research session:
 | Benchmark | What | Effort | Keep? |
 | --- | --- | --- | --- |
 | ToolCall-15 | Basic tool calling | Low | Screening |
-| Terminal-Bench-Local Core-19 | Code + terminal pass/fail tasks | ~10h per model or more | Main benchmark |
+| Terminal-Bench-Local Core-19 | Code + terminal pass/fail tasks | ~10h per model or more | Out of scope this round |
 | Own 5-10 real tasks | Real repo tasks with tests | Medium | Most important |
 | HARD-3 | Consistency on 3 repeated tasks | Low | Tie-breaker |
 | Aider Polyglot | Multi-language edits | Medium (225 tasks) | Optional (2024 data) |
 | BFCL v4 | Function calling | Medium | Optional (~20% eval error audit) |
 | tau2-bench | Tools in user conversation | High | Skip (needs user-simulator model) |
 
-Scoring suggestion: **50% own tasks solved + 30% Core-19 + 20% time per solved task**. With 20 tasks, 1-2 points difference is a tie -> pick the faster one. Same agent, 128k context, same time limit, recommended temperature per model, reasoning `high` for all models while comparing. Benchmarks need Linux + Docker: ideally run on the PC (WSL2 + Docker) with the model served by the Mac.
+Current scoring and tool choices are in [model-validation.md](model-validation.md): hard gates first, then **50% own tasks solved + 30% deterministic suites + 20% time per solved task**. With 20 tasks, 1-2 points difference is a tie -> pick the faster one. Same agent, 128k context, same time limit, recommended temperature per model, reasoning `high` for all models while comparing. **All tests and benchmarks run on the Mac, never on the Windows PC**; the PC is only the SSH control plane. Serve one model at a time locally on the Mac.
 
 ## Record format
 

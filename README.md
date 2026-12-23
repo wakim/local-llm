@@ -46,10 +46,11 @@ Run **Muse Glimmer 1.5 30B** on the MacBook (primary inference server), control 
 - **Fallback engine:** [oMLX](docs/engines/omlx.md) 0.8.9+ (also test `a8_prefill_enabled` for faster prefill)
 - **Access from PC:** SSH key authentication; forward the Mac's API port over SSH (`ssh -N -L 8000:127.0.0.1:8000 macbook`) so the Mac never exposes the API directly to the LAN
 
-Start here: [Initial setup plan](docs/plans/2026-12-23-initial-setup.md) and [Install Glimmer runbook](docs/guides/install-glimmer.md).
+Start here: [Initial setup plan](docs/plans/2026-12-23-initial-setup.md) and [Install Glimmer runbook](docs/guides/install-glimmer.md). Model validation criteria: [docs/guides/model-validation.md](docs/guides/model-validation.md).
 
 ## Notes
 
 - All repository documentation is written in English on purpose.
+- All tests and benchmarks in this repository run on the Mac, never on the Windows PC; the PC is only the SSH control plane.
 - Estimates and community numbers are labelled as such; only measurements saved under `docs/benchmarks/results/` are from this hardware.
 - No secrets, private keys, or real LAN IPs belong in this public repository. SSH examples use the alias `macbook` and placeholders such as `<MAC_USER>` and `<MAC_IP>`.

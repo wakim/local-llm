@@ -66,11 +66,11 @@ Prefill / TTFT estimates and measurements:
 
 | Benchmark | What it measures | Effort | Recommendation |
 | --- | --- | --- | --- |
-| **Terminal-Bench-Local Core-19** (successor to Mini-20) | Code + terminal, pass/fail tests | ~10 h per model or more | Main benchmark |
+| **Terminal-Bench-Local Core-19** (successor to Mini-20) | Code + terminal, pass/fail tests | ~10 h per model or more | Out of scope this round |
 | **HARD-3** | Consistency on 3 repeated tasks | Low | Tie-breaker |
 | **ToolCall-15** | Tool calling | Low | Screening |
 | Aider Polyglot | Multi-language code edits | Medium (225 exercises) | Optional; 2024 data may be memorized |
 | BFCL v4 | Function calling | Medium | Optional; ~20% eval errors audit |
 | tau2-bench | Tools in user conversation | High | Skip; needs simulated user model |
 
-Suggested score for model choice: 50% own real tasks, 30% Core-19, 20% time per solved task. With 20 tasks, 1-2 points difference is a tie. Keep same agent, context (128k), time limits, recommended temperature, reasoning `high` for everyone; run one model at a time on AC power. The benchmark requires Linux+Docker; run it on the PC (WSL2 + Docker) and the model on the Mac to keep Mac memory free.
+Current scoring and tool choices: see [docs/guides/model-validation.md](../guides/model-validation.md) (50% own real tasks, 30% deterministic suites, 20% time per solved task). With 20 tasks, 1-2 points difference is a tie. Keep same agent, context (128k), time limits, recommended temperature, reasoning `high` for everyone; run one model at a time on AC power. **All tests and benchmarks run on the Mac, never on the Windows PC**; the PC is only the SSH control plane.

@@ -25,4 +25,4 @@ Daily-driver workstation and control plane:
 ## Useful local capabilities
 
 - OpenSSH client (built into Windows) for key generation and SSH config.
-- WSL2 + Docker (to be verified) if we later want to run Terminal-Bench-Local / benchmarks that need Linux containers while the Mac serves the model.
+- None for evaluation: all tests and benchmarks in this repository run on the Mac, never on the Windows PC. The PC is only the SSH control plane / tunnel client.
