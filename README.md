@@ -21,6 +21,7 @@ Run **Muse Glimmer 1.5 30B** on the MacBook (primary inference server), control 
 - [x] Install Splash 1.9.1+ and Muse Glimmer 1.5 on the Mac
 - [x] Measure cold/warm TTFT and decode speed on the M4 Max
 - [ ] Optimize TTFT and validate tool calling with a coding agent
+- [x] Run Loyal Puli 30B (ternary, 6.5 GiB) on the Mac and record measurements in [docs/benchmarks/results/puli-local.md](docs/benchmarks/results/puli-local.md)
 
 ## Repository map
 
