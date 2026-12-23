@@ -118,7 +118,7 @@ Acceptance criteria:
 
 ## Open questions
 
-- ~~Exact macOS version on the Mac~~ — resolved 23/12/2026: macOS 26.7.2 (25G332).
+- ~~Exact macOS version on the Mac~~ — resolved 23/12/2026: macOS 26.7.2 (25G332); updated to macOS 27.3.1 on 23/12/2026.
 - ~~Is Homebrew already installed on the Mac? Is disk free >= 40 GB?~~ — resolved 23/12/2026: Homebrew not installed; ~896 GB free.
 - The Mac's LAN IP is DHCP-assigned and changed during setup: reserve it on the router or use the Mac's `.local` hostname in `HostName` for a stable `Host macbook`.
 - Which client will use the API first: OpenCode on the PC, Claude Code, or curl/scripts?

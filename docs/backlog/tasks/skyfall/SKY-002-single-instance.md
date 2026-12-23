@@ -13,7 +13,7 @@ language: swift
 estimated_minutes: 45
 targets: [SkyfallApp]
 tags: [app-lifecycle, file-locking, concurrency, testing]
-blocked_by: "macOS 27+ / Swift 6.4+ toolchain (current Mac: macOS 26.7.2, Swift 6.3.3)"
+blocked_by: "Swift 6.4+ toolchain (Mac is on macOS 27.3.1 as of 23/12/2026; Swift version to confirm)"
 oracle:
   type: swift-test
   apply: reference-test-diff

@@ -10,7 +10,7 @@ Run **Muse Glimmer 1.5 30B** on the MacBook (primary inference server), control 
 
 | Machine | Specs | Role |
 | --- | --- | --- |
-| MacBook Pro 16" | Apple M4 Max, 48 GB unified memory, 1 TB SSD, macOS 26.4+ | Inference server |
+| MacBook Pro 16" | Apple M4 Max, 48 GB unified memory, 1 TB SSD, macOS 27.3.1 | Inference server |
 | Windows PC | 32 GB RAM, NVIDIA RTX 4050 Laptop (6 GB VRAM) | Daily driver, agent host, SSH client / control plane |
 
 ## Status (2026-12-23)

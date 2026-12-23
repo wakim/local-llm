@@ -101,4 +101,4 @@ Never give the model anything outside `## Prompt`: `reference_commit`, `expected
 - `verified`: on the runner, base + hidden tests fail and base + reference fix + hidden tests pass.
 - `done`: model trials recorded.
 
-All current skyfall cards are `ready` but `verified: false`. Skyfall's `swift/Package.swift` requires Swift tools 6.4 and macOS 27+, while the Mac currently reports macOS 26.7.2 and Swift 6.3.3. They can be verified once Xcode 27+ (or a Swift 6.4 toolchain plus macOS 27) is installed on the Mac.
+All current skyfall cards are `ready` but `verified: false`. Skyfall's `swift/Package.swift` requires Swift tools 6.4 and macOS 27+. The Mac is on macOS 27.3.1 (23/12/2026), but its Swift toolchain was still 6.3.3 at the last check. They can be verified once Xcode 27+ (or a Swift 6.4 toolchain) is installed on the Mac.

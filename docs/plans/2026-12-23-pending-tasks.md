@@ -14,7 +14,7 @@ Status values: `todo`, `waiting-user` (needs the user at the Mac or router), `bl
 | T04 | Run the model-validation suite: hard gates first, then ToolCall-15, coding-agent-bench and local-agent-evals | agent | todo | [#5](https://github.com/wakim/local-llm/issues/5) | The suite is documented but has never run; needs a clean commit and the Mac serving one model |
 | T05 | Compare Puli and Glimmer on the same prompts for answer quality | agent | todo | [#6](https://github.com/wakim/local-llm/issues/6) | Needs Splash up for Glimmer and the MLX runner for Puli |
 | T06 | Set the Mac to stay awake on AC and High Power mode (`pmset -c sleep 0`) | user | done | [#7](https://github.com/wakim/local-llm/issues/7) | Done 2026-12-23, confirmed by the user |
-| T07 | Verify and run the skyfall backlog cards (SKY-001 to SKY-006) | agent | blocked | [#8](https://github.com/wakim/local-llm/issues/8) | Needs a macOS 27+ / Swift 6.4+ toolchain; the Mac has macOS 26.7.2 and Swift 6.3.3 |
+| T07 | Verify and run the skyfall backlog cards (SKY-001 to SKY-006) | agent | blocked | [#8](https://github.com/wakim/local-llm/issues/8) | macOS 27.3.1 is in place (23/12/2026); still needs a Swift 6.4+ toolchain, to confirm after the update |
 
 ## Done recently
 
