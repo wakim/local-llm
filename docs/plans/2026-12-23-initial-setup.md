@@ -34,7 +34,7 @@ Run Muse Glimmer 1.5 30B on the MacBook M4 Max 48 GB with the fastest practical 
 - [x] Agent creates a dedicated ed25519 key on the PC (`~/.ssh/id_ed25519_macbook`) and shares the public key / authorization command
 - [x] Authorize key on the Mac; add `Host macbook` to `~/.ssh/config`
 - [x] Test `ssh macbook` (key-only) and collect facts: macOS 26.7.2 (25G332), arm64, Apple M4 Max, ~896 GB free on `/`, Homebrew not installed
-- [ ] Set Mac to stay awake on AC (`pmset -c sleep 0`), High Power mode (needs the user's `sudo` on the Mac)
+- [x] Set Mac to stay awake on AC (`pmset -c sleep 0`), High Power mode (the user ran the `sudo` on the Mac, 23/12/2026)
 
 Acceptance criteria:
 
