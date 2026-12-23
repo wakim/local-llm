@@ -9,7 +9,7 @@ Status: **documented, not yet run** (2026-12-23). All commands below are for lat
 What already exists in this repo:
 
 - **Deterministic performance measurements:** TTFT (cold/warm), decode tok/s, prefill tok/s and peak memory, collected with `scripts/bench_ttft.py` for Muse Glimmer 1.5, Inkling 2 Mini and Loyal Puli 30B. See [results](../benchmarks/results/README.md) and [puli-local](../benchmarks/results/puli-local.md).
-- **One tool-calling smoke test:** [agent-tool-calls.md](../benchmarks/results/agent-tool-calls.md) validates structured `tool_calls` (auto, required, tool-result loop, no-tool restraint) for Splash 1.9.1 + Inkling 2 Mini. Muse Glimmer 1.5 is still pending.
+- **One tool-calling smoke test:** [agent-tool-calls.md](../benchmarks/results/agent-tool-calls.md) validates structured `tool_calls` (auto, required, tool-result loop, no-tool restraint) for Splash 1.9.1 + Inkling 2 Mini, and now the same for Muse Glimmer 1.5.
 - **Published vendor/third-party numbers only:** [published.md](../benchmarks/published.md) is not a local oracle.
 
 What is missing: a **programmatic quality oracle** (pass/fail tests on real tasks). Until that runs, we cannot pick the primary model from evidence; the current default is provisional.
@@ -116,9 +116,9 @@ Score = 50% own real tasks solved
 
 | Model | Performance measured | Tool calling | Quality oracle | Status |
 | --- | --- | --- | --- | --- |
-| Muse Glimmer 1.5 + Splash | Yes (TTFT, decode, memory) | **Pending** (local smoke test) | Not run | Provisional default for code/agent work until gates/suites run |
+| Muse Glimmer 1.5 + Splash | Yes (TTFT, decode, memory) | Validated (smoke test) | Not run | Provisional default for code/agent work until gates/suites run |
 | Inkling 2 Mini + Splash | Yes (faster prefill, lower memory) | Validated (smoke test) | Not run | Strong fast/vision candidate; weaker published code scores |
-| Loyal Puli 30B | Yes (mlx runner, no draft) | Not validated (no OpenAI tools route tested) | Not run | Experimental; not eligible for agent work yet |
+| Loyal Puli 30B | Yes (mlx runner, draft and 21k context) | Not testable on this hardware (no tools in the MLX runner; the 16-bit vLLM route exceeds the Mac's 48 GB) | Not run | Experimental; not eligible for agent work yet |
 | Qwen4-35B-A3B | Not measured locally | Not validated | Not run | Speed / long-context fallback candidate; not installed |
 
 ## Execution protocol (for later)

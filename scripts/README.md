@@ -1,12 +1,11 @@
-# Helper scripts (planned)
+# Helper scripts
 
-Scripts to be added after SSH access and installation are working:
+Scripts used against the Mac endpoint (`http://127.0.0.1:8000` through the SSH tunnel) and for SSH plumbing:
 
 | Script | Purpose |
 | --- | --- |
-| `ttft-bench.ps1` / `.py` | Send streaming requests to `http://127.0.0.1:8000` through the SSH tunnel and record TTFT, prompt/generation tokens, tok/s to CSV |
-| `prewarm.ps1` | Send a minimal request with the same system prompt/tools prefix after server restart to warm the prefix cache |
-| `toolcall-check.ps1` | Validate structured `tool_calls` against the OpenAI tools schema |
-| `setup-mac-ssh.md` or bootstrap script | Document/automate the Mac-side setup checks (brew, splash, disk, pmset) |
+| `bench_ttft.py` | Send streaming chat completions and record TTFT, prompt/generation tokens, tok/s and peak memory to CSV |
+| `prewarm.py` | Send a minimal request with the same system prompt/tools prefix after a server restart to warm the prefix cache |
+| `find-mac.ps1` | Rediscover the Mac on the LAN after a DHCP change and fix the SSH alias `HostName` |
 
 Rules: no secrets/keys in scripts or results; accept base URL/model as parameters; never commit real LAN IPs.

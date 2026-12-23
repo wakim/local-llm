@@ -24,8 +24,8 @@ Run Muse Glimmer 1.5 30B on the MacBook M4 Max 48 GB with the fastest practical 
 ### Phase 0 — Documentation repository
 
 - [x] Research documentation (hardware, models, engines, benchmarks, guides, ADR, sources)
-- [ ] Commit and push to GitHub (`wakim/local-llm`, public)
-- [ ] Verify README links and no sensitive data
+- [x] Commit and push to GitHub (`wakim/local-llm`, public)
+- [x] Verify README links and no sensitive data (checked 2026-12-23: all relative links resolve; only loopback addresses in tracked files)
 
 ### Phase 1 — SSH access (PC -> Mac)
 
