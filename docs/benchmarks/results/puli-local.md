@@ -20,8 +20,13 @@ Measured on 2026-12-23 on the MacBook Pro 16" (M4 Max, 48 GB, macOS 26.7.2) with
 | 5 | "Why does a Python dict lookup run in O(1)?" | low | 76 | 116 | 0.7 s | 47 tok/s | 9.5 GB | - |
 | 6 | same question | high | 76 | 200 | 0.7 s | 47 tok/s | 9.5 GB | - (no answer: hit the limit while thinking) |
 | 7 | same question | high | 76 | 293 | 0.7 s | 47 tok/s | 9.5 GB | 19.4 s |
+| 8 | "Why is the sky blue?" with DFlash 2 draft | low | 67 | 112 | 0.7 s | 41 tok/s | 11.2 GB | 94.7 s (includes the first 5.5 GB draft download and load) |
+| 9 | `p6k.txt` file prompt | low | 4,296 | 155 | 16.9 s | 45 tok/s | 10.5 GB | - |
+| 10 | `p6k.txt`, with draft | low | 4,296 | 155 | 17.7 s | 49 tok/s | 12.7 GB | - |
+| 11 | `p30k.txt` file prompt | low | 21,216 | 200 | 102.8 s | 23 tok/s | 10.7 GB | - |
+| 12 | `p30k.txt`, with draft | low | 21,216 | 200 | 143.3 s | 29 tok/s | 13.5 GB | - |
 
-Runs 5 and 6 were made in one SSH call that took 26.7 s in total (two model loads); the wall time per run is therefore not listed.
+Runs 5 and 6 were made in one SSH call that took 26.7 s in total (two model loads); the wall time per run is therefore not listed. The 30k pair (11 and 12) took 284 s in total. The file prompts are synthetic: a repeated paragraph written to `p6k.txt` (21 KB) and `p30k.txt` (106 KB).
 
 ## Observations
 
@@ -29,6 +34,8 @@ Runs 5 and 6 were made in one SSH call that took 26.7 s in total (two model load
 - Decode is flat at 45-47 tok/s once loaded, including at 4.1k context. Prefill on run 3 was ~250 tok/s (16.4 s for 4,138 tokens) - much slower than Splash's 532 tok/s prefill for Glimmer 1.5 on the same Mac, which is expected from a Python MLX loop versus Splash's optimized prefill.
 - Quality spot checks only: answers were correct and well formed on these prompts (the ice-floats answer was right). No tool-calling test here - the MLX runner has no tools flag; that needs `chat.py` or the vLLM route with the ATEM chat template.
 - The Windows PC was not tried: the RTX 4050 Laptop has 6 GB VRAM, less than the ~7 GB packed weights plus KV cache, and the packed CUDA runner needs Triton and a Transformers release with Muse Glimmer 1.5 support.
+- Draft (DFlash 2) shows no clear win on the M4 Max: 41 vs 47 tok/s on a short reply, 49 vs 45 at 4.3k and 29 vs 23 at 21k decode, but at 21k the first token goes from 103 s to 143 s and peak memory from 10.7 to 13.5 GB. On the card's M5 Max the draft helped short replies and hurt long ones; here the prefill and memory cost dominates at long prompts.
+- Long context works: a 21,216-token prompt (the window is 131K) prefills at ~206 tok/s (103 s for the first token), decode falls from 45 tok/s at 4.3k to 23 tok/s at 21k, and peak memory stays at ~10.7 GB.
 
 ## Splash
 
@@ -38,6 +45,6 @@ Splash cannot serve Puli. The weights use the packed ternary format `glimmer-ter
 
 ## Next steps
 
-- Try `--draft` (DFlash 2, separate 5.5 GB download, pending user confirmation) on short and 6k+ prompts to reproduce the card's crossover (66 tok/s short, slower after 6k tokens).
-- Validate tool calls through the vLLM unpack route (`unpack.py` + `vllm serve`).
+- ~~Try `--draft`~~ done 2026-12-23: no clear win on the M4 Max (see observations); the 5.5 GB draft is already downloaded.
+- Tool calls remain untestable on this hardware: the vLLM route needs the 16-bit unpacked model (~56 GB), more than the Mac's 48 GB, and the PC's 6 GB VRAM is too small for the packed CUDA runner.
 - Run the same prompts through Glimmer 1.5 on Splash for a side-by-side quality comparison.
