@@ -28,6 +28,8 @@ Mac inference engine and structured package ecosystem by `Niko1221`: https://git
 
 Glimmer runs on Strata from **GGUF**, not from a `.strata` package: the Strata README lists ISTA-DASLab GSQ-RCO (recommended: IQ2_XS 10.99, IQ2_S 11.81, IQ3_XXS 12.63, IQ3_S 13.44 GB), Unsloth (UD-Q4_K_XL 14.61 GB, NVFP4 15.24 GB, ...), and Meta INT4-Q4_K (14.61 GB), with built-in sidecars DFlash-2 drafter (1.88 GB) and Vision mmproj (Q8_0 2.06 GB / BF16 3.85 GB). There is no official `strata-engine` `.strata` package for Glimmer as of 2026-12-23; the community `alesha-pro/...-Uncensored-Strata` and `Xylolabs/...-tt-model` repos use different weights, so do not benchmark them as the Shiftedx model.
 
+Blocked on 2026-12-23: with Strata.app 0.2.40, terminal 0.1.92 and engine 0.1.91 macos-arm64-metal (the newest), the Glimmer engine fails at startup on macOS 26.7.2 (M4 Max): `FAIL MetalCtx: failed to load embedded metallib: This library is using a deployment target (0x00020009) that is not supported on this OS`. Reproduced twice with the official GSQ-RCO-IQ3_S build, which is downloaded and kept; the engine log also shows `ignoring unknown argument in --serve mode: --prompt-cache-spread`. Retry when a newer Glimmer engine ships.
+
 Path to run it:
 
 1. CLI: `/Applications/Strata.app/Contents/Resources/control/bin/strata` (Strata.app 0.2.40+ bundles its own Python 3.12; no extra deps).
