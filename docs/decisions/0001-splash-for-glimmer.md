@@ -1,6 +1,6 @@
 # ADR 0001 — Use Splash for Muse Glimmer 1.5 on the M4 Max Mac
 
-Status: Accepted (pending local validation on M4 Max 48 GB) — 2026-12-23
+Status: Accepted (validated locally on M4 Max 48 GB) — 2026-12-23
 
 ## Context
 
@@ -24,6 +24,7 @@ Use **oMLX 0.8.9+** as the fallback/alternative engine, including for the TTFT e
 - Positive: fastest available prefill and decode for Glimmer on Apple Silicon; Neural Engine prefill; persistent cache; simple Homebrew/DMG install.
 - Negative/risks: verify structured tool calls with the official build on M4 Max; Splash cache namespace can cold-start on version upgrades; INT8 prefill flag is experimental and untested on M4 Max.
 - Mitigation: Phase 3/5 validation in the initial setup plan; keep same weights and model settings ready for oMLX fallback; document measured results in `docs/benchmarks/results/`.
+- Local validation (2026-12-23): Splash 1.9.1 beat oMLX 0.8.9 on the same 10.4k-token prompt (22.2 s vs 51.5 s cold TTFT; 107-115 vs 58-85 tok/s decode). A8 prefill gave no speed-up on the M4.
 
 ## Alternatives considered
 

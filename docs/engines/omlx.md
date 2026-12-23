@@ -70,6 +70,10 @@ omlx start                                  # background service
 
 - Also supports other providers' builds: Meta BF16/INT4/NVFP4, mlx-community MLX 4-bit, Unsloth GGUF via Splash backend (docs/Splash.md), plus alternative compressed MLX builds (discussion #6805: trellis-coded 7.5-12.7 GB with Trust Remote Code enabled).
 
+## Measured on this M4 Max (2026-12-23)
+
+oMLX 0.8.9 headless (`omlx serve --model-dir`), Shiftedx Glimmer MLX 4-bit, `a8_prefill_enabled` on, DFlash2 block 8, reasoning effort low: **51.5 s** cold TTFT for a 10,466-token agent prompt (~203 tok/s prefill), 0.33-0.54 s warm, 58-85 tok/s decode. Splash 1.9.1 on the same prompt: **22.2 s**, 107-115 tok/s decode. A8 prefill is documented as an M5-series speed-up, so it does not help this M4.
+
 ## Cautions
 
 - Do not run **Qwen4-35B-A3B** in oMLX on macOS 15 (crash bug issue #6367, reported on M4 Max); measurement environment was macOS 27.2.1.

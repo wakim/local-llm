@@ -13,6 +13,8 @@ Measured on 2026-12-23 (macOS 26.7.2, Splash 1.9.1, Muse Glimmer 1.5 MLX 4-bit Q
 
 After a restart with the persistent cache kept, the 10.4k agent prompt produced its first token in 0.29–0.44 s instead of 22.2 s. Warm runs are complete prefix-cache hits, so they skip prefill almost entirely.
 
+oMLX 0.8.9 comparison (same prompt, `a8_prefill_enabled` on, DFlash2 block 8; `ttft-omlx.csv`): 51.5 s cold TTFT (10,466 tokens, ~203 tok/s prefill), 0.33–0.54 s warm, 58–85 tok/s decode. Splash is 2.3x faster at cold prefill and ~1.4x at decode on this Mac.
+
 ## Planned result files
 
 | File | What it records |

@@ -128,6 +128,7 @@ def main():
     ap.add_argument("--notes", default="")
     ap.add_argument("--csv", default="")
     ap.add_argument("--save-prompts", action="store_true")
+    ap.add_argument("--engine", default="splash")
     ap.add_argument("--engine-version", default="1.9.1")
     ap.add_argument("--flags", default="--reasoning-effort low --persistent-cache --idle-release off --max-memory 28G")
     args = ap.parse_args()
@@ -165,7 +166,7 @@ def main():
         peak = peak_memory_gb(args.base_url)
         row = {
             "date": date.today().isoformat(),
-            "engine": "splash",
+            "engine": args.engine,
             "engine_version": args.engine_version,
             "model": args.model,
             "quant": "MLX 4-bit QAD INT4",
