@@ -68,6 +68,8 @@ Raw Glimmer results and links: `docs/benchmarks/results/model-selection.md`.
 
 ## Next steps
 
+Tracked as T15-T19 (#16-#20) in [2026-12-23-pending-tasks.md](2026-12-23-pending-tasks.md): T15 Glimmer real tasks (#16), T16 Inkling 2 Mini (#17), T17 Qwen4 (#18), T18 Cascade-3 (#19), T19 composite score and decision note (#20).
+
 1. Run the 6 real tasks for Glimmer via OpenCode on the PC (3 trials each).
 2. Download Qwen4 (33 GB) and Cascade-3 (17.8 GB) on the Mac; serve Qwen4 on
    Splash and Cascade-3 on oMLX, run hard gates + suites + real tasks for each.

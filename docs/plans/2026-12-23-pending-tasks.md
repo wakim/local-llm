@@ -1,10 +1,10 @@
 # Pending tasks
 
-Consolidated work as of 2026-12-23 (updated 2026-12-24: benchmark and evaluation tasks cancelled, leaving only T14 to use the Skyfall app), gathered from the [initial setup plan](2026-12-23-initial-setup.md), the [validation guide](../guides/model-validation.md), the [results README](../benchmarks/results/README.md) and the [backlog](../backlog/README.md).
+Consolidated work as of 2026-12-23 (updated 2026-12-24: benchmark tasks cancelled earlier in the day, then reopened as the model-selection round T15-T19 for OpenCode; T14 also active), gathered from the [initial setup plan](2026-12-23-initial-setup.md), the [validation guide](../guides/model-validation.md), the [results README](../benchmarks/results/README.md) and the [backlog](../backlog/README.md).
 
 Status values: `todo`, `waiting-user` (needs the user at the Mac or router), `blocked`, `done`, `cancelled`.
 
-On 2026-12-24 the benchmark and evaluation work (T01, T02, T04, T05, T07-T10, T12, T13 and the skyfall card backlog in [#1](https://github.com/wakim/local-llm/issues/1)) was cancelled and its issues closed. The only active task is T14: use the Skyfall app, with no benchmarks.
+On 2026-12-24 the benchmark and evaluation work (T01, T02, T04, T05, T07-T10, T12, T13 and the skyfall card backlog in [#1](https://github.com/wakim/local-llm/issues/1)) was cancelled and its issues closed. Later the same day the user reopened the work as the **model-selection round** to pick the best local model as an OpenCode backend on the PC through the SSH tunnel: T15-T19 ([plan](2026-12-24-model-selection.md), [results](../benchmarks/results/model-selection.md)). T14 remains active too.
 
 ## Tasks
 
@@ -24,9 +24,15 @@ On 2026-12-24 the benchmark and evaluation work (T01, T02, T04, T05, T07-T10, T1
 | T12 | Benchmark Qwen4-35B-A3B on the Mac | agent | cancelled | [#13](https://github.com/wakim/local-llm/issues/13) | Cancelled 2026-12-24; issue closed. [Model card](../models/qwen4-35b-a3b.md); community prefill ~1,400 tok/s is not measured here. Same prompts as Glimmer, plus a tool-calling check |
 | T13 | Retest Glimmer on Strata | agent | cancelled | [#14](https://github.com/wakim/local-llm/issues/14) | Cancelled 2026-12-24; issue closed. [Engine notes](../engines/strata.md); the metallib failure was seen on macOS 26.x and the Mac is now on 27.3.1, so it may start. Not yet confirmed |
 | T14 | Install and use the Skyfall app on the Mac, no benchmarks | agent | todo | [#15](https://github.com/wakim/local-llm/issues/15) | Local-first computer-use agent on the Apple Neural Engine (Gemma 4 E2B via LiteRT-LM + Apple Core AI, ~3.2 GB model). Needs Apple silicon, macOS 27+ (Mac is on 27.3.1), Accessibility and Screen Recording permissions. Alpha; keep preview mode |
+| T15 | Finish Muse Glimmer 1.5 validation in the model-selection round: 6 own tasks via OpenCode on the PC (3 trials) and record results | agent | todo | [#16](https://github.com/wakim/local-llm/issues/16) | Suites archived 2026-12-24 (commit 980fd9a): hard gates 14/14, ToolCall-15 93/100, local-agent-evals 93.3% runner / 12/12 briefing / 6/6 shuffle, coding-agent-bench mean 794.7/900. Fixtures in `scripts/fixtures/real-tasks`, runner `scripts/run_real_tasks.py`; suites on the Mac at `~/llm/suites` |
+| T16 | Run validation suites and real tasks for Inkling 2 Mini | agent | todo | [#17](https://github.com/wakim/local-llm/issues/17) | Hard gates archived 14/14; ToolCall-15, coding-agent-bench, local-agent-evals and the 6 own tasks pending. Suites on the Mac at `~/llm/suites`; OpenCode tasks on the PC via the tunnel |
+| T17 | Download Qwen4-35B-A3B (MLX 4-bit) and run the full validation on Splash | agent | todo | [#18](https://github.com/wakim/local-llm/issues/18) | Download approved 2026-12-24: `mlx-community/Qwen4-35B-A3B-4bit` (~33 GB), not started. Hard gates + suites + own tasks |
+| T18 | Download Nemotron-Labs Cascade-3 30B-A3B (MLX 4-bit) and validate on oMLX | agent | todo | [#19](https://github.com/wakim/local-llm/issues/19) | Download approved 2026-12-24: `mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit` (~17.8 GB), not started. Splash lists no Cascade support, use oMLX |
+| T19 | Compute the composite score and write the model-selection decision note | agent | blocked | [#20](https://github.com/wakim/local-llm/issues/20) | Blocked by T15-T18. Score 50/30/20 per validation guide; decision note in `docs/decisions/` plus ADR 0001/README update |
 
 ## Done recently
 
+- Model-selection round started 2026-12-24 (commit `980fd9a`): Glimmer 1.5 ToolCall-15 93/100, local-agent-evals 93.3% runner / briefing 12/12 / shuffle 6/6, coding-agent-bench mean 794.7/900 (3 runs); real-task fixtures and runner under `scripts/`. See [model-selection.md](../benchmarks/results/model-selection.md).
 - Inkling 2 Mini vision/screen-grounding smoke test: 15/15 deterministic checks on a synthetic screenshot (OCR, sidebar selection, checkbox state, pixel grounding); see [vision-inkling.md](../benchmarks/results/vision-inkling.md).
 - Muse Glimmer 1.5 long-context benchmarks on macOS 27.3.1: re-ran the ~10k baseline and measured 64k, 128k and 400k prompt tokens on Splash 1.9.1; see [results README](../benchmarks/results/README.md).
 - Tool-calling smoke tests for Splash 1.9.1 + Muse Glimmer 1.5 and Inkling 2 Mini (`auto`, `required`, tool-result loop, no-tool restraint): see [agent-tool-calls.md](../benchmarks/results/agent-tool-calls.md).
