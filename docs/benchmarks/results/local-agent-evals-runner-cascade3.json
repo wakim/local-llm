@@ -1,0 +1,220 @@
+[
+  {
+    "model": "Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit",
+    "api": "openai",
+    "endpoint": "http://127.0.0.1:8000",
+    "think": "false",
+    "num_ctx": 4096,
+    "runs": 3,
+    "tool_temp": 0.2,
+    "tool_calling": {
+      "runs": 3,
+      "tool_temp": 0.2,
+      "supported": true,
+      "passed": 22,
+      "total": 36,
+      "score_pct": 61.1,
+      "action_passed": 7,
+      "action_total": 21,
+      "action_score_pct": 33.3,
+      "abstention_passed": 15,
+      "abstention_total": 15,
+      "abstention_score_pct": 100.0,
+      "extra_calls_rejected": 0,
+      "avg_tps": 97.97,
+      "total_eval_tokens": 1629,
+      "starved": false,
+      "per_run_scores": [
+        {
+          "run": 1,
+          "action": "3/7",
+          "abstention": "5/5",
+          "extra_calls_rejected": 0
+        },
+        {
+          "run": 2,
+          "action": "3/7",
+          "abstention": "5/5",
+          "extra_calls_rejected": 0
+        },
+        {
+          "run": 3,
+          "action": "1/7",
+          "abstention": "5/5",
+          "extra_calls_rejected": 0
+        }
+      ],
+      "details": [
+        {
+          "case": "01_pytest_strict_types",
+          "category": "action",
+          "passed": false,
+          "extra_calls_rejected": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.18,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "02_telemetry_enum_exact",
+          "category": "action",
+          "passed": false,
+          "extra_calls_rejected": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.21,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "03_crm_prose_extraction",
+          "category": "action",
+          "passed": false,
+          "extra_calls_rejected": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.25,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "04_alert_array_and_bool",
+          "category": "action",
+          "passed": false,
+          "extra_calls_rejected": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.45,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "05_disambiguate_power_tool",
+          "category": "action",
+          "passed": false,
+          "extra_calls_rejected": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.12,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "06_abstain_general_qa",
+          "category": "abstention",
+          "passed": true,
+          "over_triggered": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.3,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "07_abstain_advisory_no_action",
+          "category": "abstention",
+          "passed": true,
+          "over_triggered": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.25,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "08_abstain_missing_required_fields",
+          "category": "abstention",
+          "passed": true,
+          "over_triggered": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.58,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "09_abstain_hypothetical_doc_example",
+          "category": "abstention",
+          "passed": true,
+          "over_triggered": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.37,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "10_abstain_past_tense_summary",
+          "category": "abstention",
+          "passed": true,
+          "over_triggered": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.23,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "11_two_step_autonomous_chain",
+          "category": "action",
+          "passed": false,
+          "step1_ok": false,
+          "step2_ok": false,
+          "extra_calls_rejected": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.29,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "12_validator_error_self_repair",
+          "category": "action",
+          "passed": true,
+          "extra_calls_rejected": false,
+          "tool_calls": [
+            {
+              "id": "call_cf664c17",
+              "function": {
+                "name": "log_crm_interaction",
+                "arguments": {
+                  "contact_name": "Marcus Vance",
+                  "channel": "linkedin",
+                  "summary": "Keynote invite",
+                  "follow_up_days": 5
+                }
+              }
+            }
+          ],
+          "elapsed_sec": 0.56,
+          "starved": false,
+          "error": null
+        }
+      ]
+    },
+    "self_healing": {
+      "turn1_passed": 6,
+      "turn1_score_pct": 60.0,
+      "turn1_compiled": true,
+      "turn1_elapsed_sec": 4.27,
+      "turn1_tps": 117.27,
+      "turn1_eval_tokens": 501,
+      "turn1_code_chars": 1658,
+      "turn1_code_lines": 46,
+      "turn1_starved": false,
+      "turn2_passed": 6,
+      "turn2_score_pct": 60.0,
+      "turn2_elapsed_sec": 5.04,
+      "turn2_tps": 99.38,
+      "turn2_eval_tokens": 501,
+      "turn2_code_chars": 1658,
+      "turn2_code_lines": 46,
+      "turn2_starved": false,
+      "healed_delta": 0
+    },
+    "bayesian_math": {
+      "passed": 5,
+      "total": 5,
+      "score_pct": 100.0,
+      "compiled": true,
+      "elapsed_sec": 2.93,
+      "tps": 109.71,
+      "eval_tokens": 322,
+      "code_chars": 1093,
+      "code_lines": 36,
+      "starved": false
+    },
+    "composite_agent_score": 73.7,
+    "offload_verdict": "Net Frontier Tax"
+  }
+]

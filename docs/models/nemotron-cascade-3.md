@@ -30,4 +30,4 @@ On these numbers it is close to Qwen4 rather than clearly ahead.
 
 ## Test plan (T18)
 
-Not installed yet. Runs every test in the [test matrix](../plans/2026-12-24-model-selection.md#test-matrix) except vision (text-only model), served on oMLX, or MLX-LM if oMLX cannot load it. Tracked in [#19](https://github.com/wakim/local-llm/issues/19).
+Tested on 2026-12-24 on oMLX and recorded as **not eligible**; testing stopped before TTFT and most real tasks ([results](../benchmarks/results/model-selection.md)). Original plan: Runs every test in the [test matrix](../plans/2026-12-24-model-selection.md#test-matrix) except vision (text-only model), served on oMLX, or MLX-LM if oMLX cannot load it. Tracked in [#19](https://github.com/wakim/local-llm/issues/19).

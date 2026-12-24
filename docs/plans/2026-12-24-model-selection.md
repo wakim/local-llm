@@ -11,19 +11,20 @@ the test definitions in [model-validation.md](../guides/model-validation.md).
 ## Test matrix
 
 `done` = recorded under `docs/benchmarks/results/`; `todo` = still to run;
-`n/a` = the model cannot take the test.
+`n/a` = the model cannot take the test;
+`stopped` / `not run` = dropped by user decision.
 
 | # | Test | Muse Glimmer 1.5 | Inkling 2 Mini | Qwen4-35B-A3B | Nemotron Cascade-3 |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Installed on the Mac | done | done | todo (~33 GB) | todo (~17.8 GB) |
-| 1 | Hard gates (14) | done, 14/14 | done, 14/14 | todo | todo |
-| 2 | ToolCall-15 | done, 93/100 | done, 93/100 | todo | todo |
-| 3 | coding-agent-bench v4, 3 runs | done, 88.3% mean | done, 77.1% mean | todo | todo |
-| 4 | local-agent-evals: runner, briefing, shuffle | done, 93.3% / 12/12 / 6/6 | done, 91.5% / 12/12 / 6/6 | todo | todo |
-| 5 | Own real tasks RT-01..RT-06, 3 trials | done, 15/18 | done, 11/18 | todo | todo |
-| 6 | TTFT, decode, memory: short chat (~1k) | done | done | todo | todo |
-| 7 | TTFT, decode, memory: agent ~5k, ~10k, ~30k | done | done | todo | todo |
-| 8 | TTFT, decode, memory: agent 64k, 128k, 400k | done | done | todo | todo |
+| 0 | Installed on the Mac | done | done | todo (~33 GB) | done |
+| 1 | Hard gates (14) | done, 14/14 | done, 14/14 | todo | 13/14 (harness limit) |
+| 2 | ToolCall-15 | done, 93/100 | done, 93/100 | todo | done, 70/100 |
+| 3 | coding-agent-bench v4, 3 runs | done, 88.3% mean | done, 77.1% mean | todo | done, 59.9% mean |
+| 4 | local-agent-evals: runner, briefing, shuffle | done, 93.3% / 12/12 / 6/6 | done, 91.5% / 12/12 / 6/6 | todo | done, 73.7% / 6/12 / 0/6 |
+| 5 | Own real tasks RT-01..RT-06, 3 trials | done, 15/18 | done, 11/18 | todo | stopped |
+| 6 | TTFT, decode, memory: short chat (~1k) | done | done | todo | not run |
+| 7 | TTFT, decode, memory: agent ~5k, ~10k, ~30k | done | done | todo | not run |
+| 8 | TTFT, decode, memory: agent 64k, 128k, 400k | done | done | todo | not run |
 | 9 | Vision smoke test (15 checks) | done, 15/15 | done, 15/15 | todo | n/a (text only) |
 | | **Issue** | T20 ([#21](https://github.com/wakim/local-llm/issues/21)) | T16 ([#17](https://github.com/wakim/local-llm/issues/17)) | T17 ([#18](https://github.com/wakim/local-llm/issues/18)) | T18 ([#19](https://github.com/wakim/local-llm/issues/19)) |
 
@@ -56,7 +57,7 @@ Outside the roster, so not in the matrix:
 
 1. T20: Glimmer vision (done 2026-12-24).
 2. T16: Inkling (done 2026-12-24).
-3. T18: Cascade-3. Confirm that oMLX loads it first.
+3. T18: Cascade-3 (stopped 2026-12-24: not eligible, user decision).
 4. T17: Qwen4. Settle the memory configuration first (see below).
 5. T19: score and decision note.
 

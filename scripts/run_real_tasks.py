@@ -40,13 +40,25 @@ def run_one(task_id: str, model_id: str, trial: int, timeout: int, log_path: Pat
     cmd = [str(OPENCODE), "--standalone", "run", "--model", f"local-mac/{model_id}", "--auto", "--format", "json", prompt]
 
     t0 = time.perf_counter()
-    proc = subprocess.run(cmd, cwd=dest, env=env, capture_output=True, text=True, timeout=timeout, encoding="utf-8", errors="replace")
+    proc = subprocess.Popen(cmd, cwd=dest, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+    timed_out = False
+    try:
+        stdout, _ = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # A timed-out trial is a failed trial. Kill the whole tree: opencode.cmd
+        # starts node, which would otherwise keep running and using the server.
+        timed_out = True
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], capture_output=True)
+        else:
+            proc.kill()
+        stdout, _ = proc.communicate()
     elapsed = round(time.perf_counter() - t0, 1)
 
     # parse token usage and final text from opencode json events
     tokens_in = tokens_out = tokens_cache_read = tokens_reasoning = 0
     final_text = ""
-    for line in proc.stdout.splitlines():
+    for line in stdout.splitlines():
         line = line.strip()
         if not line.startswith("{"):
             continue
@@ -74,7 +86,7 @@ def run_one(task_id: str, model_id: str, trial: int, timeout: int, log_path: Pat
         [os.sys.executable, "-m", "unittest", "discover", "-s", "tests_hidden", "-p", "test_*.py", "-v"],
         cwd=dest, capture_output=True, text=True, timeout=120, encoding="utf-8", errors="replace",
     )
-    passed = grade.returncode == 0
+    passed = grade.returncode == 0 and not timed_out
 
     diff_files = []
     for p in sorted(dest.rglob("*.py")):
@@ -91,6 +103,7 @@ def run_one(task_id: str, model_id: str, trial: int, timeout: int, log_path: Pat
         "model": model_id,
         "trial": trial,
         "passed": passed,
+        "timed_out": timed_out,
         "time_s": elapsed,
         "tokens_in": tokens_in,
         "tokens_out": tokens_out,
@@ -119,8 +132,15 @@ def main():
     args = ap.parse_args()
 
     log_path = Path(args.log)
+    done = set()
+    if log_path.exists():  # resume: skip trials already recorded for this model
+        for line in log_path.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            done.add((r["task"], r["model"], r["trial"]))
     for task in args.tasks:
         for trial in range(args.start_trial, args.start_trial + args.trials):
+            if (task, args.model, trial) in done:
+                continue
             rec = run_one(task, args.model, trial, args.timeout, log_path, args.config)
             print(f"{task} trial {trial}: passed={rec['passed']} time={rec['time_s']}s in={rec['tokens_in']} cache_read={rec['tokens_cache_read']} out={rec['tokens_out']} files={rec['changed_files']}", flush=True)
 

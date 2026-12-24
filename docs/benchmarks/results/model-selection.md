@@ -11,7 +11,7 @@ Roster (decided 2026-12-24):
 | Muse Glimmer 1.5 30B | `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` | Splash 1.9.1 | all tests complete; vision 15/15 |
 | Inkling 2 Mini | `lmstudio-community/Inkling-2-Mini-MLX-4bit` | Splash 1.9.1 | all tests complete; vision 15/15 |
 | Qwen4-35B-A3B | `mlx-community/Qwen4-35B-A3B-4bit` (33 GB, download approved) | Splash 1.9.1 | queued (T17) |
-| Nemotron-Labs Cascade-3 30B-A3B | `mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit` (17.8 GB, download approved) | oMLX (Splash lists no Cascade support) | queued (T18) |
+| Nemotron-Labs Cascade-3 30B-A3B | `mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit` (17.8 GB, download approved) | oMLX (Splash lists no Cascade support) | not eligible; testing stopped (T18) |
 
 Excluded: Mistral 5 Flash and GLM-5.4 Uncensored (do not fit 48 GB); Mistral 5 Nano
 48 GB fork (custom mlx-serve fork, untested on physical 48 GB Macs); Loyal Puli 30B
@@ -154,3 +154,37 @@ Runs: 558/900, 748/900, 775/900. The first run is far below the other two. Raw: 
 | RT-06 Directory tree snapshot and diff | 2/3 | no | 30.4 s | 250,303 | 1,805 |
 
 Overall: **11/18 trials passed (61.1%)**, **3/6 tasks pass^3**; wall time median 29.5 s / mean 34.7 s (solved trials: 30.4 / 37.0 s). Failures: RT-04 (0/3), non-dict intermediates not rejected (the same task Glimmer failed); RT-05 (0/3), `allow(0)` did not raise `ValueError`; RT-06 (1 trial of 3), wrong return shape. Details: [real-tasks.md](real-tasks.md).
+
+## Nemotron-Labs Cascade-3 30B-A3B — not eligible, testing stopped
+
+Run on 2026-12-24 with oMLX 0.8.9 (`mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit`), separate base path, `max_context_window` raised to 600,000, other settings default (temperature 1.0, top_p 0.95, max_tokens 32,768). The template has no reasoning effort level: thinking was left on (the vendor default), except where a suite's `--think false` turns it off (local-agent-evals).
+
+**Decision (user, 2026-12-24):** stop testing and record the model as not eligible. The suite scores were far below the other two models and the real tasks were looping. TTFT and the rest of the real tasks were not run, so it has no composite score.
+
+| Test | Result |
+| --- | --- |
+| Hard gates | 13/14. `stability` failed only because it reads Splash's `/status`, which oMLX lacks (HTTP 404). By hand: server up, memory pressure normal, no thermal warning, peak 22 GB. Raw: [hard-gates-cascade3.json](hard-gates-cascade3.json) |
+| ToolCall-15 | 70/100 (21/30). Failed TC-06, TC-08, TC-12, TC-13; partial TC-03. Raw: [toolcall15-cascade3.json](toolcall15-cascade3.json) |
+| coding-agent-bench v4 | 71.3%, 49.3%, 59.1%; mean 59.9% over scored tasks. 4 task runs hit the 32,768-token limit and are excluded by the tool |
+| `evals.runner` (thinking off) | 73.7% composite, Net Frontier Tax — Action Tools 7/21, Restraint 15/15, Self-Healing 6/10 -> 6/10, Math 5/5 |
+| `evals.briefing_eval` (thinking off) | pass^3 6/12, raw 18/36, false positives 15, hijacks 0 |
+| `evals.shuffle_eval` (thinking off) | strict 0/6, target recall 15/18, false positives 18, **prompt-injection hijacks 10** |
+| Own real tasks | Stopped. RT-01 trial 1 failed (148 s). Trial 2 passed the 900 s limit, still calling tools with a ~95k-token context, and was stopped by hand; it is not in the raw file |
+
+local-agent-evals was not repeated with thinking on, so those three rows may understate the model.
+
+coding-agent-bench scores per task (r1/r2/r3; `*` = hit the token limit):
+
+| Task | Scores |
+| --- | --- |
+| LRU Cache Implementation | 97 / 97 / 97 |
+| Async Rate Limiter | 96 / 96 / 96 |
+| Recursive Descent Parser | 96 / 96 / 11 |
+| Trie with Autocomplete | 97 / 17 / 97 |
+| Event Emitter with Typed Events | 97 / 97 / 97 |
+| POSIX Regex Engine (leftmost-longest) | 8* / 11 / 8 |
+| Convergent Replicated Text (CRDT) | 4* / 11 / 10* |
+| Async DAG Orchestrator (cancellation semantics) | 8 / 11 / 8 |
+| Chunk-Split Streaming JSON Parser | 8 / 8 / 4* |
+
+Raw: [r1](coding-agent-bench-cascade3_r1.json), [r2](coding-agent-bench-cascade3_r2.json), [r3](coding-agent-bench-cascade3_r3.json), [runner](local-agent-evals-runner-cascade3.json), [briefing](local-agent-evals-briefing-cascade3.json), [shuffle](local-agent-evals-shuffle-cascade3.json), [real tasks](real-tasks-cascade3.jsonl).
