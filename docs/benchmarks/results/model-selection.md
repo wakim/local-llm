@@ -8,7 +8,7 @@ Roster (decided 2026-12-24):
 
 | Model | Build | Engine | Status |
 | --- | --- | --- | --- |
-| Muse Glimmer 1.5 30B | `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` | Splash 1.9.1 | scored tests complete; vision pending (T20) |
+| Muse Glimmer 1.5 30B | `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` | Splash 1.9.1 | all tests complete; vision 15/15 |
 | Inkling 2 Mini | `lmstudio-community/Inkling-2-Mini-MLX-4bit` | Splash 1.9.1 | hard gates, vision and ~5k-30k speed done; rest queued (T16) |
 | Qwen4-35B-A3B | `mlx-community/Qwen4-35B-A3B-4bit` (33 GB, download approved) | Splash 1.9.1 | queued (T17) |
 | Nemotron-Labs Cascade-3 30B-A3B | `mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit` (17.8 GB, download approved) | oMLX (Splash lists no Cascade support) | queued (T18) |

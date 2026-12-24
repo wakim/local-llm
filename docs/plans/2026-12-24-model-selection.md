@@ -24,7 +24,7 @@ the test definitions in [model-validation.md](../guides/model-validation.md).
 | 6 | TTFT, decode, memory: short chat (~1k) | done | todo | todo | todo |
 | 7 | TTFT, decode, memory: agent ~5k, ~10k, ~30k | done | done | todo | todo |
 | 8 | TTFT, decode, memory: agent 64k, 128k, 400k | done | todo | todo | todo |
-| 9 | Vision smoke test (15 checks) | todo | done, 15/15 | todo | n/a (text only) |
+| 9 | Vision smoke test (15 checks) | done, 15/15 | done, 15/15 | todo | n/a (text only) |
 | | **Issue** | T20 ([#21](https://github.com/wakim/local-llm/issues/21)) | T16 ([#17](https://github.com/wakim/local-llm/issues/17)) | T17 ([#18](https://github.com/wakim/local-llm/issues/18)) | T18 ([#19](https://github.com/wakim/local-llm/issues/19)) |
 
 Tests 1-5 decide the choice: test 1 is pass/fail and tests 2-5 feed the score.
@@ -54,10 +54,10 @@ Outside the roster, so not in the matrix:
 
 ## Order
 
-1. T20: Glimmer vision, the only gap left for that model.
+1. T20: Glimmer vision (done 2026-12-24).
 2. T16: Inkling, already installed.
-3. T17: Qwen4. Settle the memory configuration first (see below).
-4. T18: Cascade-3. Confirm that oMLX loads it first.
+3. T18: Cascade-3. Confirm that oMLX loads it first.
+4. T17: Qwen4. Settle the memory configuration first (see below).
 5. T19: score and decision note.
 
 ## Open risks

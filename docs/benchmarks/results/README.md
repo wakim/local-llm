@@ -53,7 +53,7 @@ Measured on 2026-12-23 with the same Mac, flags and method (Splash 1.9.1, MLX 4-
 
 The same 13,150-token target renders as 11,092 tokens with Inkling's tokenizer and 10,389 with Glimmer's, so compare prefill speed rather than seconds: ~1,250 tok/s vs ~470 tok/s, a ~2.5-3x gain. Decode is equal or better and peak memory is ~2 GB lower. The 25,664-token cold run reported 573 tok/s decode; that is an outlier of the short 256-token sample (the warm run gave 117 tok/s).
 
-Tool-calling notes live in `agent-tool-calls.md`. Vision/screen-grounding smoke test: see [vision-inkling.md](vision-inkling.md) (15/15 deterministic checks passed on a synthetic screenshot).
+Tool-calling notes live in `agent-tool-calls.md`. Vision/screen-grounding smoke test: see [vision-inkling.md](vision-inkling.md) (15/15 deterministic checks passed on a synthetic screenshot); Muse Glimmer 1.5 also passed 15/15, see [vision-glimmer.md](vision-glimmer.md).
 
 ## Vision and screen grounding — Inkling 2 Mini (2026-12-24)
 
@@ -84,6 +84,7 @@ Glimmer 1.5 results (Mac, 2026-12-24): ToolCall-15 **93/100** (28/30; only TC-03
 | `agent-tool-calls.md` | Tool-calling validation notes per engine |
 | `vision-inkling.md` | Vision/screen-grounding smoke test summary for Inkling 2 Mini |
 | `vision-inkling.json` | Raw per-run vision traces (content, reasoning, usage, checks) |
+| `vision-glimmer.md`, `vision-glimmer.json` | Vision smoke test summary and raw traces for Muse Glimmer 1.5 |
 | `hard-gates.md` | Deterministic hard-gates summary for Muse Glimmer 1.5 and Inkling 2 Mini |
 | `hard-gates-glimmer.json` | Raw per-gate results for Muse Glimmer 1.5 |
 | `hard-gates-inkling.json` | Raw per-gate results for Inkling 2 Mini |
