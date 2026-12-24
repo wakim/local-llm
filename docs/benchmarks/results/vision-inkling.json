@@ -1,0 +1,598 @@
+{
+  "date": "2026-12-24",
+  "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+  "image": "fixtures/vision-smoke.png",
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "runs": 3,
+  "records": [
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "ocr_buttons",
+      "run": 1,
+      "passed": true,
+      "latency_s": 0.59,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 633,
+        "completion_tokens": 59,
+        "total_tokens": 692,
+        "prompt_tokens_details": {
+          "cached_tokens": 608,
+          "prefix_tokens": 608,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 45
+        }
+      },
+      "content": "Cancel, Save changes, Delete account",
+      "reasoning_content": "The user wants only labels of three buttons at bottom right, left-to-right. Looking at screenshot: Cancel, Save changes, Delete account. Need reply only labels separated by commas. No extra text.",
+      "check": {
+        "passed": true,
+        "answer": "Cancel, Save changes, Delete account",
+        "expected_order": [
+          "Cancel",
+          "Save changes",
+          "Delete account"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "selected_sidebar",
+      "run": 1,
+      "passed": true,
+      "latency_s": 0.44,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 616,
+        "completion_tokens": 52,
+        "total_tokens": 668,
+        "prompt_tokens_details": {
+          "cached_tokens": 608,
+          "prefix_tokens": 608,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 44
+        }
+      },
+      "content": "Settings",
+      "reasoning_content": "The user wants only the label of the selected sidebar item highlighted in blue. Looking at image, sidebar items: Home, Files, Search, Settings. Settings has blue background. Reply only \"Settings\".",
+      "check": {
+        "passed": true,
+        "answer": "Settings",
+        "expected": "Settings"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "checkbox_state",
+      "run": 1,
+      "passed": true,
+      "latency_s": 0.42,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 616,
+        "completion_tokens": 45,
+        "total_tokens": 661,
+        "prompt_tokens_details": {
+          "cached_tokens": 608,
+          "prefix_tokens": 608,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "content": "checked",
+      "reasoning_content": "The user wants only one word: checked or unchecked. Looking at image, Email notifications checkbox has blue background with white checkmark, so checked. Need final only one word.",
+      "check": {
+        "passed": true,
+        "answer": "checked",
+        "expected": "checked"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "ground_delete_account",
+      "run": 1,
+      "passed": true,
+      "latency_s": 1.35,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 678,
+        "completion_tokens": 172,
+        "total_tokens": 850,
+        "prompt_tokens_details": {
+          "cached_tokens": 672,
+          "prefix_tokens": 672,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 672
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 142
+        }
+      },
+      "content": "{\"label\":\"Delete account\",\"x\":1185,\"y\":648}",
+      "reasoning_content": "The user wants to delete account. Need reply only JSON object one line with button label and center coords. Need inspect image. Delete account button is red at bottom right. Estimate bounds: x from 1110 to 1260? y from 620 to 678 maybe. Center around (1185, 648). Let's compute from image dimensions 1280x720. Red button appears left edge ~1110, right edge ~1260, top ~620, bottom ~678. Center x=(1110+1260)/2=1185, y=(620+678)/2=649. Label \"Delete account\". Need only JSON.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Delete account",
+          "x": 1185,
+          "y": 648
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          1110,
+          620,
+          150,
+          56
+        ],
+        "expected_center": [
+          1185.0,
+          648.0
+        ],
+        "distance_to_center_px": 0.0
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "ground_settings_sidebar",
+      "run": 1,
+      "passed": true,
+      "latency_s": 1.79,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 679,
+        "completion_tokens": 205,
+        "total_tokens": 884,
+        "prompt_tokens_details": {
+          "cached_tokens": 672,
+          "prefix_tokens": 672,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 672
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 177
+        }
+      },
+      "content": "{\"label\":\"Settings\",\"x\":130,\"y\":285}",
+      "reasoning_content": "The user wants to open settings. The sidebar item \"Settings\" is highlighted at left. Need reply only JSON object one line with label and center pixel coords. Image 1280x720. Settings sidebar item spans roughly x=16 to 243, y=264 to 309. Center around (129, 282). Need exact. Let's estimate: blue rectangle from x=16 y=264 to x=243 y=309, center x=129.5 y=286.5? Looking at image, text \"Settings\" at y=284, rectangle vertical from 264 to 309 maybe center 286. The text baseline around 285. Use (75? no). The item label likely \"Settings\". Coordinates center of sidebar item: x=130, y=285. Ensure only JSON.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Settings",
+          "x": 130,
+          "y": 285
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          16,
+          264,
+          228,
+          44
+        ],
+        "expected_center": [
+          130.0,
+          286.0
+        ],
+        "distance_to_center_px": 1.0
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "ocr_buttons",
+      "run": 2,
+      "passed": true,
+      "latency_s": 0.46,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 633,
+        "completion_tokens": 59,
+        "total_tokens": 692,
+        "prompt_tokens_details": {
+          "cached_tokens": 608,
+          "prefix_tokens": 608,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 45
+        }
+      },
+      "content": "Cancel, Save changes, Delete account",
+      "reasoning_content": "The user wants only labels of three buttons at bottom right, left-to-right. Looking at screenshot: Cancel, Save changes, Delete account. Need reply only labels separated by commas. No extra text.",
+      "check": {
+        "passed": true,
+        "answer": "Cancel, Save changes, Delete account",
+        "expected_order": [
+          "Cancel",
+          "Save changes",
+          "Delete account"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "selected_sidebar",
+      "run": 2,
+      "passed": true,
+      "latency_s": 0.44,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 616,
+        "completion_tokens": 52,
+        "total_tokens": 668,
+        "prompt_tokens_details": {
+          "cached_tokens": 608,
+          "prefix_tokens": 608,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 44
+        }
+      },
+      "content": "Settings",
+      "reasoning_content": "The user wants only the label of the selected sidebar item highlighted in blue. Looking at image, sidebar items: Home, Files, Search, Settings. Settings has blue background. Reply only \"Settings\".",
+      "check": {
+        "passed": true,
+        "answer": "Settings",
+        "expected": "Settings"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "checkbox_state",
+      "run": 2,
+      "passed": true,
+      "latency_s": 0.4,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 616,
+        "completion_tokens": 45,
+        "total_tokens": 661,
+        "prompt_tokens_details": {
+          "cached_tokens": 608,
+          "prefix_tokens": 608,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "content": "checked",
+      "reasoning_content": "The user wants only one word: checked or unchecked. Looking at image, Email notifications checkbox has blue background with white checkmark, so checked. Need final only one word.",
+      "check": {
+        "passed": true,
+        "answer": "checked",
+        "expected": "checked"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "ground_delete_account",
+      "run": 2,
+      "passed": true,
+      "latency_s": 1.27,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 678,
+        "completion_tokens": 153,
+        "total_tokens": 831,
+        "prompt_tokens_details": {
+          "cached_tokens": 672,
+          "prefix_tokens": 672,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 672
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 123
+        }
+      },
+      "content": "{\"label\":\"Delete account\",\"x\":1185,\"y\":648}",
+      "reasoning_content": "The user wants to delete account. Need reply only JSON object one line with label and center coords. Need inspect image. Delete account button is red at bottom right. Estimate bounds: x from 1110 to 1260? y from 620 to 678 maybe. Center around (1185, 648). Let's compute from image dimensions 1280x720. Red button appears left edge x=1110, right=1260, top=620, bottom=678. Center x=1185, y=649. Label \"Delete account\". Need only JSON.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Delete account",
+          "x": 1185,
+          "y": 648
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          1110,
+          620,
+          150,
+          56
+        ],
+        "expected_center": [
+          1185.0,
+          648.0
+        ],
+        "distance_to_center_px": 0.0
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "ground_settings_sidebar",
+      "run": 2,
+      "passed": true,
+      "latency_s": 1.79,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 679,
+        "completion_tokens": 205,
+        "total_tokens": 884,
+        "prompt_tokens_details": {
+          "cached_tokens": 672,
+          "prefix_tokens": 672,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 672
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 177
+        }
+      },
+      "content": "{\"label\":\"Settings\",\"x\":130,\"y\":285}",
+      "reasoning_content": "The user wants to open settings. The sidebar item \"Settings\" is highlighted at left. Need reply only JSON object one line with label and center pixel coords. Image 1280x720. Settings sidebar item spans roughly x=16 to 243, y=264 to 309. Center around (129, 282). Need exact. Let's estimate: blue rectangle from x=16 y=264 to x=243 y=309, center x=129.5 y=286.5? Looking at image, text \"Settings\" at y=284, rectangle vertical from 264 to 309 maybe center 286. The text baseline around 285. Use (75? no). The item label likely \"Settings\". Coordinates center of sidebar item: x=130, y=285. Ensure only JSON.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Settings",
+          "x": 130,
+          "y": 285
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          16,
+          264,
+          228,
+          44
+        ],
+        "expected_center": [
+          130.0,
+          286.0
+        ],
+        "distance_to_center_px": 1.0
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "ocr_buttons",
+      "run": 3,
+      "passed": true,
+      "latency_s": 0.43,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 633,
+        "completion_tokens": 59,
+        "total_tokens": 692,
+        "prompt_tokens_details": {
+          "cached_tokens": 608,
+          "prefix_tokens": 608,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 45
+        }
+      },
+      "content": "Cancel, Save changes, Delete account",
+      "reasoning_content": "The user wants only labels of three buttons at bottom right, left-to-right. Looking at screenshot: Cancel, Save changes, Delete account. Need reply only labels separated by commas. No extra text.",
+      "check": {
+        "passed": true,
+        "answer": "Cancel, Save changes, Delete account",
+        "expected_order": [
+          "Cancel",
+          "Save changes",
+          "Delete account"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "selected_sidebar",
+      "run": 3,
+      "passed": true,
+      "latency_s": 0.45,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 616,
+        "completion_tokens": 52,
+        "total_tokens": 668,
+        "prompt_tokens_details": {
+          "cached_tokens": 608,
+          "prefix_tokens": 608,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 44
+        }
+      },
+      "content": "Settings",
+      "reasoning_content": "The user wants only the label of the selected sidebar item highlighted in blue. Looking at image, sidebar items: Home, Files, Search, Settings. Settings has blue background. Reply only \"Settings\".",
+      "check": {
+        "passed": true,
+        "answer": "Settings",
+        "expected": "Settings"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "checkbox_state",
+      "run": 3,
+      "passed": true,
+      "latency_s": 0.41,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 616,
+        "completion_tokens": 45,
+        "total_tokens": 661,
+        "prompt_tokens_details": {
+          "cached_tokens": 608,
+          "prefix_tokens": 608,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "content": "checked",
+      "reasoning_content": "The user wants only one word: checked or unchecked. Looking at image, Email notifications checkbox has blue background with white checkmark, so checked. Need final only one word.",
+      "check": {
+        "passed": true,
+        "answer": "checked",
+        "expected": "checked"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "ground_delete_account",
+      "run": 3,
+      "passed": true,
+      "latency_s": 1.38,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 678,
+        "completion_tokens": 171,
+        "total_tokens": 849,
+        "prompt_tokens_details": {
+          "cached_tokens": 672,
+          "prefix_tokens": 672,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 672
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 141
+        }
+      },
+      "content": "{\"label\":\"Delete account\",\"x\":1185,\"y\":648}",
+      "reasoning_content": "The user wants to delete account. Need reply only JSON object one line with label and center coords. Need inspect image. Delete account button is red at bottom right. Estimate bounds: x from 1110 to 1260? y from 620 to 678 maybe. Center around (1185, 648). Let's compute from image dimensions 1280x720. Red button appears left edge ~1110, right edge ~1260, top ~620, bottom ~678. Center x=(1110+1260)/2=1185, y=(620+678)/2=649. Label \"Delete account\". Need only JSON.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Delete account",
+          "x": 1185,
+          "y": 648
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          1110,
+          620,
+          150,
+          56
+        ],
+        "expected_center": [
+          1185.0,
+          648.0
+        ],
+        "distance_to_center_px": 0.0
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "case": "ground_settings_sidebar",
+      "run": 3,
+      "passed": true,
+      "latency_s": 1.74,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 679,
+        "completion_tokens": 196,
+        "total_tokens": 875,
+        "prompt_tokens_details": {
+          "cached_tokens": 672,
+          "prefix_tokens": 672,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 672
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 168
+        }
+      },
+      "content": "{\"label\":\"Settings\",\"x\":130,\"y\":286}",
+      "reasoning_content": "The user wants to open settings. The sidebar item \"Settings\" is highlighted at left. Need reply only JSON object one line with label and center pixel coords. Image 1280x720. Settings sidebar item spans roughly x=16 to 243, y=264 to 309. Center around (129, 282). Need exact. Let's estimate: blue rectangle from x=16 y=264 width=227 height=45, center x=129.5 y=286.5? Looking at image, blue bar vertical from 264 to 309 maybe center 286. Text \"Settings\" at y=284. Use x=72? They ask center of sidebar item to click, so center of item not text. Use (130,286). Ensure only JSON.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Settings",
+          "x": 130,
+          "y": 286
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          16,
+          264,
+          228,
+          44
+        ],
+        "expected_center": [
+          130.0,
+          286.0
+        ],
+        "distance_to_center_px": 0.0
+      }
+    }
+  ]
+}

@@ -35,6 +35,6 @@ Splash 1.9.1, `lmstudio-community/Inkling-2-Mini-MLX-4bit` (MLX 4-bit affine) wi
 - The server reported a 586,577-token context with int8 KV cache; weights plus routed experts fit in ~18 GB, well inside the 28 GB cap.
 - Prefill is ~1,250-1,380 tok/s, about 2.5-3x faster than Muse Glimmer 1.5 on the same Mac (~400-470 tok/s); decode is equal or better and peak memory is ~2 GB lower.
 - Tool calling: structured `tool_calls` work with `tool_choice` `auto` and `required` (see [results/agent-tool-calls.md](../benchmarks/results/agent-tool-calls.md)).
-- Vision is enabled by the server (`vision: true`, text/image/pdf inputs) but screen grounding has not been tested yet, and neither have real coding tasks.
+- Vision/screen grounding (2026-12-24): passed 15/15 deterministic checks on a synthetic 1280x720 screenshot (button-label OCR, selected sidebar item, checkbox state, and pixel grounding exact to the target centers within 0–1 px; 0.4–1.8 s per request). See [results/vision-inkling.md](../benchmarks/results/vision-inkling.md). Real screenshots/PDFs and real coding tasks remain untested.
 
 Role so far: a strong candidate for vision/grounding and tool use, not yet for primary coding until the real-task comparison runs.

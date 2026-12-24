@@ -53,7 +53,11 @@ Measured on 2026-12-23 with the same Mac, flags and method (Splash 1.9.1, MLX 4-
 
 The same 13,150-token target renders as 11,092 tokens with Inkling's tokenizer and 10,389 with Glimmer's, so compare prefill speed rather than seconds: ~1,250 tok/s vs ~470 tok/s, a ~2.5-3x gain. Decode is equal or better and peak memory is ~2 GB lower. The 25,664-token cold run reported 573 tok/s decode; that is an outlier of the short 256-token sample (the warm run gave 117 tok/s).
 
-Tool-calling notes live in `agent-tool-calls.md`.
+Tool-calling notes live in `agent-tool-calls.md`. Vision/screen-grounding smoke test: see [vision-inkling.md](vision-inkling.md) (15/15 deterministic checks passed on a synthetic screenshot).
+
+## Vision and screen grounding — Inkling 2 Mini (2026-12-24)
+
+Splash 1.9.1 + Inkling 2 Mini, synthetic 1280x720 screenshot, 3 runs per case via `scripts/vision_smoke.py` (temperature 0, max_tokens 512). All 15 checks passed: button-label OCR (0.49 s avg), selected sidebar item (0.44 s), checkbox state (0.41 s), and pixel grounding within 0–1 px of the target centers for the Delete account button (1.33 s) and Settings sidebar item (1.77 s). Full notes and limits: [vision-inkling.md](vision-inkling.md).
 
 ## Result files
 
@@ -62,6 +66,8 @@ Tool-calling notes live in `agent-tool-calls.md`.
 | `ttft-splash.csv` | Cold/warm TTFT, prompt tokens, prefill tok/s, decode tok/s, context size, engine flags, date |
 | `ttft-omlx.csv` | Same for oMLX (with/without `a8_prefill_enabled`, DFlash on/off) |
 | `agent-tool-calls.md` | Tool-calling validation notes per engine |
+| `vision-inkling.md` | Vision/screen-grounding smoke test summary for Inkling 2 Mini |
+| `vision-inkling.json` | Raw per-run vision traces (content, reasoning, usage, checks) |
 | `real-tasks.md` | 5-10 real coding tasks with pass/fail and time |
 
 ## Measurement checklist

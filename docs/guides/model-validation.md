@@ -121,6 +121,8 @@ Score = 50% own real tasks solved
 | Loyal Puli 30B | Yes (mlx runner, draft and 21k context) | Not testable on this hardware (no tools in the MLX runner; the 16-bit vLLM route exceeds the Mac's 48 GB) | Not run | Experimental; not eligible for agent work yet |
 | Qwen4-35B-A3B | Not measured locally | Not validated | Not run | Speed / long-context fallback candidate; not installed |
 
+Vision/screen-grounding smoke test (not part of the scoring suite): Inkling 2 Mini passed 15/15 deterministic checks on a synthetic 1280x720 screenshot ([results](../benchmarks/results/vision-inkling.md)); real screenshots/PDFs and the full validation suite are still pending.
+
 ## Execution protocol (for later)
 
 1. Connect from the PC to the Mac (`ssh macbook`); verify the model server on the Mac answers `GET http://127.0.0.1:8000/v1/models`. Run every test command on the Mac (via SSH session), never on the Windows PC.
