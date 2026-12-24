@@ -6,7 +6,7 @@ The current work is the model-selection round: run every test on every roster mo
 
 ## Active
 
-In execution order; T14 is independent of the round.
+In execution order; T14 is independent of the round and was cancelled on 2026-12-24.
 
 | ID | Task | Status | Issue | Notes |
 | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ In execution order; T14 is independent of the round.
 | T17 | Download Qwen4-35B-A3B and run all tests on Splash | todo | [#18](https://github.com/wakim/local-llm/issues/18) | ~33 GB, download approved. Settle the memory configuration first: the build exceeds the 28G cap |
 | T18 | Download Nemotron Cascade-3 30B-A3B and run all tests on oMLX | todo | [#19](https://github.com/wakim/local-llm/issues/19) | ~17.8 GB, download approved. oMLX support unconfirmed; no vision (text only) |
 | T19 | Compute the composite score and write the decision note | blocked | [#20](https://github.com/wakim/local-llm/issues/20) | Blocked by T16, T17, T18 and T20 |
-| T14 | Install and use the Skyfall app on the Mac, no benchmarks | todo | [#15](https://github.com/wakim/local-llm/issues/15) | Needs Accessibility and Screen Recording permissions. Alpha; keep preview mode |
+| T14 | Install and use the Skyfall app on the Mac, no benchmarks | cancelled | [#15](https://github.com/wakim/local-llm/issues/15) | Cancelled 2026-12-24; issue closed. The app asks for broad permissions; app, data and permissions removed from the Mac |
 
 ## Done
 
