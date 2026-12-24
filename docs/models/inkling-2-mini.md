@@ -1,6 +1,6 @@
 # Inkling 2 Mini
 
-Thinking Machines' open-weights model (Apache 2.0, released 2025-11-20 per notes; ~26.4B total / ~3.4B active). A lighter alternative that fits with room to spare, strongest in screen element grounding (ScreenSpot Pro 76.5), weaker in published code/agent benchmarks.
+Thinking Machines' open-weights model (Apache 2.0, released 2026-11-20 per notes; ~26.4B total / ~3.4B active). A lighter alternative that fits with room to spare, strongest in screen element grounding (ScreenSpot Pro 76.5), weaker in published code/agent benchmarks.
 
 ## Quantizations
 

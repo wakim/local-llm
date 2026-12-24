@@ -9,6 +9,7 @@ Local candidates for a 48 GB Apple Silicon Mac, from the research session on 202
 | **Muse Glimmer 1.5 30B** | Meta, open weights (Dec 18, 2026) | 17-18.6 GB MLX 4-bit; 21.8 GB Unsloth UD-Q5_K_XL | Yes (~23 GB total) | Yes, fits (~24 GB with 8-bit KV; ~31 GB with 16-bit) | Dense ~30B; best published code/agent scores; slower prefill/decode than Qwen4 |
 | Qwen4-35B-A3B | Apache 2.0 (Dec 3/4, 2026) | Strata Balanced 22.6 GB; ISTA Q3_K 16.6 GB; mlx-community oQ4e-mtp 35 GB | Tight (~31-35 GB total) | Tight (~33 GB Balanced + 8-bit KV) | MoE 35B total / 3B active; fastest generation and prefill |
 | Inkling 2 Mini | Thinking Machines, Apache 2.0 (Nov 20, 2026) | ~17 GB 4-bit; Strata SQ-20 19.4 GB | Yes (~31 GB total) | Risky (~34 GB; MTPLX limit ~434k) | Strong screen grounding; weaker published code scores |
+| Nemotron Cascade-3 30B-A3B | NVIDIA, OpenMDW 1.1 (Dec 18, 2026) | 17.8 GB MLX 4-bit | Not measured | Not measured | MoE ~31.6B total / ~3B active, text only; untested on our Mac, tracked as T09 ([model card](nemotron-cascade-3.md)) |
 | Mistral 5 Nano (preview) | Mistral + NVIDIA, open weights (Dec 17, 2026) | 95B total / 7B active; 48 GB fork ~35 GB | No | No | 48 GB version uses an mlx-serve fork; author recommends 32k, up to 64k context; untested on physical 48 GB Macs |
 | Mistral 5 Flash (preview) | Mistral + NVIDIA, open weights | 422B total / 24B active | No | No | Uses ~197 GB in oMLX; server class only |
 

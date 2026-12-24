@@ -18,6 +18,8 @@
 - Thinking Machines announcement: https://thinkingmachines.ai/news/inkling-2-mini/
 - Mistral 5 Nano 48 GB fork: https://huggingface.co/botdevhq/Mistral-5-Nano-95B-MLX-48GB
 - GLM-5.4 Uncensored GSQ-RCO GGUF (AtomicChat): https://huggingface.co/AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF
+- Nemotron Cascade-3 30B-A3B (NVIDIA): https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+- Nemotron Cascade-3 MLX 4-bit (mlx-community): https://huggingface.co/mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit
 - GLM-5.4 uncensored announcement: https://x.com/atomic_chat_hq/status/2135871422903824740
 - llama.cpp GLM Loop support PR #35707: https://github.com/ggml-org/llama.cpp/pull/35707
 

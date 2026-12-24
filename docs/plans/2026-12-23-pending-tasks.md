@@ -16,6 +16,7 @@ Status values: `todo`, `waiting-user` (needs the user at the Mac or router), `bl
 | T06 | Set the Mac to stay awake on AC and High Power mode (`pmset -c sleep 0`) | user | done | [#7](https://github.com/wakim/local-llm/issues/7) | Done 2026-12-23, confirmed by the user |
 | T07 | Verify and run the skyfall backlog cards (SKY-001 to SKY-006) | agent | blocked | [#8](https://github.com/wakim/local-llm/issues/8) | macOS 27.3.1 is in place (23/12/2026); still needs a Swift 6.4+ toolchain, to confirm after the update |
 | T08 | Evaluate GLM-5.4 Uncensored GSQ-RCO IQ1_M (AtomicChat, 185 GB) on the Mac | agent | todo | [#9](https://github.com/wakim/local-llm/issues/9) | [Model card](../models/glm-5.4-uncensored.md); 743B text-only MoE, 185 GB across 5 GGUF shards. Blocked on llama.cpp GLM Loop support (PR #35707) or Atomic Chat support; needs heavy SSD offload on the 48 GB Mac and upstream has only verified 8x 40 GB A100s |
+| T09 | Test Nemotron-Labs Cascade-3 30B-A3B (MLX 4-bit) on the Mac | agent | todo | [#10](https://github.com/wakim/local-llm/issues/10) | [Model card](../models/nemotron-cascade-3.md); 17.78 GB; tool calling, TTFT, decode and peak memory. Splash/oMLX support unverified |
 
 ## Done recently
 
