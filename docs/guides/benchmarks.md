@@ -12,7 +12,7 @@
 3. Mac on AC power, High Power mode, no heavy background apps; one request at a time.
 4. Repeat each measurement 3 times and record all runs; note outliers.
 
-Useful tools on the PC: `curl.exe -w` for timing; or a small Python script in `scripts/` (to be added) that reads `/v1/chat/completions` streaming `usage` and time to first delta.
+Useful tools on the PC: `curl.exe -w` for timing; or `scripts/bench_ttft.py`, which records TTFT, decode speed and peak memory to CSV.
 
 ## Tool-calling validation
 
@@ -32,7 +32,7 @@ From the research session:
 | BFCL v4 | Function calling | Medium | Optional (~20% eval error audit) |
 | tau2-bench | Tools in user conversation | High | Skip (needs user-simulator model) |
 
-Current scoring and tool choices are in [model-validation.md](model-validation.md): hard gates first, then **50% own tasks solved + 30% deterministic suites + 20% time per solved task**. With 20 tasks, 1-2 points difference is a tie -> pick the faster one. Same agent, 128k context, same time limit, recommended temperature per model, reasoning `high` for all models while comparing. **All tests and benchmarks run on the Mac, never on the Windows PC**; the PC is only the SSH control plane. Serve one model at a time locally on the Mac.
+Current scoring and tool choices are in [model-validation.md](model-validation.md): hard gates first, then **50% own tasks solved + 30% deterministic suites + 20% time per solved task**. With 20 tasks, 1-2 points difference is a tie -> pick the faster one. Same agent, same time limit and reasoning effort `low` for all models, matching the recorded Glimmer runs. Inference and suites run on the Mac; OpenCode and the client scripts run on the PC through the tunnel. Serve one model at a time locally on the Mac.
 
 ## Record format
 

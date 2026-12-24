@@ -25,4 +25,4 @@ Daily-driver workstation and control plane:
 ## Useful local capabilities
 
 - OpenSSH client (built into Windows) for key generation and SSH config.
-- None for evaluation: all tests and benchmarks in this repository run on the Mac, never on the Windows PC. The PC is only the SSH control plane / tunnel client.
+- No inference for evaluation: models and quality suites run on the Mac. The PC runs OpenCode (own real tasks) and the client scripts through the SSH tunnel.

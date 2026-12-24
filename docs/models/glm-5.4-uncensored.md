@@ -21,4 +21,4 @@ Experimental text-only GGUF quantization by AtomicChat, announced on 2026-12-23,
 - Needs a llama.cpp build with GLM Loop support ([PR #35707](https://github.com/ggml-org/llama.cpp/pull/35707)) or Atomic Chat/Atomic Engine support, which was still in progress at release.
 - Upstream tested generation on eight 40 GB A100s. Long context, tool calls, and the proposed 12 GB GPU + 32/64 GB RAM + NVMe offload path are unverified.
 - Our Mac (M4 Max, 48 GB unified memory, 1 TB SSD) can store the 185 GB download but cannot hold it in RAM; running it would require heavy SSD offload. The Windows PC (6 GB VRAM, 32 GB RAM) is not a target.
-- Status: tracked as pending task T08 to evaluate later, once GLM Loop support lands. Not a local candidate for now.
+- Status: evaluation (T08) cancelled on 2026-12-24. Does not fit in 48 GB, so it is not a local candidate.

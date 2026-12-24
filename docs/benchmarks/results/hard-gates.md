@@ -7,7 +7,7 @@ Models:
 - **Muse Glimmer 1.5**: `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` (MLX 4-bit QAD INT4, DFlash2 draft)
 - **Inkling 2 Mini**: `lmstudio-community/Inkling-2-Mini-MLX-4bit` (MLX 4-bit affine, DFlash2 draft)
 
-These are the hard gates (section 1) from [model-validation.md](../../guides/model-validation.md). The quality suites (ToolCall-15, coding-agent-bench, local-agent-evals, own real tasks) were not run; benchmark/evaluation work was cancelled on 2026-12-24 per [pending tasks](../../plans/2026-12-23-pending-tasks.md). These results are archived evidence for the two Splash-served candidates.
+These are the hard gates (section 1) from [model-validation.md](../../guides/model-validation.md). Quality suite results are in [model-selection.md](model-selection.md); per-model status is in the [test matrix](../../plans/2026-12-24-model-selection.md#test-matrix).
 
 ## Summary — 14/14 for both models
 
@@ -33,8 +33,8 @@ These are the hard gates (section 1) from [model-validation.md](../../guides/mod
 - `--target` sizes 8k/32k/128k are approximated at 4.5 chars/token; the actual `prompt_tokens` from each response are the values above (Glimmer ~7.9k/31.0k/123.5k, Inkling ~8.6k/34.1k/136.3k because tokenizers differ).
 - Needle prompts share the same filler prefix, so later sizes reused part of the earlier prefix from the in-run cache (e.g. 4,096 cached tokens on Inkling 32k, 4,000 on Glimmer 128k). This does not affect the retrieval result, and these latencies are not a substitute for the cold-prefill measurements in [ttft-splash.csv](ttft-splash.csv).
 - The needle prompt asks for a neutral "reference checksum" (not a secret) so the gate tests retrieval rather than refusal behavior.
-- Hard gates are pass/fail; one run per gate, temperature 0. The 3-trials rule applies to the quality suites, which were not run.
-- Models not covered: **Loyal Puli 30B** (Splash cannot serve it on 48 GB and its MLX runner has no tool calling, so the tool gates are not testable on this hardware); **Qwen4-35B-A3B** and **Nemotron Cascade-3** (not installed); **GLM-5.4** (upstream blocked, not a local candidate).
+- Hard gates are pass/fail; one run per gate, temperature 0. The 3-trials rule applies to the quality suites.
+- Models not covered: **Loyal Puli 30B** (Splash cannot serve it on 48 GB and its MLX runner has no tool calling, so the tool gates are not testable on this hardware); **Qwen4-35B-A3B** (T17) and **Nemotron Cascade-3** (T18), not installed yet; **GLM-5.4** (upstream blocked, not a local candidate).
 - Raw per-gate traces (responses, reasoning, usage, checks): [hard-gates-glimmer.json](hard-gates-glimmer.json) and [hard-gates-inkling.json](hard-gates-inkling.json). Reproduce:
 
 ~~~bash

@@ -1,8 +1,8 @@
 # Deterministic model validation
 
-Plan and criteria for choosing which local model to use for daily work as a coding agent. **All tests in this repository run on the Mac, never on the Windows PC.** The PC is only the SSH control plane and tunnel client; the evaluation host is the MacBook Pro M4 Max, with the model served locally on `http://127.0.0.1:8000`.
+Plan and criteria for choosing which local model to use for daily work as a coding agent. **Inference always runs on the MacBook Pro M4 Max**, served on `http://127.0.0.1:8000`. The quality suites also run on the Mac; OpenCode real tasks and the lightweight client scripts run on the Windows PC through the SSH tunnel.
 
-Status: **hard gates run** for Muse Glimmer 1.5 and Inkling 2 Mini on 2026-12-24 (14/14 each; see [results](../benchmarks/results/hard-gates.md)). The quality suites were cancelled earlier on 2026-12-24 and the work was reopened the same day to choose an OpenCode backend: the full protocol is in progress for Muse Glimmer 1.5, Inkling 2 Mini, Qwen4-35B-A3B and Nemotron-Labs Cascade-3 30B-A3B (see [model-selection.md](../benchmarks/results/model-selection.md) and [2026-12-24-model-selection.md](../plans/2026-12-24-model-selection.md)).
+Status: every test runs on every roster model (Muse Glimmer 1.5, Inkling 2 Mini, Qwen4-35B-A3B, Nemotron-Labs Cascade-3 30B-A3B). What ran and what is missing: [test matrix](../plans/2026-12-24-model-selection.md#test-matrix). Scores: [model-selection.md](../benchmarks/results/model-selection.md).
 
 ## Current state
 
@@ -13,16 +13,18 @@ What already exists in this repo:
 - **Hard gates:** [hard-gates.md](../benchmarks/results/hard-gates.md) records `scripts/hard_gates.py` results for Splash 1.9.1 + Muse Glimmer 1.5 and Inkling 2 Mini (both 14/14 on 2026-12-24; raw JSON in `hard-gates-glimmer.json` and `hard-gates-inkling.json`).
 - **Published vendor/third-party numbers only:** [published.md](../benchmarks/published.md) is not a local oracle.
 
-What is missing: a **programmatic quality oracle** (pass/fail tests on real tasks). Until that runs, we cannot pick the primary model from evidence; the current default is provisional. The quality suites below are being run from 2026-12-24 for the model-selection round (see [model-selection.md](../benchmarks/results/model-selection.md)).
+- **Quality oracles:** ToolCall-15, coding-agent-bench, local-agent-evals and own real tasks, recorded for Muse Glimmer 1.5 only.
+
+What is missing: the same tests on the other three models. Until they run, the current default is provisional.
 
 ## Principles
 
 - **Deterministic oracle, not an LLM judge.** Every pass/fail comes from a program: unit tests, schema validation, exact-match assertions, exit codes.
 - **Pin everything:** engine + version, model repo + revision, quantization, draft model, flags, context length, KV cache format, sampling/temperature, reasoning effort, agent harness + commit, task fixture commit.
-- **Same harness for every model:** same system prompt, tool schema, time limit and context. Use OpenCode as the client for the real-task tests, running on the Mac.
+- **Same harness for every model:** same system prompt, tool schema, time limit and context. Use OpenCode as the client for the real-task tests, running on the PC through the tunnel.
 - **Repeat and report distribution:** 3 trials per task (consistency), pass rate + time per solved task. Note: LLM generation is not bit-deterministic even at `temperature: 0`; determinism comes from the oracle, fixed configuration and repeated runs.
 - **Keep raw traces** (requests, tool calls, diffs, stdout/stderr) so failures can be audited.
-- **One model at a time**, Mac on AC power / High Power mode, no heavy background apps, server memory within the 28G cap.
+- **One model at a time**, Mac on AC power / High Power mode, no heavy background apps, server memory within the 28G cap (Qwen4 needs an exception, see the plan).
 - **Hard gates first:** a model that fails structured tool calling or produces invalid tool JSON is not eligible as the primary coding model, regardless of speed or benchmark scores.
 
 ## Criteria
@@ -48,7 +50,7 @@ Run every selected suite with 3 trials per task and record pass/fail, consistenc
 - **ToolCall-15:** 15 mocked tool-use scenarios across 5 categories.
 - **coding-agent-bench:** 9 Python implementation tasks with hidden tests (direct API and/or harness-assisted).
 - **local-agent-evals:** deterministic tool/restraint/code-self-heal/math, 12-case briefing and 25-email prompt-injection shuffle.
-- **evanwtf/local-llm:** real repository at a pinned commit with the repo's own test suite as oracle, OpenCode as primary harness.
+- **evanwtf/local-llm** (optional, not in this round's matrix): real repository at a pinned commit with the repo's own test suite as oracle, OpenCode as primary harness.
 
 ### 3. Efficiency (already measurable)
 
@@ -115,23 +117,18 @@ Score = 50% own real tasks solved
 
 ## Current model status and gaps
 
-| Model | Performance measured | Tool calling | Quality oracle | Status |
-| --- | --- | --- | --- | --- |
-| Muse Glimmer 1.5 + Splash | Yes (TTFT, decode, memory; 64k-400k long context) | Validated (smoke test); hard gates 14/14 (2026-12-24) | Suite results + own real tasks 15/18 (2026-12-24) | Provisional default for code/agent work; composite score pending |
-| Inkling 2 Mini + Splash | Yes (faster prefill, lower memory) | Validated (smoke test); hard gates 14/14 (2026-12-24) | Not run | Strong fast/vision candidate; weaker published code scores |
-| Loyal Puli 30B | Yes (mlx runner, draft and 21k context) | Not testable on this hardware (no tools in the MLX runner; the 16-bit vLLM route exceeds the Mac's 48 GB) | Not run | Experimental; not eligible for agent work yet |
-| Qwen4-35B-A3B | Not measured locally | Not validated | Not run | Speed / long-context fallback candidate; not installed |
+See the [test matrix](../plans/2026-12-24-model-selection.md#test-matrix), the only place where per-model status is tracked. Muse Glimmer 1.5 is the provisional default until the round ends. Loyal Puli 30B is outside the roster because it has no tool-calling runner on this hardware.
 
-Vision/screen-grounding smoke test (not part of the scoring suite): Inkling 2 Mini passed 15/15 deterministic checks on a synthetic 1280x720 screenshot ([results](../benchmarks/results/vision-inkling.md)); real screenshots/PDFs and the full validation suite are still pending.
+The vision smoke test is not part of the composite score.
 
-## Execution protocol (for later)
+## Execution protocol
 
-1. Connect from the PC to the Mac (`ssh macbook`); verify the model server on the Mac answers `GET http://127.0.0.1:8000/v1/models`. Run every test command on the Mac (via SSH session), never on the Windows PC.
+1. Connect from the PC to the Mac (`ssh macbook`); verify the model server on the Mac answers `GET http://127.0.0.1:8000/v1/models`. Run the suites on the Mac via SSH; run OpenCode and the client scripts on the PC through the tunnel.
 2. Put the Mac on AC power / High Power mode; stop other heavy apps; serve one model at a time.
 3. Record the exact config for the model under test (same fields as the CSV in [benchmarks.md](benchmarks.md)).
-4. Run hard gates first: structured tool calls (auto/required/restraint/loop), exact-context retrieval, instruction/format checks. Stop and record failure if a gate fails.
+4. Run hard gates first: structured tool calls (auto/required/restraint/loop), exact-context retrieval, instruction/format checks. If a gate fails, record it: the model is not eligible as primary, but the remaining tests still run where they can.
 5. Run ToolCall-15, then coding-agent-bench and local-agent-evals; save raw JSON/traces under `docs/benchmarks/results/`.
-6. Run the 5–10 own tasks through OpenCode with 3 trials each; save `real-tasks.md`.
+6. Run the 5–10 own tasks through OpenCode with 3 trials each; save `real-tasks-<name>.jsonl` and update `real-tasks.md`. Then run the performance, long-context and vision tests from the matrix.
 7. Compute the score and commit results + a decision note in `docs/decisions/`.
 8. Only after the evidence exists, promote the primary model and update ADR 0001 and the README.
 
@@ -139,7 +136,7 @@ Vision/screen-grounding smoke test (not part of the scoring suite): Inkling 2 Mi
 
 - [ ] No LLM judge in any pass/fail decision.
 - [ ] Same agent/harness, prompts, tools, limits and fixtures for every model.
-- [ ] Tests run on the Mac only; the Windows PC is used only as SSH control plane.
+- [ ] Inference and suites on the Mac; only OpenCode and the client scripts on the PC.
 - [ ] Revisions, flags and sampling pinned and recorded.
 - [ ] 3 trials per task; raw traces kept.
 - [ ] Hard gates reported separately from the composite score.

@@ -31,3 +31,7 @@ Strata's own packages use `.strata` files tied to the Strata engine; switching t
 ## Benchmarks
 
 See [published benchmarks](../benchmarks/published.md). Qwen4 trails Glimmer on published code/agent scores (DeepSWE 63.0 vs 74.1, Terminal-Bench 21.2 vs 34.9) but generates faster and uses more tokens per task (205k vs 66k).
+
+## Test plan (T17)
+
+Not installed yet. Runs every test in the [test matrix](../plans/2026-12-24-model-selection.md#test-matrix) with `mlx-community/Qwen4-35B-A3B-4bit` (~33 GB) on Splash 1.9.1. That build exceeds the 28G cap used for the other models, so the memory configuration comes first. Tracked in [#18](https://github.com/wakim/local-llm/issues/18).

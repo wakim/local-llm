@@ -1,6 +1,6 @@
 # Local measurement results
 
-This folder stores our own measurements on the M4 Max 48 GB MacBook.
+This folder stores our own measurements on the M4 Max 48 GB MacBook. What is still missing per model: [test matrix](../../plans/2026-12-24-model-selection.md#test-matrix).
 
 Measured on 2026-12-23 (macOS 26.7.2, Splash 1.9.1, Muse Glimmer 1.5 MLX 4-bit QAD, DFlash2 draft, flags `--reasoning-effort low --persistent-cache --idle-release off --max-memory 28G`, measured from the Windows PC through the SSH tunnel with `scripts/bench_ttft.py`):
 
@@ -66,7 +66,7 @@ Splash 1.9.1 + Inkling 2 Mini, synthetic 1280x720 screenshot, 3 runs per case vi
 - Needle prompt tokens (Glimmer / Inkling): 7,920 / 8,595 (8k, 17.0 s / 8.1 s), 31,029 / 34,131 (32k, 72.7 s / 31.6 s), 123,479 / 136,290 (128k, 396.7 s / 188.5 s); exact checksum returned in all six runs.
 - Peak memory: 21.8 GB (Glimmer) and 21.23 GB (Inkling), memory pressure normal, no truncation/crash.
 - Summary, method and limits: [hard-gates.md](hard-gates.md). Raw traces: [hard-gates-glimmer.json](hard-gates-glimmer.json), [hard-gates-inkling.json](hard-gates-inkling.json).
-- Not covered: Loyal Puli 30B (no tool calling in its MLX runner; Splash cannot serve it on 48 GB), Qwen4-35B-A3B and Nemotron Cascade-3 (not installed). The quality suites were not run (benchmark/evaluation work cancelled 2026-12-24).
+- Not covered: Loyal Puli 30B (no tool calling in its MLX runner; Splash cannot serve it on 48 GB), Qwen4-35B-A3B and Nemotron Cascade-3 (not installed yet, T17 and T18).
 
 ## Model selection for OpenCode (2026-12-24)
 
@@ -79,6 +79,7 @@ Glimmer 1.5 results (Mac, 2026-12-24): ToolCall-15 **93/100** (28/30; only TC-03
 | File | What it records |
 | --- | --- |
 | `ttft-splash.csv` | Cold/warm TTFT, prompt tokens, prefill tok/s, decode tok/s, context size, engine flags, date |
+| `ttft-inkling.csv` | Same for Inkling 2 Mini on Splash |
 | `ttft-omlx.csv` | Same for oMLX (with/without `a8_prefill_enabled`, DFlash on/off) |
 | `agent-tool-calls.md` | Tool-calling validation notes per engine |
 | `vision-inkling.md` | Vision/screen-grounding smoke test summary for Inkling 2 Mini |

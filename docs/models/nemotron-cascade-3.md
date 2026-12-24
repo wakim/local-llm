@@ -28,9 +28,6 @@ NVIDIA's open MoE model for agentic coding, published on Hugging Face on 2026-12
 
 On these numbers it is close to Qwen4 rather than clearly ahead.
 
-## Test plan (T09)
+## Test plan (T18)
 
-1. Download the MLX 4-bit build on the Mac and serve it with MLX-LM.
-2. Smoke-test tool calling (`auto`, `required`, tool-result loop, no-tool restraint), as in [agent-tool-calls.md](../benchmarks/results/agent-tool-calls.md).
-3. Measure cold/warm TTFT, decode speed and peak memory at ~4k, 11k and 32k tokens with `scripts/bench_ttft.py`.
-4. Save the results under `docs/benchmarks/results/` and compare with Muse Glimmer 1.5 and Inkling 2 Mini.
+Not installed yet. Runs every test in the [test matrix](../plans/2026-12-24-model-selection.md#test-matrix) except vision (text-only model), served on oMLX, or MLX-LM if oMLX cannot load it. Tracked in [#19](https://github.com/wakim/local-llm/issues/19).

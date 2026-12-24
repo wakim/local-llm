@@ -22,12 +22,15 @@ Run **Muse Glimmer 1.5 30B** on the MacBook (primary inference server), control 
 - [x] Measure cold/warm TTFT and decode speed on the M4 Max
 - [x] Optimize TTFT (prewarm, lean prompts, oMLX and int8-prefill comparison)
 - [x] Validate tool calling (`auto` and `required`) on Splash for Muse Glimmer 1.5 and Inkling 2 Mini ([notes](docs/benchmarks/results/agent-tool-calls.md))
-- [ ] Use the Mac endpoint from a coding agent on the PC for a real task
+- [x] Use the Mac endpoint from a coding agent on the PC for a real task (OpenCode, 6 own tasks, [notes](docs/benchmarks/results/real-tasks.md))
 - [x] Run Loyal Puli 30B (ternary, 6.5 GiB) on the Mac and record measurements in [docs/benchmarks/results/puli-local.md](docs/benchmarks/results/puli-local.md)
 - [x] Benchmark Inkling 2 Mini on Splash (TTFT/decode at 4k/11k/32k) and record it in [docs/benchmarks/results/ttft-inkling.csv](docs/benchmarks/results/ttft-inkling.csv)
 - [x] Benchmark Muse Glimmer 1.5 long context on Splash (64k/128k/400k prompt tokens) after the macOS 27.3.1 update and record it in [docs/benchmarks/results/README.md](docs/benchmarks/results/README.md) and [ttft-splash.csv](docs/benchmarks/results/ttft-splash.csv)
 - [x] Vision/screen-grounding smoke test for Inkling 2 Mini: 15/15 deterministic checks passed ([notes](docs/benchmarks/results/vision-inkling.md))
 - [x] Hard gates for Muse Glimmer 1.5 and Inkling 2 Mini: 14/14 deterministic checks each ([notes](docs/benchmarks/results/hard-gates.md))
+- [x] Quality suites and own real tasks for Muse Glimmer 1.5 ([results](docs/benchmarks/results/model-selection.md))
+- [ ] Run every test on every roster model: Muse Glimmer 1.5, Inkling 2 Mini, Qwen4-35B-A3B and Nemotron Cascade-3 ([test matrix](docs/plans/2026-12-24-model-selection.md))
+- [ ] Compute the composite score and choose the OpenCode backend
 
 ## Repository map
 
@@ -41,7 +44,7 @@ Run **Muse Glimmer 1.5 30B** on the MacBook (primary inference server), control 
 | `docs/plans/` | Phased execution plans |
 | `docs/decisions/` | Architecture Decision Records (ADRs) |
 | `docs/backlog/` | Real coding-task backlog for deterministic model evaluation (cards with prompt + hidden-test oracle) |
-| `scripts/` | Helper scripts (install, prewarm, benchmark) to be added |
+| `scripts/` | Helper scripts and fixtures: benchmarks, hard gates, vision, real tasks, prewarm, Mac discovery |
 | `docs/sources.md` | Consolidated list of sources |
 
 ## Recommended setup at a glance
@@ -58,6 +61,6 @@ Start here: [Initial setup plan](docs/plans/2026-12-23-initial-setup.md) and [In
 ## Notes
 
 - All repository documentation is written in English on purpose.
-- All tests and benchmarks in this repository run on the Mac, never on the Windows PC; the PC is only the SSH control plane.
+- Inference always runs on the Mac. The quality suites also run there; OpenCode real tasks and the lightweight client scripts run on the PC through the SSH tunnel.
 - Estimates and community numbers are labelled as such; only measurements saved under `docs/benchmarks/results/` are from this hardware.
 - No secrets, private keys, or real LAN IPs belong in this public repository. SSH examples use the alias `macbook` and placeholders such as `<MAC_USER>` and `<MAC_IP>`.

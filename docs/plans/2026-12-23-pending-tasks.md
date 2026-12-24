@@ -1,34 +1,52 @@
-# Pending tasks
+# Tasks
 
-Consolidated work as of 2026-12-23 (updated 2026-12-24: benchmark tasks cancelled earlier in the day, then reopened as the model-selection round T15-T19 for OpenCode; T14 also active), gathered from the [initial setup plan](2026-12-23-initial-setup.md), the [validation guide](../guides/model-validation.md), the [results README](../benchmarks/results/README.md) and the [backlog](../backlog/README.md).
+Every task with its GitHub issue. Updated 2026-12-24.
 
-Status values: `todo`, `waiting-user` (needs the user at the Mac or router), `blocked`, `done`, `cancelled`.
+The current work is the model-selection round: run every test on every roster model. Which test ran on which model is tracked only in the [test matrix](2026-12-24-model-selection.md#test-matrix).
 
-On 2026-12-24 the benchmark and evaluation work (T01, T02, T04, T05, T07-T10, T12, T13 and the skyfall card backlog in [#1](https://github.com/wakim/local-llm/issues/1)) was cancelled and its issues closed. Later the same day the user reopened the work as the **model-selection round** to pick the best local model as an OpenCode backend on the PC through the SSH tunnel: T15-T19 ([plan](2026-12-24-model-selection.md), [results](../benchmarks/results/model-selection.md)). T14 remains active too.
+## Active
 
-## Tasks
+In execution order; T14 is independent of the round.
 
-| ID | Task | Owner | Status | Issue | Blocker / notes |
-| --- | --- | --- | --- | --- | --- |
-| T01 | Use the Mac endpoint from a coding agent on the PC for one real task | agent | cancelled | [#2](https://github.com/wakim/local-llm/issues/2) | Cancelled 2026-12-24; issue closed. Needs Splash up on the Mac plus the SSH tunnel; last open item in the README status |
-| T02 | Create `docs/benchmarks/results/real-tasks.md` and record the first real-task run | agent | cancelled | [#3](https://github.com/wakim/local-llm/issues/3) | Cancelled 2026-12-24; issue closed. After T01; the column set is in the validation guide |
-| T03 | Vision/screen-grounding smoke test for Inkling 2 Mini | agent | done | [#4](https://github.com/wakim/local-llm/issues/4) | Done 2026-12-24: 15/15 deterministic checks on a synthetic 1280x720 screenshot; see [vision-inkling.md](../benchmarks/results/vision-inkling.md) |
-| T04 | Run the model-validation suite: hard gates first, then ToolCall-15, coding-agent-bench and local-agent-evals | agent | cancelled | [#5](https://github.com/wakim/local-llm/issues/5) | Cancelled 2026-12-24; issue closed. The suite is documented but has never run; needs a clean commit and the Mac serving one model |
-| T05 | Compare Puli and Glimmer on the same prompts for answer quality | agent | cancelled | [#6](https://github.com/wakim/local-llm/issues/6) | Cancelled 2026-12-24; issue closed. Needs Splash up for Glimmer and the MLX runner for Puli |
-| T06 | Set the Mac to stay awake on AC and High Power mode (`pmset -c sleep 0`) | user | done | [#7](https://github.com/wakim/local-llm/issues/7) | Done 2026-12-23, confirmed by the user |
-| T07 | Verify and run the skyfall backlog cards (SKY-001 to SKY-006) | agent | cancelled | [#8](https://github.com/wakim/local-llm/issues/8) | Cancelled 2026-12-24; issue closed. macOS 27.3.1 is in place (23/12/2026); still needs a Swift 6.4+ toolchain, to confirm after the update |
-| T08 | Evaluate GLM-5.4 Uncensored GSQ-RCO IQ1_M (AtomicChat, 185 GB) on the Mac | agent | cancelled | [#9](https://github.com/wakim/local-llm/issues/9) | Cancelled 2026-12-24; issue closed. [Model card](../models/glm-5.4-uncensored.md); 743B text-only MoE, 185 GB across 5 GGUF shards. Blocked on llama.cpp GLM Loop support (PR #35707) or Atomic Chat support; needs heavy SSD offload on the 48 GB Mac and upstream has only verified 8x 40 GB A100s |
-| T09 | Test Nemotron-Labs Cascade-3 30B-A3B (MLX 4-bit) on the Mac | agent | cancelled | [#10](https://github.com/wakim/local-llm/issues/10) | Cancelled 2026-12-24; issue closed. [Model card](../models/nemotron-cascade-3.md); 17.78 GB; tool calling, TTFT, decode and peak memory. Splash/oMLX support unverified |
-| T10 | Prewarm Splash with the real coding agent's system prompt and tools | agent | cancelled | [#11](https://github.com/wakim/local-llm/issues/11) | Cancelled 2026-12-24; issue closed. `scripts/prewarm.py` sends the synthetic benchmark prompt, so a real agent request should not hit that cache. Done when the first real request is a prefix-cache hit |
-| T11 | Measure Muse Glimmer 1.5 TTFT, decode and peak memory at 64k, 128k and 400k | agent | done | [#12](https://github.com/wakim/local-llm/issues/12) | Done 2026-12-24: ~10k re-baseline on macOS 27.3.1 (22.2 s cold) plus 64k/128k/400k (cold 163.5 s / 464.1 s / 2,364.8 s; peak 20.9 / 21.3 / 23.1 GB); see `ttft-splash.csv` and the results README |
-| T12 | Benchmark Qwen4-35B-A3B on the Mac | agent | cancelled | [#13](https://github.com/wakim/local-llm/issues/13) | Cancelled 2026-12-24; issue closed. [Model card](../models/qwen4-35b-a3b.md); community prefill ~1,400 tok/s is not measured here. Same prompts as Glimmer, plus a tool-calling check |
-| T13 | Retest Glimmer on Strata | agent | cancelled | [#14](https://github.com/wakim/local-llm/issues/14) | Cancelled 2026-12-24; issue closed. [Engine notes](../engines/strata.md); the metallib failure was seen on macOS 26.x and the Mac is now on 27.3.1, so it may start. Not yet confirmed |
-| T14 | Install and use the Skyfall app on the Mac, no benchmarks | agent | todo | [#15](https://github.com/wakim/local-llm/issues/15) | Local-first computer-use agent on the Apple Neural Engine (Gemma 4 E2B via LiteRT-LM + Apple Core AI, ~3.2 GB model). Needs Apple silicon, macOS 27+ (Mac is on 27.3.1), Accessibility and Screen Recording permissions. Alpha; keep preview mode |
-| T15 | Finish Muse Glimmer 1.5 validation in the model-selection round: 6 own tasks via OpenCode on the PC (3 trials) and record results | agent | done | [#16](https://github.com/wakim/local-llm/issues/16) | Done 2026-12-24: own real tasks **15/18 (83.3%)**, pass^3 5/6 (RT-04 0/3); see [real-tasks.md](../benchmarks/results/real-tasks.md) and `real-tasks-glimmer.jsonl`. Suites earlier same day: hard gates 14/14, ToolCall-15 93/100, local-agent-evals 93.3% runner / 12/12 briefing / 6/6 shuffle, coding-agent-bench mean 794.7/900 |
-| T16 | Run validation suites and real tasks for Inkling 2 Mini | agent | todo | [#17](https://github.com/wakim/local-llm/issues/17) | Hard gates archived 14/14; ToolCall-15, coding-agent-bench, local-agent-evals and the 6 own tasks pending. Suites on the Mac at `~/llm/suites`; OpenCode tasks on the PC via the tunnel |
-| T17 | Download Qwen4-35B-A3B (MLX 4-bit) and run the full validation on Splash | agent | todo | [#18](https://github.com/wakim/local-llm/issues/18) | Download approved 2026-12-24: `mlx-community/Qwen4-35B-A3B-4bit` (~33 GB), not started. Hard gates + suites + own tasks |
-| T18 | Download Nemotron-Labs Cascade-3 30B-A3B (MLX 4-bit) and validate on oMLX | agent | todo | [#19](https://github.com/wakim/local-llm/issues/19) | Download approved 2026-12-24: `mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit` (~17.8 GB), not started. Splash lists no Cascade support, use oMLX |
-| T19 | Compute the composite score and write the model-selection decision note | agent | blocked | [#20](https://github.com/wakim/local-llm/issues/20) | Blocked by T15-T18. Score 50/30/20 per validation guide; decision note in `docs/decisions/` plus ADR 0001/README update |
+| ID | Task | Status | Issue | Notes |
+| --- | --- | --- | --- | --- |
+| T20 | Run the vision smoke test on Muse Glimmer 1.5 | todo | [#21](https://github.com/wakim/local-llm/issues/21) | Only gap left for Glimmer |
+| T16 | Run all remaining tests on Inkling 2 Mini | todo | [#17](https://github.com/wakim/local-llm/issues/17) | Already installed. Missing: three suites, own real tasks, short chat and 64k-400k |
+| T17 | Download Qwen4-35B-A3B and run all tests on Splash | todo | [#18](https://github.com/wakim/local-llm/issues/18) | ~33 GB, download approved. Settle the memory configuration first: the build exceeds the 28G cap |
+| T18 | Download Nemotron Cascade-3 30B-A3B and run all tests on oMLX | todo | [#19](https://github.com/wakim/local-llm/issues/19) | ~17.8 GB, download approved. oMLX support unconfirmed; no vision (text only) |
+| T19 | Compute the composite score and write the decision note | blocked | [#20](https://github.com/wakim/local-llm/issues/20) | Blocked by T16, T17, T18 and T20 |
+| T14 | Install and use the Skyfall app on the Mac, no benchmarks | todo | [#15](https://github.com/wakim/local-llm/issues/15) | Needs Accessibility and Screen Recording permissions. Alpha; keep preview mode |
+
+## Done
+
+| ID | Task | Issue | Result |
+| --- | --- | --- | --- |
+| T03 | Vision smoke test for Inkling 2 Mini | [#4](https://github.com/wakim/local-llm/issues/4) | 15/15; [vision-inkling.md](../benchmarks/results/vision-inkling.md) |
+| T06 | Mac awake on AC and High Power mode | [#7](https://github.com/wakim/local-llm/issues/7) | Confirmed by the user on 2026-12-23 |
+| T11 | Glimmer TTFT, decode and memory at 64k, 128k and 400k | [#12](https://github.com/wakim/local-llm/issues/12) | [Results README](../benchmarks/results/README.md) |
+| T15 | Glimmer suites and own real tasks | [#16](https://github.com/wakim/local-llm/issues/16) | 15/18 real tasks; [model-selection.md](../benchmarks/results/model-selection.md) |
+
+## Replaced
+
+Cancelled on 2026-12-24, then covered when the benchmark work was reopened the same day.
+
+| ID | Task | Issue | Covered by |
+| --- | --- | --- | --- |
+| T01 | Use the Mac endpoint from a coding agent on the PC | [#2](https://github.com/wakim/local-llm/issues/2) | T15 (done) |
+| T02 | Create `real-tasks.md` and record the first run | [#3](https://github.com/wakim/local-llm/issues/3) | T15 (done) |
+| T04 | Run the model-validation suite | [#5](https://github.com/wakim/local-llm/issues/5) | T15 (done), T16, T17, T18, T20 |
+| T09 | Test Nemotron Cascade-3 | [#10](https://github.com/wakim/local-llm/issues/10) | T18 |
+| T12 | Benchmark Qwen4-35B-A3B | [#13](https://github.com/wakim/local-llm/issues/13) | T17 |
+
+## Cancelled
+
+| ID | Task | Issue | Why it stays out |
+| --- | --- | --- | --- |
+| T05 | Compare Puli and Glimmer answer quality | [#6](https://github.com/wakim/local-llm/issues/6) | Puli is outside the roster: no tool-calling runner on this hardware |
+| T07 | Verify and run the skyfall cards SKY-001 to SKY-006 | [#8](https://github.com/wakim/local-llm/issues/8), [#1](https://github.com/wakim/local-llm/issues/1) | Not in this round; needs a Swift 6.4+ toolchain. RT-01..RT-06 are the own real tasks |
+| T08 | Evaluate GLM-5.4 Uncensored | [#9](https://github.com/wakim/local-llm/issues/9) | 185 GB, does not fit in 48 GB |
+| T10 | Prewarm Splash with the real agent prompt | [#11](https://github.com/wakim/local-llm/issues/11) | Latency optimization, not a model test |
+| T13 | Retest Glimmer on Strata | [#14](https://github.com/wakim/local-llm/issues/14) | Engine test, not a model test |
 
 ## Done recently
 

@@ -47,4 +47,4 @@ Splash cannot serve Puli. The weights use the packed ternary format `glimmer-ter
 
 - ~~Try `--draft`~~ done 2026-12-23: no clear win on the M4 Max (see observations); the 5.5 GB draft is already downloaded.
 - Tool calls remain untestable on this hardware: the vLLM route needs the 16-bit unpacked model (~56 GB), more than the Mac's 48 GB, and the PC's 6 GB VRAM is too small for the packed CUDA runner.
-- Run the same prompts through Glimmer 1.5 on Splash for a side-by-side quality comparison.
+- No further tests planned: Puli is outside the [model-selection roster](../../plans/2026-12-24-model-selection.md) because it has no tool-calling runner here.

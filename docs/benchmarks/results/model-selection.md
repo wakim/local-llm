@@ -8,21 +8,23 @@ Roster (decided 2026-12-24):
 
 | Model | Build | Engine | Status |
 | --- | --- | --- | --- |
-| Muse Glimmer 1.5 30B | `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` | Splash 1.9.1 | validation complete (composite pending T19) |
-| Inkling 2 Mini | `lmstudio-community/Inkling-2-Mini-MLX-4bit` | Splash 1.9.1 | queued |
-| Qwen4-35B-A3B | `mlx-community/Qwen4-35B-A3B-4bit` (33 GB, download approved) | Splash 1.9.1 | queued |
-| Nemotron-Labs Cascade-3 30B-A3B | `mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit` (17.8 GB, download approved) | oMLX (Splash lists no Cascade support) | queued |
+| Muse Glimmer 1.5 30B | `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` | Splash 1.9.1 | scored tests complete; vision pending (T20) |
+| Inkling 2 Mini | `lmstudio-community/Inkling-2-Mini-MLX-4bit` | Splash 1.9.1 | hard gates, vision and ~5k-30k speed done; rest queued (T16) |
+| Qwen4-35B-A3B | `mlx-community/Qwen4-35B-A3B-4bit` (33 GB, download approved) | Splash 1.9.1 | queued (T17) |
+| Nemotron-Labs Cascade-3 30B-A3B | `mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit` (17.8 GB, download approved) | oMLX (Splash lists no Cascade support) | queued (T18) |
 
 Excluded: Mistral 5 Flash and GLM-5.4 Uncensored (do not fit 48 GB); Mistral 5 Nano
 48 GB fork (custom mlx-serve fork, untested on physical 48 GB Macs); Loyal Puli 30B
 (no OpenAI-compatible tool-calling runner on this hardware).
+
+Which tests ran on which model: [test matrix](../../plans/2026-12-24-model-selection.md#test-matrix).
 
 Method: full protocol from [model-validation.md](../../guides/model-validation.md).
 Suites run on the Mac; the OpenCode real tasks run on the PC through the tunnel.
 Settings per model: Splash flags `--reasoning-effort low --persistent-cache --idle-release off --max-memory 28G`,
 one model at a time, clean cache per model for the hard gates (already archived).
 
-## Muse Glimmer 1.5 30B — intermediate results
+## Muse Glimmer 1.5 30B
 
 ### Hard gates (archived, [hard-gates.md](hard-gates.md))
 

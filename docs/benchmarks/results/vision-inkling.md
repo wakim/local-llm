@@ -31,4 +31,4 @@ Notes:
 
 ## Scope and limits
 
-Smoke test only: one synthetic dark-theme English screenshot with two large grounding targets. It does not cover real screenshots, PDFs/video, dense document OCR, small icons/targets, other languages, or multi-step agent loops. Real coding tasks and the rest of the validation suite remain unrun.
+Smoke test only: one synthetic dark-theme English screenshot with two large grounding targets. It does not cover real screenshots, PDFs/video, dense document OCR, small icons/targets, other languages, or multi-step agent loops.

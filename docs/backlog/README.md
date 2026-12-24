@@ -1,5 +1,7 @@
 # Task backlog
 
+> Status: on hold. The skyfall cards were cancelled on 2026-12-24 (T07) and are not part of the [model-selection matrix](../plans/2026-12-24-model-selection.md#test-matrix), which uses RT-01..RT-06 in `scripts/fixtures/real-tasks/`.
+
 Backlog of real coding tasks used to test local models with deterministic oracles (see [model validation](../guides/model-validation.md)). Each card describes one self-contained task on a real repository at a pinned commit.
 
 The backlog starts with [PycKamil/skyfall](https://github.com/PycKamil/skyfall), a local-first macOS computer-use agent written in Swift (MIT). Its commits are small, focused, and already carry unit tests, which makes them good replay tasks.
@@ -93,7 +95,7 @@ Never give the model anything outside `## Prompt`: `reference_commit`, `expected
    cd swift && swift test --filter "<test_filter>"
    ```
 
-4. Record the trial in [real-tasks.md](../benchmarks/results/real-tasks.md) when that file is created (pass/fail, wall time, tokens, model/config, raw trace path). Three trials per task.
+4. Record the trial in [real-tasks.md](../benchmarks/results/real-tasks.md) (pass/fail, wall time, tokens, model/config, raw trace path). Three trials per task.
 
 ## Status and verification
 
