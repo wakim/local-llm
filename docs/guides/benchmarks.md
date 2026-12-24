@@ -2,7 +2,7 @@
 
 ## TTFT measurement protocol
 
-1. Use a fixed prompt set: a short chat (~1k tokens), a 10.7k-token agent prompt (system prompt + tool schemas), and optionally 32k/128k prompts.
+1. Use a fixed prompt set: a short chat (~1k tokens), a 10.7k-token agent prompt (system prompt + tool schemas), and optionally 32k/128k/400k prompts. For prompts above ~128k pass `--timeout 5400` to `scripts/bench_ttft.py`: the 400k prefill alone takes ~39 min.
 2. For each config record:
    - Engine + version, model repo/revision, quantization, draft model, flags (`--persistent-cache`, `--reasoning-effort`, KV format, `a8_prefill_enabled`, `SPLASH_GLIMMER_INT8_PREFILL`).
    - Cold run: fresh server/model load, use `stream=true` and time until the first content/reasoning delta.

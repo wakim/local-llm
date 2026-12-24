@@ -124,6 +124,7 @@ def main():
     ap.add_argument("--target-tokens", type=int, default=10700)
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--max-tokens", type=int, default=256)
+    ap.add_argument("--timeout", type=int, default=1800, help="socket timeout in seconds; long-context prefill needs more than 600s")
     ap.add_argument("--label", default="cold", help="cold_warm field: cold, warm or cached")
     ap.add_argument("--notes", default="")
     ap.add_argument("--csv", default="")
@@ -161,7 +162,7 @@ def main():
 
     rows = []
     for run in range(1, args.runs + 1):
-        ttft, total, usage, deltas = post_stream(host, port, payload, timeout=600)
+        ttft, total, usage, deltas = post_stream(host, port, payload, timeout=args.timeout)
         completion = (usage or {}).get("completion_tokens") or deltas
         prompt_tokens = (usage or {}).get("prompt_tokens")
         decode = (completion - 1) / (total - ttft) if ttft and total > ttft and completion > 1 else None

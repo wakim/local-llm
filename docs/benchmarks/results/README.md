@@ -13,6 +13,19 @@ Measured on 2026-12-23 (macOS 26.7.2, Splash 1.9.1, Muse Glimmer 1.5 MLX 4-bit Q
 
 After a restart with the persistent cache kept, the 10.4k agent prompt produced its first token in 0.29–0.44 s instead of 22.2 s. Warm runs are complete prefix-cache hits, so they skip prefill almost entirely.
 
+## Long context (2026-12-24, macOS 27.3.1)
+
+Same engine, model, flags and method, with a fresh server and clean cache dir per prompt size (cold-1 is genuinely uncached; cold-2 and cold-3 are in-run prefix-cache hits). Re-ran the ~10k baseline first because the Mac moved from macOS 26.7.2 to 27.3.1: cold TTFT stayed at 22.2 s. The 400k run used `scripts/bench_ttft.py --timeout 5400` because its prefill alone takes ~39 min.
+
+| Prompt | Prompt tokens | Cold TTFT | Prefill tok/s | Warm TTFT | Decode tok/s | Peak memory |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Agent (~10k re-baseline) | 10,389 | 22.2 s | 468 | 0.24–0.26 s | 104–108 | 20.5 GB |
+| Agent | 63,973 | 163.5 s | 391 | 0.23–0.24 s | 79–88 | 20.9 GB |
+| Agent | 127,857 | 464.1 s | 276 | 0.39–0.50 s | 68–74 | 21.3 GB |
+| Agent | 399,661 | 2,364.8 s (~39.4 min) | 169 | 0.49–0.50 s | 45–51 | 23.1 GB |
+
+Prefill speed falls steadily with context (468 -> 391 -> 276 -> 169 tok/s), and decode drops from ~107 to ~49 tok/s at 400k, while peak memory stays well inside the 28G cap (int8 KV; 23.1 GB at 400k). Prefix-cache hits remain ~0.5 s even at 400k, so the cost is concentrated in the first uncached prompt read.
+
 oMLX 0.8.9 comparison (same prompt, `a8_prefill_enabled` on, DFlash2 block 8; `ttft-omlx.csv`): 51.5 s cold TTFT (10,466 tokens, ~203 tok/s prefill), 0.33–0.54 s warm, 58–85 tok/s decode. Splash is 2.3x faster at cold prefill and ~1.4x at decode on this Mac.
 
 ## Inkling 2 Mini

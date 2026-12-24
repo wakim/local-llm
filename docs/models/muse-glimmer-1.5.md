@@ -81,6 +81,6 @@ oMLX settings that matter per the author: 4-bit drafter > 8-bit > BF16; block 8 
 
 ## Known caveats
 
-- Dense architecture means lower tok/s than Qwen4; long contexts (>64k) get slow to read: oMLX ~200-250 tok/s prefill gives ~2.5 min for 32k, ~10 min for 128k, ~33 min for 400k (estimates). Use Glimmer for code up to ~64k in daily work; use Qwen4 for long contexts or quick answers.
+- Dense architecture means lower tok/s than Qwen4; long contexts (>64k) get slow to read. Measured on this M4 Max (Splash 1.9.1, int8 KV): prefill 468 tok/s at 10k, 391 at 64k, 276 at 128k and 169 at 400k; cold TTFT 22.2 s / 163.5 s / 464.1 s / ~39.4 min, decode falls from ~107 to ~49 tok/s, and peak memory rises from 20.5 to 23.1 GB at 400k (warm cache hits stay ~0.5 s). oMLX is slower: ~200-250 tok/s prefill, roughly 2.5 min for 32k and ~33 min for 400k. Use Glimmer for code up to ~64k in daily work; use Qwen4 for long contexts or quick answers.
 - Tool-calling: an issue on the `splash-m1` fork (1.9.1-m1, issue paperniuk/splash#196) reported Glimmer MLX never emitted structured `tool_calls` on M1 Max while the same weights worked on oMLX 0.8.7. Validate tool calls on the official Splash build on M4 Max; fall back to oMLX if needed.
 - The 21.5 s first-token figure is cold prefill for a 10.7k prompt; subsequent turns hit prefix cache, and the [TTFT guide](../guides/optimize-ttft.md) covers reduction options.
