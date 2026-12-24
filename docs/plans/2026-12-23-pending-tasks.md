@@ -10,7 +10,7 @@ In execution order; T14 is independent of the round and was cancelled on 2026-12
 
 | ID | Task | Status | Issue | Notes |
 | --- | --- | --- | --- | --- |
-| T17 | Download Qwen4-35B-A3B and run all tests on Splash | todo | [#18](https://github.com/wakim/local-llm/issues/18) | ~33 GB, download approved. Settle the memory configuration first: the build exceeds the 28G cap |
+| T17 | Download Qwen4-35B-A3B and run all tests on Splash | paused | [#18](https://github.com/wakim/local-llm/issues/18) | Partial: gates, vision, ToolCall-15 and 2 of 3 coding runs done. [Where we stopped](2026-12-24-model-selection.md#where-we-stopped-2026-12-24) |
 | T19 | Compute the composite score and write the decision note | blocked | [#20](https://github.com/wakim/local-llm/issues/20) | Blocked by T17 |
 | T14 | Install and use the Skyfall app on the Mac, no benchmarks | cancelled | [#15](https://github.com/wakim/local-llm/issues/15) | Cancelled 2026-12-24; issue closed. The app asks for broad permissions; app, data and permissions removed from the Mac |
 

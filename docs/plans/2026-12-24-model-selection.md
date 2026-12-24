@@ -16,16 +16,16 @@ the test definitions in [model-validation.md](../guides/model-validation.md).
 
 | # | Test | Muse Glimmer 1.5 | Inkling 2 Mini | Qwen4-35B-A3B | Nemotron Cascade-3 |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Installed on the Mac | done | done | todo (~33 GB) | done |
-| 1 | Hard gates (14) | done, 14/14 | done, 14/14 | todo | 13/14 (harness limit) |
-| 2 | ToolCall-15 | done, 93/100 | done, 93/100 | todo | done, 70/100 |
-| 3 | coding-agent-bench v4, 3 runs | done, 88.3% mean | done, 77.1% mean | todo | done, 59.9% mean |
+| 0 | Installed on the Mac | done | done | done | done |
+| 1 | Hard gates (14) | done, 14/14 | done, 14/14 | done, 14/14 | 13/14 (harness limit) |
+| 2 | ToolCall-15 | done, 93/100 | done, 93/100 | done, 93/100 | done, 70/100 |
+| 3 | coding-agent-bench v4, 3 runs | done, 88.3% mean | done, 77.1% mean | todo (2 of 3 runs) | done, 59.9% mean |
 | 4 | local-agent-evals: runner, briefing, shuffle | done, 93.3% / 12/12 / 6/6 | done, 91.5% / 12/12 / 6/6 | todo | done, 73.7% / 6/12 / 0/6 |
 | 5 | Own real tasks RT-01..RT-06, 3 trials | done, 15/18 | done, 11/18 | todo | stopped |
 | 6 | TTFT, decode, memory: short chat (~1k) | done | done | todo | not run |
 | 7 | TTFT, decode, memory: agent ~5k, ~10k, ~30k | done | done | todo | not run |
 | 8 | TTFT, decode, memory: agent 64k, 128k, 400k | done | done | todo | not run |
-| 9 | Vision smoke test (15 checks) | done, 15/15 | done, 15/15 | todo | n/a (text only) |
+| 9 | Vision smoke test (15 checks) | done, 15/15 | done, 15/15 | done, 15/15 | n/a (text only) |
 | | **Issue** | T20 ([#21](https://github.com/wakim/local-llm/issues/21)) | T16 ([#17](https://github.com/wakim/local-llm/issues/17)) | T17 ([#18](https://github.com/wakim/local-llm/issues/18)) | T18 ([#19](https://github.com/wakim/local-llm/issues/19)) |
 
 Tests 1-5 decide the choice: test 1 is pass/fail and tests 2-5 feed the score.
@@ -52,6 +52,32 @@ Outside the roster, so not in the matrix:
 | Loyal Puli 30B | No OpenAI-compatible tool-calling runner on this hardware; speed and memory already measured ([puli-local.md](../benchmarks/results/puli-local.md)) |
 | Mistral 5 Flash, GLM-5.4 Uncensored | Do not fit in 48 GB |
 | Mistral 5 Nano 48 GB fork | Needs a custom mlx-serve fork, untested on physical 48 GB Macs |
+
+## Where we stopped (2026-12-24)
+
+Paused by the user in the middle of T17 (Qwen4). Everything on the Mac is stopped: no model server, no suites, port 8000 free. Glimmer and Inkling are complete; Cascade-3 is closed as not eligible.
+
+Left for Qwen4, in this order:
+
+1. coding-agent-bench run 3 (restarted from the beginning).
+2. local-agent-evals: runner (`--think false`), briefing, shuffle.
+3. Own real tasks RT-01..RT-06, 3 trials, 900 s limit.
+4. TTFT at 1k, 5k, 10k, 30k, 64k, 128k and 400k, fresh server and cache per size.
+5. Record the results, update the matrix, close [#18](https://github.com/wakim/local-llm/issues/18); then T19.
+
+To resume, with the Mac on AC power and `ssh macbook` working, from the repository root in Git Bash:
+
+~~~bash
+bash scratch/resume-qwen4.sh > scratch/resume-qwen4.log 2>&1
+~~~
+
+That script (git-ignored, on the Windows PC) runs items 1-4 one after the other and uses `~/llm/suites/run-qwen4-resume.sh` on the Mac. It was syntax-checked but has not been run. It appends to `real-tasks-qwen4.jsonl` and `ttft-qwen4.csv`.
+
+Pitfalls seen on 2026-12-24:
+
+- Stop Splash with `pkill -f "[s]erver\.server"` and confirm no `splash/1.9.1` process is left; matching on `splash serve` leaves the old server answering and invalidates TTFT.
+- A looping response can last until the client timeout (40 min per task in coding-agent-bench).
+- The scripted stop of a timed-out real-task trial has not been exercised by a real timeout yet.
 
 ## Order
 

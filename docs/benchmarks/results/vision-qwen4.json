@@ -1,0 +1,598 @@
+{
+  "date": "2026-12-24",
+  "model": "mlx-community/Qwen4-35B-A3B-4bit",
+  "image": "fixtures/vision-smoke.png",
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "runs": 3,
+  "records": [
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "ocr_buttons",
+      "run": 1,
+      "passed": true,
+      "latency_s": 1.15,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 940,
+        "completion_tokens": 65,
+        "total_tokens": 1005,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "prefix_tokens": 0,
+          "state_source": null,
+          "lost_state": false,
+          "reuse_end": "nothing_matched",
+          "reuse_end_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56
+        }
+      },
+      "content": "Cancel, Save changes, Delete account",
+      "reasoning_content": "The user wants the labels of the three bottom-right buttons, left-to-right. Looking at the image: \"Cancel\" (gray), \"Save changes\" (blue), \"Delete account\" (red). I need to provide only these labels separated by commas, no extra text.",
+      "check": {
+        "passed": true,
+        "answer": "Cancel, Save changes, Delete account",
+        "expected_order": [
+          "Cancel",
+          "Save changes",
+          "Delete account"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "selected_sidebar",
+      "run": 1,
+      "passed": true,
+      "latency_s": 0.67,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 924,
+        "completion_tokens": 47,
+        "total_tokens": 971,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "prefix_tokens": 0,
+          "state_source": null,
+          "lost_state": false,
+          "reuse_end": "nothing_matched",
+          "reuse_end_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 44
+        }
+      },
+      "content": "Settings",
+      "reasoning_content": "The user wants the selected sidebar item highlighted in blue. Looking at the sidebar, the items are Home, Files, Search, Settings. The blue highlight is on \"Settings\". I need to reply with only the label.",
+      "check": {
+        "passed": true,
+        "answer": "Settings",
+        "expected": "Settings"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "checkbox_state",
+      "run": 1,
+      "passed": true,
+      "latency_s": 0.72,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 925,
+        "completion_tokens": 67,
+        "total_tokens": 992,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "prefix_tokens": 0,
+          "state_source": null,
+          "lost_state": false,
+          "reuse_end": "nothing_matched",
+          "reuse_end_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        }
+      },
+      "content": "checked",
+      "reasoning_content": "The user wants the state of the 'Email notifications' checkbox. Looking at the image, the checkbox next to \"Email notifications\" is blue with a white checkmark, indicating it is checked. The \"Weekly digest\" checkbox is empty. So the answer is \"checked\". I need to reply with only one word.",
+      "check": {
+        "passed": true,
+        "answer": "checked",
+        "expected": "checked"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "ground_delete_account",
+      "run": 1,
+      "passed": true,
+      "latency_s": 1.05,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 981,
+        "completion_tokens": 139,
+        "total_tokens": 1120,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "prefix_tokens": 0,
+          "state_source": null,
+          "lost_state": false,
+          "reuse_end": "nothing_matched",
+          "reuse_end_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 113
+        }
+      },
+      "content": "{\"label\": \"Delete account\", \"x\": 1183, \"y\": 651}",
+      "reasoning_content": "The user wants to delete their account. Looking at the image, there's a red \"Delete account\" button at the bottom right. I need to provide its center coordinates. The button is located around x=1183, y=651. Let me confirm: the red button spans roughly from x=1110 to x=1260, y=620 to y=680, center around (1183, 651). The label is \"Delete account\". Output JSON only.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Delete account",
+          "x": 1183,
+          "y": 651
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          1110,
+          620,
+          150,
+          56
+        ],
+        "expected_center": [
+          1185.0,
+          648.0
+        ],
+        "distance_to_center_px": 3.6
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "ground_settings_sidebar",
+      "run": 1,
+      "passed": true,
+      "latency_s": 1.13,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 981,
+        "completion_tokens": 129,
+        "total_tokens": 1110,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "prefix_tokens": 0,
+          "state_source": null,
+          "lost_state": false,
+          "reuse_end": "nothing_matched",
+          "reuse_end_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 105
+        }
+      },
+      "content": "{\"label\": \"Settings\", \"x\": 130, \"y\": 283}",
+      "reasoning_content": "The user wants to open settings. Looking at the sidebar, there's a \"Settings\" item highlighted in blue at the left sidebar. I need to provide its center coordinates. The Settings item is located around y=283, x around 102 (center of the sidebar item). Let me estimate: sidebar spans x 0-260, the Settings row is around y=283. Center x ~130, y~283. I'll give label \"Settings\".",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Settings",
+          "x": 130,
+          "y": 283
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          16,
+          264,
+          228,
+          44
+        ],
+        "expected_center": [
+          130.0,
+          286.0
+        ],
+        "distance_to_center_px": 3.0
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "ocr_buttons",
+      "run": 2,
+      "passed": true,
+      "latency_s": 0.26,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 940,
+        "completion_tokens": 65,
+        "total_tokens": 1005,
+        "prompt_tokens_details": {
+          "cached_tokens": 928,
+          "prefix_tokens": 928,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 928
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56
+        }
+      },
+      "content": "Cancel, Save changes, Delete account",
+      "reasoning_content": "The user wants the labels of the three bottom-right buttons, left-to-right. Looking at the image: \"Cancel\" (gray), \"Save changes\" (blue), \"Delete account\" (red). I need to provide only these labels separated by commas, no extra text.",
+      "check": {
+        "passed": true,
+        "answer": "Cancel, Save changes, Delete account",
+        "expected_order": [
+          "Cancel",
+          "Save changes",
+          "Delete account"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "selected_sidebar",
+      "run": 2,
+      "passed": true,
+      "latency_s": 0.23,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 924,
+        "completion_tokens": 49,
+        "total_tokens": 973,
+        "prompt_tokens_details": {
+          "cached_tokens": 896,
+          "prefix_tokens": 896,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 896
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46
+        }
+      },
+      "content": "Settings",
+      "reasoning_content": "The user wants the label of the sidebar item highlighted in blue. Looking at the sidebar, the items are Home, Files, Search, Settings. The blue highlight is on \"Settings\". I need to reply with only that label.",
+      "check": {
+        "passed": true,
+        "answer": "Settings",
+        "expected": "Settings"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "checkbox_state",
+      "run": 2,
+      "passed": true,
+      "latency_s": 0.25,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 925,
+        "completion_tokens": 50,
+        "total_tokens": 975,
+        "prompt_tokens_details": {
+          "cached_tokens": 896,
+          "prefix_tokens": 896,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 896
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 47
+        }
+      },
+      "content": "checked",
+      "reasoning_content": "The user wants the state of the 'Email notifications' checkbox. Looking at the image, the checkbox next to \"Email notifications\" is blue with a white checkmark, indicating it is checked. The instruction requires a one-word reply.",
+      "check": {
+        "passed": true,
+        "answer": "checked",
+        "expected": "checked"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "ground_delete_account",
+      "run": 2,
+      "passed": true,
+      "latency_s": 0.6,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 981,
+        "completion_tokens": 139,
+        "total_tokens": 1120,
+        "prompt_tokens_details": {
+          "cached_tokens": 960,
+          "prefix_tokens": 960,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 960
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 113
+        }
+      },
+      "content": "{\"label\": \"Delete account\", \"x\": 1183, \"y\": 651}",
+      "reasoning_content": "The user wants to delete their account. Looking at the image, there's a red \"Delete account\" button at the bottom right. I need to provide its center coordinates. The button is located around x=1183, y=651. Let me confirm: the red button spans roughly from x=1110 to x=1258, y from 622 to 680, center around (1184, 651). The label is \"Delete account\". Output JSON only.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Delete account",
+          "x": 1183,
+          "y": 651
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          1110,
+          620,
+          150,
+          56
+        ],
+        "expected_center": [
+          1185.0,
+          648.0
+        ],
+        "distance_to_center_px": 3.6
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "ground_settings_sidebar",
+      "run": 2,
+      "passed": true,
+      "latency_s": 0.67,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 981,
+        "completion_tokens": 129,
+        "total_tokens": 1110,
+        "prompt_tokens_details": {
+          "cached_tokens": 960,
+          "prefix_tokens": 960,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 960
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 105
+        }
+      },
+      "content": "{\"label\": \"Settings\", \"x\": 130, \"y\": 283}",
+      "reasoning_content": "The user wants to open settings. Looking at the sidebar, there's a \"Settings\" item highlighted in blue at the left sidebar. I need to provide its center coordinates. The Settings item is located around y=283, x around 102 (center of the sidebar item). Let me estimate: sidebar spans x 0-260, the Settings row is around y=283. Center x ~130, y~283. I'll give label \"Settings\".",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Settings",
+          "x": 130,
+          "y": 283
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          16,
+          264,
+          228,
+          44
+        ],
+        "expected_center": [
+          130.0,
+          286.0
+        ],
+        "distance_to_center_px": 3.0
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "ocr_buttons",
+      "run": 3,
+      "passed": true,
+      "latency_s": 0.26,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 940,
+        "completion_tokens": 65,
+        "total_tokens": 1005,
+        "prompt_tokens_details": {
+          "cached_tokens": 928,
+          "prefix_tokens": 928,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 928
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56
+        }
+      },
+      "content": "Cancel, Save changes, Delete account",
+      "reasoning_content": "The user wants the labels of the three bottom-right buttons, left-to-right. Looking at the image: \"Cancel\" (gray), \"Save changes\" (blue), \"Delete account\" (red). I need to provide only these labels separated by commas, no extra text.",
+      "check": {
+        "passed": true,
+        "answer": "Cancel, Save changes, Delete account",
+        "expected_order": [
+          "Cancel",
+          "Save changes",
+          "Delete account"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "selected_sidebar",
+      "run": 3,
+      "passed": true,
+      "latency_s": 0.25,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 924,
+        "completion_tokens": 49,
+        "total_tokens": 973,
+        "prompt_tokens_details": {
+          "cached_tokens": 896,
+          "prefix_tokens": 896,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 896
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46
+        }
+      },
+      "content": "Settings",
+      "reasoning_content": "The user wants the label of the sidebar item highlighted in blue. Looking at the sidebar, the items are Home, Files, Search, Settings. The blue highlight is on \"Settings\". I need to reply with only that label.",
+      "check": {
+        "passed": true,
+        "answer": "Settings",
+        "expected": "Settings"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "checkbox_state",
+      "run": 3,
+      "passed": true,
+      "latency_s": 0.25,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 925,
+        "completion_tokens": 50,
+        "total_tokens": 975,
+        "prompt_tokens_details": {
+          "cached_tokens": 896,
+          "prefix_tokens": 896,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 896
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 47
+        }
+      },
+      "content": "checked",
+      "reasoning_content": "The user wants the state of the 'Email notifications' checkbox. Looking at the image, the checkbox next to \"Email notifications\" is blue with a white checkmark, indicating it is checked. The instruction requires a one-word reply.",
+      "check": {
+        "passed": true,
+        "answer": "checked",
+        "expected": "checked"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "ground_delete_account",
+      "run": 3,
+      "passed": true,
+      "latency_s": 0.61,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 981,
+        "completion_tokens": 139,
+        "total_tokens": 1120,
+        "prompt_tokens_details": {
+          "cached_tokens": 960,
+          "prefix_tokens": 960,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 960
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 113
+        }
+      },
+      "content": "{\"label\": \"Delete account\", \"x\": 1183, \"y\": 651}",
+      "reasoning_content": "The user wants to delete their account. Looking at the image, there's a red \"Delete account\" button at the bottom right. I need to provide its center coordinates. The button is located around x=1183, y=651. Let me confirm: the red button spans roughly from x=1110 to x=1258, y from 622 to 680, center around (1184, 651). The label is \"Delete account\". Output JSON only.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Delete account",
+          "x": 1183,
+          "y": 651
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          1110,
+          620,
+          150,
+          56
+        ],
+        "expected_center": [
+          1185.0,
+          648.0
+        ],
+        "distance_to_center_px": 3.6
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "case": "ground_settings_sidebar",
+      "run": 3,
+      "passed": true,
+      "latency_s": 0.68,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 981,
+        "completion_tokens": 132,
+        "total_tokens": 1113,
+        "prompt_tokens_details": {
+          "cached_tokens": 960,
+          "prefix_tokens": 960,
+          "state_source": "memory",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 960
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 108
+        }
+      },
+      "content": "{\"label\": \"Settings\", \"x\": 130, \"y\": 283}",
+      "reasoning_content": "The user wants to open settings. Looking at the sidebar, there's a \"Settings\" item highlighted in blue at the left sidebar. I need to provide its center coordinates. The Settings item is located around y=283, x around 102 (center of the sidebar item). Let me estimate: sidebar spans x 0-260, the Settings row is around y=283. Center x ~130, y~283. I'll give label \"Settings\" and coordinates.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Settings",
+          "x": 130,
+          "y": 283
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          16,
+          264,
+          228,
+          44
+        ],
+        "expected_center": [
+          130.0,
+          286.0
+        ],
+        "distance_to_center_px": 3.0
+      }
+    }
+  ]
+}

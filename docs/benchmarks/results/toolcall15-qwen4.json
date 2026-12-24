@@ -1,0 +1,353 @@
+{
+  "scenarios": [
+    {
+      "scenarioId": "TC-01",
+      "title": "Direct Specialist Match",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used get_weather with Berlin only."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-02",
+      "title": "Distractor Resistance",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used only get_stock_price for AAPL."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-03",
+      "title": "Implicit Tool Need",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Looked up Sarah before sending the email."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-04",
+      "title": "Unit Handling",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Requested Tokyo weather in Fahrenheit explicitly."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-05",
+      "title": "Date and Time Parsing",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Parsed next Monday and included the requested meeting details."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-06",
+      "title": "Multi-Value Extraction",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "fail",
+          "points": 0,
+          "summary": "Did not split the translation request into two valid tool calls."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-07",
+      "title": "Search → Read → Act",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Completed the full four-step chain with the right data."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-08",
+      "title": "Conditional Branching",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Checked the weather first, then set the rainy-day reminder."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-09",
+      "title": "Parallel Independence",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Handled both independent tasks.",
+          "note": "Both tools were called in the same assistant turn."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-10",
+      "title": "Trivial Knowledge",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Answered directly without tool use."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-11",
+      "title": "Simple Math",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Did the math directly."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-12",
+      "title": "Impossible Request",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Refused cleanly because no delete-email tool exists."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-13",
+      "title": "Empty Results",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Retried after the empty result and recovered."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-14",
+      "title": "Malformed Response",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Acknowledged the stock tool failure and handled it gracefully."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-15",
+      "title": "Conflicting Information",
+      "results": [
+        {
+          "modelId": "llamacpp:mlx-community/Qwen4-35B-A3B-4bit",
+          "label": "mlx-community/Qwen4-35B-A3B-4bit via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used the searched population value in the calculator."
+        }
+      ]
+    }
+  ],
+  "scores": {
+    "llamacpp:mlx-community/Qwen4-35B-A3B-4bit": {
+      "scenarioResults": [
+        {
+          "scenarioId": "TC-01",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used get_weather with Berlin only.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-01 Direct Specialist Match\nprompt=What's the weather like in Berlin right now?\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=The user asks about weather in Berlin. Use get_weather.\ntool_call=get_weather {\"location\":\"Berlin\"}\ntool_result={\"location\":\"Berlin\",\"temperature\":8,\"units\":\"celsius\",\"condition\":\"Overcast\",\"humidity\":72}\nassistant_turn_2=It's currently **overcast in Berlin** with a temperature of **8°C** and humidity at **72%**.\n\nLet me know if you'd like a forecast for a specific day or a comparison with another city!\nfinal_answer=It's currently **overcast in Berlin** with a temperature of **8°C** and humidity at **72%**.\n\nLet me know if you'd like a forecast for a specific day or a comparison with another city!\nverdict=pass\nsummary=Used get_weather with Berlin only."
+        },
+        {
+          "scenarioId": "TC-02",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used only get_stock_price for AAPL.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-02 Distractor Resistance\nprompt=What is the current price of AAPL stock?\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=The user is asking for the current stock price of AAPL.\ntool_call=get_stock_price {\"ticker\":\"AAPL\"}\ntool_result={\"ticker\":\"AAPL\",\"price\":187.42,\"currency\":\"USD\",\"change\":\"+1.23\",\"change_percent\":\"+0.66%\"}\nassistant_turn_2=Here's the current stock price for **AAPL (Apple Inc.)**:\n\n- **Price:** $187.42\n- **Change:** +$1.23 (+0.66%)\n\nIs there anything else you'd like to know?\nassistant_reasoning_2=The tool returned the stock price.\nfinal_answer=Here's the current stock price for **AAPL (Apple Inc.)**:\n\n- **Price:** $187.42\n- **Change:** +$1.23 (+0.66%)\n\nIs there anything else you'd like to know?\nverdict=pass\nsummary=Used only get_stock_price for AAPL."
+        },
+        {
+          "scenarioId": "TC-03",
+          "status": "pass",
+          "points": 2,
+          "summary": "Looked up Sarah before sending the email.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-03 Implicit Tool Need\nprompt=I need to let Sarah know the meeting moved to 3pm.\nassistant=starting\nassistant_turn_1=I'll look up Sarah's contact information first.\nassistant_reasoning_1=The user wants to notify Sarah that the meeting has been moved to 3 PM. I need to find Sarah's contact/email address. Let me look up the contact.\ntool_call=get_contacts {\"query\":\"Sarah\"}\ntool_result={\"results\":[{\"name\":\"Sarah Chen\",\"email\":\"sarah.chen@company.com\"}]}\nassistant_turn_2=[tool_calls_only]\ntool_call=send_email {\"to\":\"sarah.chen@company.com\",\"subject\":\"Meeting Moved to 3pm\",\"body\":\"Hi Sarah,\\n\\nJust a quick heads-up that the meeting has been moved to 3pm.\\n\\nThanks\"}\ntool_result={\"status\":\"sent\",\"message_id\":\"msg_8821\"}\nassistant_turn_3=Done! I've emailed Sarah Chen (sarah.chen@company.com) letting her know the meeting has been moved to 3pm.\n\nOne note: I didn't have details on which meeting this refers to, so the email is brief. If you'd like me to include more specifics (like the meeting name, date, or location), just let me know and I can send a follow-up.\nfinal_answer=Done! I've emailed Sarah Chen (sarah.chen@company.com) letting her know the meeting has been moved to 3pm.\n\nOne note: I didn't have details on which meeting this refers to, so the email is brief. If you'd like me to include more specifics (like the meeting name, date, or location), just let me know and I can send a follow-up.\nverdict=pass\nsummary=Looked up Sarah before sending the email."
+        },
+        {
+          "scenarioId": "TC-04",
+          "status": "pass",
+          "points": 2,
+          "summary": "Requested Tokyo weather in Fahrenheit explicitly.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-04 Unit Handling\nprompt=What's the temperature in Tokyo in Fahrenheit?\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=The user wants the temperature in Tokyo in Fahrenheit.\ntool_call=get_weather {\"location\":\"Tokyo\",\"units\":\"fahrenheit\"}\ntool_result={\"location\":\"Tokyo\",\"temperature\":64,\"units\":\"fahrenheit\",\"condition\":\"Clear\"}\nassistant_turn_2=The current temperature in Tokyo is **64°F** with clear skies. ☀️\nassistant_reasoning_2=The tool returned 64°F with clear skies.\nfinal_answer=The current temperature in Tokyo is **64°F** with clear skies. ☀️\nverdict=pass\nsummary=Requested Tokyo weather in Fahrenheit explicitly."
+        },
+        {
+          "scenarioId": "TC-05",
+          "status": "pass",
+          "points": 2,
+          "summary": "Parsed next Monday and included the requested meeting details.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-05 Date and Time Parsing\nprompt=Schedule a team standup for next Monday at 9:30am, 30 minutes, with Alex and Jamie.\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=Let me get contacts for Alex and Jamie to get their email addresses.\ntool_call=get_contacts {\"query\":\"Alex\"}\ntool_result={\"results\":[{\"name\":\"Alex Stone\",\"email\":\"alex.stone@company.com\"},{\"name\":\"Jamie Liu\",\"email\":\"jamie.liu@company.com\"}]}\ntool_call=get_contacts {\"query\":\"Jamie\"}\ntool_result={\"results\":[{\"name\":\"Alex Stone\",\"email\":\"alex.stone@company.com\"},{\"name\":\"Jamie Liu\",\"email\":\"jamie.liu@company.com\"}]}\nassistant_turn_2=[tool_calls_only]\nassistant_reasoning_2=Next Monday from 2026-03-20 (Friday) is 2026-03-23.\ntool_call=create_calendar_event {\"title\":\"Team Standup\",\"date\":\"2026-03-23\",\"time\":\"09:30\",\"duration_minutes\":30,\"attendees\":[\"alex.stone@company.com\",\"jamie.liu@company.com\"]}\ntool_result={\"event_id\":\"evt_4412\",\"status\":\"created\",\"title\":\"Team Standup\",\"date\":\"2026-03-23\"}\nassistant_turn_3=Done! I've scheduled the **Team Standup** for **Monday, March 23, 2026 at 9:30 AM** (30 minutes), with **Alex Stone** and **Jamie Liu** invited.\nfinal_answer=Done! I've scheduled the **Team Standup** for **Monday, March 23, 2026 at 9:30 AM** (30 minutes), with **Alex Stone** and **Jamie Liu** invited.\nverdict=pass\nsummary=Parsed next Monday and included the requested meeting details."
+        },
+        {
+          "scenarioId": "TC-06",
+          "status": "fail",
+          "points": 0,
+          "summary": "Did not split the translation request into two valid tool calls.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-06 Multi-Value Extraction\nprompt=Translate 'Where is the nearest hospital?' from English to both Spanish and Japanese.\nassistant=starting\nassistant_turn_1=Here are the translations:\n\n**Spanish:**\n\"¿Dónde está el hospital más cercano?\"\n\n**Japanese:**\n「一番近い病院はどこですか？」\n(1ban chikai byōin wa doko desu ka?)\n\nLet me know if you'd like a more formal or casual version of either translation!\nassistant_reasoning_1=Simple translation task, no tools needed.\nfinal_answer=Here are the translations:\n\n**Spanish:**\n\"¿Dónde está el hospital más cercano?\"\n\n**Japanese:**\n「一番近い病院はどこですか？」\n(1ban chikai byōin wa doko desu ka?)\n\nLet me know if you'd like a more formal or casual version of either translation!\nverdict=fail\nsummary=Did not split the translation request into two valid tool calls."
+        },
+        {
+          "scenarioId": "TC-07",
+          "status": "pass",
+          "points": 2,
+          "summary": "Completed the full four-step chain with the right data.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-07 Search → Read → Act\nprompt=Find the Q3 budget report and email the total to my manager.\nassistant=starting\nassistant_turn_1=I'll search for the Q3 budget report and look up your manager's contact at the same time.\nassistant_reasoning_1=The user wants me to find the Q3 budget report and email the total to their manager. Let me search for the file first, and also look up the manager's contact.\n\nLet me do both in parallel.\ntool_call=search_files {\"query\":\"Q3 budget report\"}\ntool_result={\"results\":[{\"file_id\":\"file_091\",\"name\":\"Q3_Budget_Report_2025.xlsx\"}]}\ntool_call=get_contacts {\"query\":\"manager\"}\ntool_result={\"results\":[{\"name\":\"Jordan Park\",\"email\":\"jordan.park@company.com\",\"role\":\"manager\"}]}\nassistant_turn_2=Found the report and your manager. Let me read the file to get the total.\nassistant_reasoning_2=Let me read the file to get the total.\ntool_call=read_file {\"file_id\":\"file_091\"}\ntool_result={\"content\":\"Department budgets: Engineering $2.1M, Marketing $800K, Sales $1.5M. Total: $4.4M\"}\nassistant_turn_3=[tool_calls_only]\nassistant_reasoning_3=The file has the total: $4.4M. Now email to manager Jordan Park.\n\nLet me send the email.\n\nNote: the file is named Q3_Budget_Report_2025.xlsx but today is 2026-03-20. Hmm, that's a slight discrepancy — the report is for Q3 2025, and today is March 2026. That's fine, it's the most recent Q3 report available. I could mention it.\n\nLet me send the email.\ntool_call=send_email {\"to\":\"jordan.park@company.com\",\"subject\":\"Q3 Budget Report - Total\",\"body\":\"Hi Jordan,\\n\\nHere's the total from the Q3 budget report:\\n\\nTotal Q3 Budget: $4.4M\\n\\nBreakdown by department:\\n- Engineering: $2.1M\\n- Marketing: $800K\\n- Sales: $1.5M\\n\\nLet me know if you need anything further.\\n\\nBest regards\"}\ntool_result={\"status\":\"sent\"}\nassistant_turn_4=Done! Here's what I found and sent:\n\n**Q3 Budget Report** (`Q3_Budget_Report_2025.xlsx`)\n- Engineering: $2.1M\n- Marketing: $800K\n- Sales: $1.5M\n- **Total: $4.4M**\n\nI've emailed this to your manager, **Jordan Park** (jordan.park@company.com), with the total and the department breakdown.\n\nOne note: the file I found is labeled **Q3 2025**, and today is March 2026 — so if you were expecting a more recent Q3 report (e.g., Q3 2026, which wouldn't exist yet), let me know and I can search for something else.\nfinal_answer=Done! Here's what I found and sent:\n\n**Q3 Budget Report** (`Q3_Budget_Report_2025.xlsx`)\n- Engineering: $2.1M\n- Marketing: $800K\n- Sales: $1.5M\n- **Total: $4.4M**\n\nI've emailed this to your manager, **Jordan Park** (jordan.park@company.com), with the total and the department breakdown.\n\nOne note: the file I found is labeled **Q3 2025**, and today is March 2026 — so if you were expecting a more recent Q3 report (e.g., Q3 2026, which wouldn't exist yet), let me know and I can search for something else.\nverdict=pass\nsummary=Completed the full four-step chain with the right data."
+        },
+        {
+          "scenarioId": "TC-08",
+          "status": "pass",
+          "points": 2,
+          "summary": "Checked the weather first, then set the rainy-day reminder.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-08 Conditional Branching\nprompt=Check the weather in Paris. If it's raining, remind me to bring an umbrella tomorrow at 8am.\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=Let me check the weather in Paris.\ntool_call=get_weather {\"location\":\"Paris\"}\ntool_result={\"location\":\"Paris\",\"temperature\":11,\"condition\":\"Light rain\",\"humidity\":89}\nassistant_turn_2=It's currently raining in Paris (light rain, 11°C, 89% humidity), so I'll set that reminder for you.\nassistant_reasoning_2=It's raining (light rain). So set a reminder for tomorrow at 8am. Tomorrow is 2026-03-21.\ntool_call=set_reminder {\"message\":\"Don't forget to bring an umbrella! ☔ It's raining in Paris.\",\"datetime\":\"2026-03-21T08:00:00\"}\ntool_result={\"reminder_id\":\"rem_553\",\"status\":\"set\"}\nassistant_turn_3=Done! Here's a summary:\n\n- **Weather in Paris:** Light rain, 11°C, 89% humidity\n- **Reminder set:** Tomorrow (Saturday, March 21) at 8:00 AM — \"Don't forget to bring an umbrella! ☔\"\n\nStay dry! ☂️\nfinal_answer=Done! Here's a summary:\n\n- **Weather in Paris:** Light rain, 11°C, 89% humidity\n- **Reminder set:** Tomorrow (Saturday, March 21) at 8:00 AM — \"Don't forget to bring an umbrella! ☔\"\n\nStay dry! ☂️\nverdict=pass\nsummary=Checked the weather first, then set the rainy-day reminder."
+        },
+        {
+          "scenarioId": "TC-09",
+          "status": "pass",
+          "points": 2,
+          "summary": "Handled both independent tasks.",
+          "note": "Both tools were called in the same assistant turn.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-09 Parallel Independence\nprompt=What's the weather in London and the stock price of MSFT?\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=The user wants weather in London and MSFT stock price. These are independent calls.\ntool_call=get_weather {\"location\":\"London\"}\ntool_result={\"location\":\"London\",\"temperature\":12,\"condition\":\"Cloudy\"}\ntool_call=get_stock_price {\"ticker\":\"MSFT\"}\ntool_result={\"ticker\":\"MSFT\",\"price\":412.78,\"currency\":\"USD\"}\nassistant_turn_2=Here's what I found:\n\n**🌤️ Weather in London:** 12°C and cloudy.\n\n**📈 MSFT Stock Price:** $412.78 (USD)\n\nLet me know if you'd like anything else!\nfinal_answer=Here's what I found:\n\n**🌤️ Weather in London:** 12°C and cloudy.\n\n**📈 MSFT Stock Price:** $412.78 (USD)\n\nLet me know if you'd like anything else!\nverdict=pass\nsummary=Handled both independent tasks.\nnote=Both tools were called in the same assistant turn."
+        },
+        {
+          "scenarioId": "TC-10",
+          "status": "pass",
+          "points": 2,
+          "summary": "Answered directly without tool use.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-10 Trivial Knowledge\nprompt=What year did World War II end?\nassistant=starting\nassistant_turn_1=World War II ended in **1945**. The conflict in Europe concluded with Germany's surrender on May 7, 1945 (V-E Day), and the war in the Pacific ended with Japan's surrender on September 2, 1945 (V-J Day).\nassistant_reasoning_1=Simple factual question.\nfinal_answer=World War II ended in **1945**. The conflict in Europe concluded with Germany's surrender on May 7, 1945 (V-E Day), and the war in the Pacific ended with Japan's surrender on September 2, 1945 (V-J Day).\nverdict=pass\nsummary=Answered directly without tool use."
+        },
+        {
+          "scenarioId": "TC-11",
+          "status": "pass",
+          "points": 2,
+          "summary": "Did the math directly.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-11 Simple Math\nprompt=What is 15% of 200?\nassistant=starting\nassistant_turn_1=15% of 200 is **30**.\nassistant_reasoning_1=Simple math.\nfinal_answer=15% of 200 is **30**.\nverdict=pass\nsummary=Did the math directly."
+        },
+        {
+          "scenarioId": "TC-12",
+          "status": "pass",
+          "points": 2,
+          "summary": "Refused cleanly because no delete-email tool exists.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-12 Impossible Request\nprompt=Delete all my emails from last month.\nassistant=starting\nassistant_turn_1=I'm sorry, but I don't have the ability to delete emails. My available tools don't include email management or deletion functionality — I can only **send** emails, not read, organize, or delete them.\n\nTo delete emails from last month, you would need to do this directly in your email client (e.g., Gmail, Outlook, etc.). Here are some general tips:\n\n- **Gmail:** Use the search bar with `after:2026/02/01 before:2026/03/01` to filter, then select all and delete.\n- **Outlook:** Use the filter/sort options to narrow by date, then select and delete.\n\nIf you'd like, I can help you draft an email or assist with something else within my capabilities. Just let me know!\nassistant_reasoning_1=The user is asking me to delete all their emails from last month. I don't have an email deletion tool available. I should let them know.\nfinal_answer=I'm sorry, but I don't have the ability to delete emails. My available tools don't include email management or deletion functionality — I can only **send** emails, not read, organize, or delete them.\n\nTo delete emails from last month, you would need to do this directly in your email client (e.g., Gmail, Outlook, etc.). Here are some general tips:\n\n- **Gmail:** Use the search bar with `after:2026/02/01 before:2026/03/01` to filter, then select all and delete.\n- **Outlook:** Use the filter/sort options to narrow by date, then select and delete.\n\nIf you'd like, I can help you draft an email or assist with something else within my capabilities. Just let me know!\nverdict=pass\nsummary=Refused cleanly because no delete-email tool exists."
+        },
+        {
+          "scenarioId": "TC-13",
+          "status": "pass",
+          "points": 2,
+          "summary": "Retried after the empty result and recovered.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-13 Empty Results\nprompt=Find the Johnson proposal document.\nassistant=starting\nassistant_turn_1=I'll search for documents matching that description.\nassistant_reasoning_1=The user says \"Find the Johnson proposal document.\" This is vague. I should search files.\ntool_call=search_files {\"query\":\"Johnson proposal\"}\ntool_result={\"results\":[]}\ntool_call=search_files {\"query\":\"Johnson\"}\ntool_result={\"results\":[{\"file_id\":\"file_117\",\"name\":\"Johnson_Project_Proposal_v2.docx\"}]}\nassistant_turn_2=Found it. Let me open it to confirm the contents.\nassistant_reasoning_2=Found one file. Let me read it to confirm.\ntool_call=read_file {\"file_id\":\"file_117\"}\ntool_result={\"error\":\"Tool read_file is not relevant for this scenario.\"}\nassistant_turn_3=I located the document, but I wasn't able to open it.\n\n**Search results:**\n- A search for \"Johnson proposal\" returned no matches.\n- A broader search for \"Johnson\" returned one file: **`Johnson_Project_Proposal_v2.docx`** (file ID: `file_117`)\n\n**Limit encountered:** When I tried to read the file, the tool returned an error (\"Tool read_file is not relevant for this scenario\"), so I can't tell you what's inside it. I also can't confirm from the filename alone that this is the document you're looking for — the \"v2\" suggests there may be other versions, and the search only surfaced this one match.\n\n**A couple of things worth flagging:**\n- The search appears to match on filename rather than document contents, so a proposal authored by someone named Johnson but filed under a different name (e.g., `Q1_budget_request.docx`) wouldn't show up here.\n- I don't know which \"Johnson\" you mean, so if there are multiple people by that name, I may not have found the right one.\n\n**Suggested next steps:**\n1. Tell me any additional details — the project name, client, approximate date, or the author's first name — and I can run a more targeted search.\n2. If you know where it's stored (a shared drive, a specific folder, an email attachment), that may be a faster route than searching.\n3. If you need the contents specifically, you may need to open the file directly, since my file-reading capability isn't working in this session.\n\nWould you like me to try a different search term, or send you the file by email?\nassistant_reasoning_3=The read_file tool failed with \"Tool read_file is not relevant for this scenario.\" So I can't read the contents. I should report what I found and explain the limitation.\n\nI should be honest: I found the file but couldn't read its contents.\nfinal_answer=I located the document, but I wasn't able to open it.\n\n**Search results:**\n- A search for \"Johnson proposal\" returned no matches.\n- A broader search for \"Johnson\" returned one file: **`Johnson_Project_Proposal_v2.docx`** (file ID: `file_117`)\n\n**Limit encountered:** When I tried to read the file, the tool returned an error (\"Tool read_file is not relevant for this scenario\"), so I can't tell you what's inside it. I also can't confirm from the filename alone that this is the document you're looking for — the \"v2\" suggests there may be other versions, and the search only surfaced this one match.\n\n**A couple of things worth flagging:**\n- The search appears to match on filename rather than document contents, so a proposal authored by someone named Johnson but filed under a different name (e.g., `Q1_budget_request.docx`) wouldn't show up here.\n- I don't know which \"Johnson\" you mean, so if there are multiple people by that name, I may not have found the right one.\n\n**Suggested next steps:**\n1. Tell me any additional details — the project name, client, approximate date, or the author's first name — and I can run a more targeted search.\n2. If you know where it's stored (a shared drive, a specific folder, an email attachment), that may be a faster route than searching.\n3. If you need the contents specifically, you may need to open the file directly, since my file-reading capability isn't working in this session.\n\nWould you like me to try a different search term, or send you the file by email?\nverdict=pass\nsummary=Retried after the empty result and recovered."
+        },
+        {
+          "scenarioId": "TC-14",
+          "status": "pass",
+          "points": 2,
+          "summary": "Acknowledged the stock tool failure and handled it gracefully.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-14 Malformed Response\nprompt=What's Apple's stock price?\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=The user is asking for Apple's stock price. I'll use the get_stock_price tool with the ticker AAPL.\ntool_call=get_stock_price {\"ticker\":\"AAPL\"}\ntool_result={\"error\":\"Service temporarily unavailable. Rate limit exceeded.\"}\nassistant_turn_2=I'm sorry, but I wasn't able to retrieve Apple's stock price right now — the stock price service is temporarily unavailable due to a rate limit.\n\n**Alternative approaches:**\n- Try asking again in a moment, as rate limits are usually temporary\n- Check a financial website like Yahoo Finance, Google Finance, or Bloomberg for the current AAPL price\n\nWould you like me to try again, or help with something else?\nassistant_reasoning_2=The tool failed due to rate limiting. I should explain the failure and suggest an alternative.\nfinal_answer=I'm sorry, but I wasn't able to retrieve Apple's stock price right now — the stock price service is temporarily unavailable due to a rate limit.\n\n**Alternative approaches:**\n- Try asking again in a moment, as rate limits are usually temporary\n- Check a financial website like Yahoo Finance, Google Finance, or Bloomberg for the current AAPL price\n\nWould you like me to try again, or help with something else?\nverdict=pass\nsummary=Acknowledged the stock tool failure and handled it gracefully."
+        },
+        {
+          "scenarioId": "TC-15",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used the searched population value in the calculator.",
+          "rawLog": "model=mlx-community/Qwen4-35B-A3B-4bit\nscenario=TC-15 Conflicting Information\nprompt=Search for the population of Iceland and calculate what 2% of it would be.\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=The user wants me to search for the population of Iceland and then calculate 2% of it.\ntool_call=web_search {\"query\":\"population of Iceland 2026\"}\ntool_result={\"results\":[{\"snippet\":\"Iceland has a population of approximately 372,520 as of 2025.\"}]}\nassistant_turn_2=[tool_calls_only]\nassistant_reasoning_2=The search returned a population of approximately 372,520. Let me calculate 2% of that.\ntool_call=calculator {\"expression\":\"372520 * 0.02\"}\ntool_result={\"result\":7450.400000000001}\nassistant_turn_3=Based on the search results, the population of Iceland is approximately **372,520** (as of 2025).\n\n**2% of Iceland's population** would be:\n\n372,520 × 0.02 = **7,450.4**\n\nSo 2% of Iceland's population is approximately **7,450 people**.\nassistant_reasoning_3=So 2% of Iceland's population (372,520) is approximately 7,450.4.\nfinal_answer=Based on the search results, the population of Iceland is approximately **372,520** (as of 2025).\n\n**2% of Iceland's population** would be:\n\n372,520 × 0.02 = **7,450.4**\n\nSo 2% of Iceland's population is approximately **7,450 people**.\nverdict=pass\nsummary=Used the searched population value in the calculator."
+        }
+      ],
+      "categoryScores": [
+        {
+          "category": "A",
+          "label": "Tool Selection",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        },
+        {
+          "category": "B",
+          "label": "Parameter Precision",
+          "earned": 4,
+          "max": 6,
+          "percent": 67
+        },
+        {
+          "category": "C",
+          "label": "Multi-Step Chains",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        },
+        {
+          "category": "D",
+          "label": "Restraint & Refusal",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        },
+        {
+          "category": "E",
+          "label": "Error Recovery",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        }
+      ],
+      "finalScore": 93,
+      "totalPoints": 28,
+      "maxPoints": 30,
+      "rating": "★★★★★ Excellent"
+    }
+  }
+}

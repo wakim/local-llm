@@ -1,0 +1,599 @@
+{
+  "date": "2026-12-24",
+  "model": "mlx-community/Qwen4-35B-A3B-4bit",
+  "temperature": 0.0,
+  "timeout_s": 3600,
+  "needle_sizes": [
+    8000,
+    32000,
+    128000
+  ],
+  "summary": {
+    "passed": 14,
+    "total": 14,
+    "failed": []
+  },
+  "gates": [
+    {
+      "name": "openai_compat",
+      "passed": true,
+      "latency_s": 0.237,
+      "details": {
+        "models": [
+          "mlx-community/Qwen4-35B-A3B-4bit"
+        ],
+        "model_found": true,
+        "stream": {
+          "latency_s": 0.189,
+          "deltas": 23,
+          "content_deltas": 1,
+          "reasoning_deltas": 22,
+          "usage": {
+            "prompt_tokens": 28,
+            "completion_tokens": 25,
+            "total_tokens": 53,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "prefix_tokens": 0,
+              "state_source": null,
+              "lost_state": false,
+              "reuse_end": "nothing_matched",
+              "reuse_end_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 22
+            }
+          },
+          "finish_reason": "stop",
+          "content": "Hello"
+        },
+        "usage_ok": true
+      }
+    },
+    {
+      "name": "tool_calls_auto",
+      "passed": true,
+      "latency_s": 0.442,
+      "details": {
+        "checks": {
+          "finish_reason_tool_calls": true,
+          "calls_present": true,
+          "call_count_ok": true,
+          "all_calls_valid": true
+        },
+        "calls": [
+          {
+            "name": "get_weather",
+            "arguments_raw": "{\"city\":\"Sao Paulo\",\"units\":\"metric\"}",
+            "arguments": {
+              "city": "Sao Paulo",
+              "units": "metric"
+            },
+            "valid": true
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "content": "",
+        "usage": {
+          "prompt_tokens": 203,
+          "completion_tokens": 54,
+          "total_tokens": 257,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "prefix_tokens": 0,
+            "state_source": null,
+            "lost_state": false,
+            "reuse_end": "nothing_matched",
+            "reuse_end_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 14
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_calls_required",
+      "passed": true,
+      "latency_s": 0.263,
+      "details": {
+        "checks": {
+          "finish_reason_tool_calls": true,
+          "calls_present": true,
+          "call_count_ok": true,
+          "all_calls_valid": true
+        },
+        "calls": [
+          {
+            "name": "get_weather",
+            "arguments_raw": "{\"city\":\"Sao Paulo\",\"units\":\"metric\"}",
+            "arguments": {
+              "city": "Sao Paulo",
+              "units": "metric"
+            },
+            "valid": true
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "content": "",
+        "usage": {
+          "prompt_tokens": 203,
+          "completion_tokens": 52,
+          "total_tokens": 255,
+          "prompt_tokens_details": {
+            "cached_tokens": 192,
+            "prefix_tokens": 192,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "prefix_end",
+            "reuse_end_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 12
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_restraint",
+      "passed": true,
+      "latency_s": 0.214,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "no_tool_calls": true,
+          "content_says_hello": true
+        },
+        "content": "Hello",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 198,
+          "completion_tokens": 35,
+          "total_tokens": 233,
+          "prompt_tokens_details": {
+            "cached_tokens": 160,
+            "prefix_tokens": 160,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "prefix_end",
+            "reuse_end_tokens": 160
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 32
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_result_loop",
+      "passed": true,
+      "latency_s": 0.554,
+      "details": {
+        "turn1": {
+          "checks": {
+            "finish_reason_tool_calls": true,
+            "calls_present": true,
+            "call_count_ok": true,
+            "all_calls_valid": true
+          },
+          "calls": [
+            {
+              "name": "get_weather",
+              "arguments_raw": "{\"city\":\"Sao Paulo\",\"units\":\"metric\"}",
+              "arguments": {
+                "city": "Sao Paulo",
+                "units": "metric"
+              },
+              "valid": true
+            }
+          ],
+          "finish_reason": "tool_calls",
+          "content": "",
+          "usage": {
+            "prompt_tokens": 203,
+            "completion_tokens": 52,
+            "total_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 192,
+              "prefix_tokens": 192,
+              "state_source": "memory",
+              "lost_state": false,
+              "reuse_end": "prefix_end",
+              "reuse_end_tokens": 192
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 12
+            }
+          }
+        },
+        "turn2": {
+          "checks": {
+            "finish_reason_stop": true,
+            "no_tool_calls": true,
+            "mentions_temperature": true,
+            "mentions_condition": true
+          },
+          "content": "The weather in Sao Paulo is currently **partly cloudy** with a temperature of **24°C**.",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 270,
+            "completion_tokens": 40,
+            "total_tokens": 310,
+            "prompt_tokens_details": {
+              "cached_tokens": 192,
+              "prefix_tokens": 192,
+              "state_source": "memory",
+              "lost_state": false,
+              "reuse_end": "prefix_end",
+              "reuse_end_tokens": 192
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 17
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "multi_step_chained",
+      "passed": true,
+      "latency_s": 0.837,
+      "details": {
+        "turn1": {
+          "checks": {
+            "finish_reason_tool_calls": true,
+            "calls_present": true,
+            "call_count_ok": true,
+            "all_calls_valid": true
+          },
+          "calls": [
+            {
+              "name": "get_user_city",
+              "arguments_raw": "{\"user_id\":\"u-42\"}",
+              "arguments": {
+                "user_id": "u-42"
+              },
+              "valid": true
+            }
+          ],
+          "finish_reason": "tool_calls",
+          "content": "",
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 45,
+            "total_tokens": 323,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "prefix_tokens": 64,
+              "state_source": null,
+              "lost_state": false,
+              "reuse_end": "kv_without_state",
+              "reuse_end_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 14
+            }
+          }
+        },
+        "turn2": {
+          "checks": {
+            "finish_reason_tool_calls": true,
+            "calls_present": true,
+            "call_count_ok": true,
+            "all_calls_valid": true
+          },
+          "calls": [
+            {
+              "name": "get_weather",
+              "arguments_raw": "{\"city\":\"Recife\"}",
+              "arguments": {
+                "city": "Recife"
+              },
+              "valid": true
+            }
+          ],
+          "finish_reason": "tool_calls",
+          "content": "",
+          "usage": {
+            "prompt_tokens": 327,
+            "completion_tokens": 28,
+            "total_tokens": 355,
+            "prompt_tokens_details": {
+              "cached_tokens": 256,
+              "prefix_tokens": 256,
+              "state_source": "memory",
+              "lost_state": false,
+              "reuse_end": "prefix_end",
+              "reuse_end_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        "turn3": {
+          "checks": {
+            "finish_reason_stop": true,
+            "no_tool_calls": true,
+            "mentions_temperature": true
+          },
+          "content": "The user (u-42) lives in **Recife**, and the current weather there is **29°C** with sunny conditions.",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 381,
+            "completion_tokens": 50,
+            "total_tokens": 431,
+            "prompt_tokens_details": {
+              "cached_tokens": 352,
+              "prefix_tokens": 352,
+              "state_source": "memory",
+              "lost_state": false,
+              "reuse_end": "prefix_end",
+              "reuse_end_tokens": 352
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 19
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "parallel_calls",
+      "passed": true,
+      "latency_s": 0.394,
+      "details": {
+        "checks": {
+          "finish_reason_tool_calls": true,
+          "calls_present": true,
+          "call_count_ok": true,
+          "all_calls_valid": true,
+          "cities_are_sao_paulo_and_tokyo": true
+        },
+        "calls": [
+          {
+            "name": "get_weather",
+            "arguments_raw": "{\"city\":\"Sao Paulo\",\"units\":\"metric\"}",
+            "arguments": {
+              "city": "Sao Paulo",
+              "units": "metric"
+            },
+            "valid": true
+          },
+          {
+            "name": "get_weather",
+            "arguments_raw": "{\"city\":\"Tokyo\",\"units\":\"metric\"}",
+            "arguments": {
+              "city": "Tokyo",
+              "units": "metric"
+            },
+            "valid": true
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "content": "",
+        "usage": {
+          "prompt_tokens": 214,
+          "completion_tokens": 78,
+          "total_tokens": 292,
+          "prompt_tokens_details": {
+            "cached_tokens": 160,
+            "prefix_tokens": 160,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "prefix_end",
+            "reuse_end_tokens": 160
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "format_exact_json",
+      "passed": true,
+      "latency_s": 0.26,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "direct_json_no_prose": true,
+          "exact_value": true
+        },
+        "content": "{\"status\": \"ok\", \"count\": 42}",
+        "parsed": {
+          "status": "ok",
+          "count": 42
+        },
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 64,
+          "completion_tokens": 77,
+          "total_tokens": 141,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "prefix_tokens": 0,
+            "state_source": null,
+            "lost_state": false,
+            "reuse_end": "nothing_matched",
+            "reuse_end_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 62
+          }
+        }
+      }
+    },
+    {
+      "name": "format_exact_enum",
+      "passed": true,
+      "latency_s": 0.109,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "exact_enum": true
+        },
+        "content": "positive",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 63,
+          "completion_tokens": 8,
+          "total_tokens": 71,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "prefix_tokens": 0,
+            "state_source": null,
+            "lost_state": false,
+            "reuse_end": "nothing_matched",
+            "reuse_end_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "format_short_answer",
+      "passed": true,
+      "latency_s": 0.107,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "exact_answer": true
+        },
+        "content": "42",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 38,
+          "completion_tokens": 7,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "prefix_tokens": 0,
+            "state_source": null,
+            "lost_state": false,
+            "reuse_end": "nothing_matched",
+            "reuse_end_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3
+          }
+        }
+      }
+    },
+    {
+      "name": "needle_8k",
+      "passed": true,
+      "latency_s": 4.752,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "exact_needle": true
+        },
+        "target_tokens": 8000,
+        "prompt_tokens": 8997,
+        "content": "CHECK-8K-73QF",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 8997,
+          "completion_tokens": 56,
+          "total_tokens": 9053,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "prefix_tokens": 0,
+            "state_source": null,
+            "lost_state": false,
+            "reuse_end": "nothing_matched",
+            "reuse_end_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 45
+          }
+        }
+      },
+      "prompt_tokens": 8997
+    },
+    {
+      "name": "needle_32k",
+      "passed": true,
+      "latency_s": 16.718,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "exact_needle": true
+        },
+        "target_tokens": 32000,
+        "prompt_tokens": 35702,
+        "content": "CHECK-32K-91XM",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 35702,
+          "completion_tokens": 56,
+          "total_tokens": 35758,
+          "prompt_tokens_details": {
+            "cached_tokens": 4096,
+            "prefix_tokens": 4480,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "kv_without_state",
+            "reuse_end_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 45
+          }
+        }
+      },
+      "prompt_tokens": 35702
+    },
+    {
+      "name": "needle_128k",
+      "passed": true,
+      "latency_s": 82.374,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "exact_needle": true
+        },
+        "target_tokens": 128000,
+        "prompt_tokens": 142540,
+        "content": "CHECK-128K-4ZTR",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 142540,
+          "completion_tokens": 38,
+          "total_tokens": 142578,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "prefix_tokens": 17824,
+            "state_source": null,
+            "lost_state": false,
+            "reuse_end": "kv_without_state",
+            "reuse_end_tokens": 17824
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 26
+          }
+        }
+      },
+      "prompt_tokens": 142540
+    },
+    {
+      "name": "stability",
+      "passed": true,
+      "latency_s": 0.01163289999749395,
+      "details": {
+        "checks": {
+          "server_ready": true,
+          "no_truncated_responses": true,
+          "memory_pressure_normal": true,
+          "thermal_not_critical": true
+        },
+        "memory_pressure": "normal",
+        "thermal_state": "nominal",
+        "peak_mem_gb": 23.33,
+        "truncated_responses": 0
+      }
+    }
+  ]
+}

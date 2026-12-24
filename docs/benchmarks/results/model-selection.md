@@ -10,7 +10,7 @@ Roster (decided 2026-12-24):
 | --- | --- | --- | --- |
 | Muse Glimmer 1.5 30B | `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` | Splash 1.9.1 | all tests complete; vision 15/15 |
 | Inkling 2 Mini | `lmstudio-community/Inkling-2-Mini-MLX-4bit` | Splash 1.9.1 | all tests complete; vision 15/15 |
-| Qwen4-35B-A3B | `mlx-community/Qwen4-35B-A3B-4bit` (33 GB, download approved) | Splash 1.9.1 | queued (T17) |
+| Qwen4-35B-A3B | `mlx-community/Qwen4-35B-A3B-4bit` (32 GB, installed) | Splash 1.9.1 | partial, paused (T17) |
 | Nemotron-Labs Cascade-3 30B-A3B | `mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit` (17.8 GB, download approved) | oMLX (Splash lists no Cascade support) | not eligible; testing stopped (T18) |
 
 Excluded: Mistral 5 Flash and GLM-5.4 Uncensored (do not fit 48 GB); Mistral 5 Nano
@@ -188,3 +188,17 @@ coding-agent-bench scores per task (r1/r2/r3; `*` = hit the token limit):
 | Chunk-Split Streaming JSON Parser | 8 / 8 / 4* |
 
 Raw: [r1](coding-agent-bench-cascade3_r1.json), [r2](coding-agent-bench-cascade3_r2.json), [r3](coding-agent-bench-cascade3_r3.json), [runner](local-agent-evals-runner-cascade3.json), [briefing](local-agent-evals-briefing-cascade3.json), [shuffle](local-agent-evals-shuffle-cascade3.json), [real tasks](real-tasks-cascade3.jsonl).
+
+## Qwen4-35B-A3B — partial, paused on 2026-12-24
+
+Splash 1.9.1 with the `incoai/Qwen4-35B-A3B-DFlash2` draft, `--reasoning-effort low --persistent-cache --idle-release off --max-memory 36G` (the other models ran at 28G).
+
+| Test | Result so far |
+| --- | --- |
+| Hard gates | 14/14, peak 23.3 GB; needle reads 4.8 s (8k), 16.7 s (32k), 82.4 s (128k). [raw](hard-gates-qwen4.json) |
+| Vision | 15/15. [raw](vision-qwen4.json) |
+| ToolCall-15 | 93/100 (28/30). [raw](toolcall15-qwen4.json) |
+| coding-agent-bench v4 | 2 of 3 runs: 550/900 (61.1%), 539/800 (67.4%). In run 2 the regex task looped past 670k generated tokens and hit the client's 2400 s timeout (excluded by the tool). [r1](coding-agent-bench-qwen4_r1.json), [r2](coding-agent-bench-qwen4_r2.json) |
+| local-agent-evals | not run |
+| Own real tasks | not run |
+| TTFT, decode, memory | not run |
