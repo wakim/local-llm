@@ -2,7 +2,7 @@
 
 Plan and criteria for choosing which local model to use for daily work as a coding agent. **All tests in this repository run on the Mac, never on the Windows PC.** The PC is only the SSH control plane and tunnel client; the evaluation host is the MacBook Pro M4 Max, with the model served locally on `http://127.0.0.1:8000`.
 
-Status: **documented, not yet run** (2026-12-23). All commands below are for later execution; nothing in the suite has been executed yet.
+Status: **hard gates run** for Muse Glimmer 1.5 and Inkling 2 Mini on 2026-12-24 (14/14 each; see [results](../benchmarks/results/hard-gates.md)). The quality suites below were not run; benchmark/evaluation work was cancelled on 2026-12-24 (see [pending tasks](../plans/2026-12-23-pending-tasks.md)).
 
 ## Current state
 
@@ -10,9 +10,10 @@ What already exists in this repo:
 
 - **Deterministic performance measurements:** TTFT (cold/warm), decode tok/s, prefill tok/s and peak memory, collected with `scripts/bench_ttft.py` for Muse Glimmer 1.5, Inkling 2 Mini and Loyal Puli 30B. See [results](../benchmarks/results/README.md) and [puli-local](../benchmarks/results/puli-local.md).
 - **One tool-calling smoke test:** [agent-tool-calls.md](../benchmarks/results/agent-tool-calls.md) validates structured `tool_calls` (auto, required, tool-result loop, no-tool restraint) for Splash 1.9.1 + Inkling 2 Mini, and now the same for Muse Glimmer 1.5.
+- **Hard gates:** [hard-gates.md](../benchmarks/results/hard-gates.md) records `scripts/hard_gates.py` results for Splash 1.9.1 + Muse Glimmer 1.5 and Inkling 2 Mini (both 14/14 on 2026-12-24; raw JSON in `hard-gates-glimmer.json` and `hard-gates-inkling.json`).
 - **Published vendor/third-party numbers only:** [published.md](../benchmarks/published.md) is not a local oracle.
 
-What is missing: a **programmatic quality oracle** (pass/fail tests on real tasks). Until that runs, we cannot pick the primary model from evidence; the current default is provisional.
+What is missing: a **programmatic quality oracle** (pass/fail tests on real tasks). Until that runs, we cannot pick the primary model from evidence; the current default is provisional. The quality suites below remain documented but unrun; benchmark/evaluation work was cancelled on 2026-12-24.
 
 ## Principles
 
@@ -116,8 +117,8 @@ Score = 50% own real tasks solved
 
 | Model | Performance measured | Tool calling | Quality oracle | Status |
 | --- | --- | --- | --- | --- |
-| Muse Glimmer 1.5 + Splash | Yes (TTFT, decode, memory) | Validated (smoke test) | Not run | Provisional default for code/agent work until gates/suites run |
-| Inkling 2 Mini + Splash | Yes (faster prefill, lower memory) | Validated (smoke test) | Not run | Strong fast/vision candidate; weaker published code scores |
+| Muse Glimmer 1.5 + Splash | Yes (TTFT, decode, memory; 64k-400k long context) | Validated (smoke test); hard gates 14/14 (2026-12-24) | Not run | Provisional default for code/agent work until quality suites run |
+| Inkling 2 Mini + Splash | Yes (faster prefill, lower memory) | Validated (smoke test); hard gates 14/14 (2026-12-24) | Not run | Strong fast/vision candidate; weaker published code scores |
 | Loyal Puli 30B | Yes (mlx runner, draft and 21k context) | Not testable on this hardware (no tools in the MLX runner; the 16-bit vLLM route exceeds the Mac's 48 GB) | Not run | Experimental; not eligible for agent work yet |
 | Qwen4-35B-A3B | Not measured locally | Not validated | Not run | Speed / long-context fallback candidate; not installed |
 

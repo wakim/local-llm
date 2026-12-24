@@ -1,0 +1,599 @@
+{
+  "date": "2026-12-24",
+  "model": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+  "temperature": 0.0,
+  "timeout_s": 1800,
+  "needle_sizes": [
+    8000,
+    32000,
+    128000
+  ],
+  "summary": {
+    "passed": 14,
+    "total": 14,
+    "failed": []
+  },
+  "gates": [
+    {
+      "name": "openai_compat",
+      "passed": true,
+      "latency_s": 0.921,
+      "details": {
+        "models": [
+          "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX"
+        ],
+        "model_found": true,
+        "stream": {
+          "latency_s": 0.902,
+          "deltas": 17,
+          "content_deltas": 1,
+          "reasoning_deltas": 16,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 27,
+            "total_tokens": 185,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "prefix_tokens": 0,
+              "state_source": null,
+              "lost_state": false,
+              "reuse_end": "nothing_matched",
+              "reuse_end_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "finish_reason": "stop",
+          "content": "Hello"
+        },
+        "usage_ok": true
+      }
+    },
+    {
+      "name": "tool_calls_auto",
+      "passed": true,
+      "latency_s": 2.5,
+      "details": {
+        "checks": {
+          "finish_reason_tool_calls": true,
+          "calls_present": true,
+          "call_count_ok": true,
+          "all_calls_valid": true
+        },
+        "calls": [
+          {
+            "name": "get_weather",
+            "arguments_raw": "{\"city\":\"Sao Paulo\",\"units\":\"metric\"}",
+            "arguments": {
+              "city": "Sao Paulo",
+              "units": "metric"
+            },
+            "valid": true
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "content": "I'll check the current weather in São Paulo using metric units.",
+        "usage": {
+          "prompt_tokens": 697,
+          "completion_tokens": 103,
+          "total_tokens": 800,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "prefix_tokens": 32,
+            "state_source": null,
+            "lost_state": false,
+            "reuse_end": "kv_without_state",
+            "reuse_end_tokens": 32
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 19
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_calls_required",
+      "passed": true,
+      "latency_s": 1.036,
+      "details": {
+        "checks": {
+          "finish_reason_tool_calls": true,
+          "calls_present": true,
+          "call_count_ok": true,
+          "all_calls_valid": true
+        },
+        "calls": [
+          {
+            "name": "get_weather",
+            "arguments_raw": "{\"city\":\"Sao Paulo\",\"units\":\"metric\"}",
+            "arguments": {
+              "city": "Sao Paulo",
+              "units": "metric"
+            },
+            "valid": true
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "content": "I'll check the current weather in São Paulo using metric units.",
+        "usage": {
+          "prompt_tokens": 697,
+          "completion_tokens": 103,
+          "total_tokens": 800,
+          "prompt_tokens_details": {
+            "cached_tokens": 672,
+            "prefix_tokens": 672,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "prefix_end",
+            "reuse_end_tokens": 672
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 19
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_restraint",
+      "passed": true,
+      "latency_s": 0.367,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "no_tool_calls": true,
+          "content_says_hello": true
+        },
+        "content": "Hello",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 692,
+          "completion_tokens": 29,
+          "total_tokens": 721,
+          "prompt_tokens_details": {
+            "cached_tokens": 672,
+            "prefix_tokens": 672,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "prefix_end",
+            "reuse_end_tokens": 672
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 18
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_result_loop",
+      "passed": true,
+      "latency_s": 2.035,
+      "details": {
+        "turn1": {
+          "checks": {
+            "finish_reason_tool_calls": true,
+            "calls_present": true,
+            "call_count_ok": true,
+            "all_calls_valid": true
+          },
+          "calls": [
+            {
+              "name": "get_weather",
+              "arguments_raw": "{\"city\":\"Sao Paulo\",\"units\":\"metric\"}",
+              "arguments": {
+                "city": "Sao Paulo",
+                "units": "metric"
+              },
+              "valid": true
+            }
+          ],
+          "finish_reason": "tool_calls",
+          "content": "I'll check the current weather in São Paulo using metric units.",
+          "usage": {
+            "prompt_tokens": 697,
+            "completion_tokens": 103,
+            "total_tokens": 800,
+            "prompt_tokens_details": {
+              "cached_tokens": 672,
+              "prefix_tokens": 672,
+              "state_source": "memory",
+              "lost_state": false,
+              "reuse_end": "prefix_end",
+              "reuse_end_tokens": 672
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 19
+            }
+          }
+        },
+        "turn2": {
+          "checks": {
+            "finish_reason_stop": true,
+            "no_tool_calls": true,
+            "mentions_temperature": true,
+            "mentions_condition": true
+          },
+          "content": "The current weather in **Sao Paulo** is:\n\n- **Temperature:** 24°C\n- **Condition:** Partly cloudy",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 810,
+            "completion_tokens": 39,
+            "total_tokens": 849,
+            "prompt_tokens_details": {
+              "cached_tokens": 672,
+              "prefix_tokens": 672,
+              "state_source": "memory",
+              "lost_state": false,
+              "reuse_end": "prefix_end",
+              "reuse_end_tokens": 672
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "multi_step_chained",
+      "passed": true,
+      "latency_s": 4.723,
+      "details": {
+        "turn1": {
+          "checks": {
+            "finish_reason_tool_calls": true,
+            "calls_present": true,
+            "call_count_ok": true,
+            "all_calls_valid": true
+          },
+          "calls": [
+            {
+              "name": "get_user_city",
+              "arguments_raw": "{\"user_id\":\"u-42\"}",
+              "arguments": {
+                "user_id": "u-42"
+              },
+              "valid": true
+            }
+          ],
+          "finish_reason": "tool_calls",
+          "content": "I'll look up the city for user u-42 first, then check the weather there.",
+          "usage": {
+            "prompt_tokens": 767,
+            "completion_tokens": 107,
+            "total_tokens": 874,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "prefix_tokens": 192,
+              "state_source": null,
+              "lost_state": false,
+              "reuse_end": "kv_without_state",
+              "reuse_end_tokens": 192
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 27
+            }
+          }
+        },
+        "turn2": {
+          "checks": {
+            "finish_reason_tool_calls": true,
+            "calls_present": true,
+            "call_count_ok": true,
+            "all_calls_valid": true
+          },
+          "calls": [
+            {
+              "name": "get_weather",
+              "arguments_raw": "{\"city\":\"Recife\"}",
+              "arguments": {
+                "city": "Recife"
+              },
+              "valid": true
+            }
+          ],
+          "finish_reason": "tool_calls",
+          "content": "The user lives in Recife. Now I'll fetch the current weather for that city.",
+          "usage": {
+            "prompt_tokens": 870,
+            "completion_tokens": 80,
+            "total_tokens": 950,
+            "prompt_tokens_details": {
+              "cached_tokens": 736,
+              "prefix_tokens": 768,
+              "state_source": "memory",
+              "lost_state": false,
+              "reuse_end": "kv_without_state",
+              "reuse_end_tokens": 32
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 6
+            }
+          }
+        },
+        "turn3": {
+          "checks": {
+            "finish_reason_stop": true,
+            "no_tool_calls": true,
+            "mentions_temperature": true
+          },
+          "content": "The temperature in Recife is 29°C (sunny).",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 972,
+            "completion_tokens": 26,
+            "total_tokens": 998,
+            "prompt_tokens_details": {
+              "cached_tokens": 864,
+              "prefix_tokens": 864,
+              "state_source": "memory",
+              "lost_state": false,
+              "reuse_end": "prefix_end",
+              "reuse_end_tokens": 864
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "parallel_calls",
+      "passed": true,
+      "latency_s": 1.527,
+      "details": {
+        "checks": {
+          "finish_reason_tool_calls": true,
+          "calls_present": true,
+          "call_count_ok": true,
+          "all_calls_valid": true,
+          "cities_are_sao_paulo_and_tokyo": true
+        },
+        "calls": [
+          {
+            "name": "get_weather",
+            "arguments_raw": "{\"city\":\"Sao Paulo\",\"units\":\"metric\"}",
+            "arguments": {
+              "city": "Sao Paulo",
+              "units": "metric"
+            },
+            "valid": true
+          },
+          {
+            "name": "get_weather",
+            "arguments_raw": "{\"city\":\"Tokyo\",\"units\":\"metric\"}",
+            "arguments": {
+              "city": "Tokyo",
+              "units": "metric"
+            },
+            "valid": true
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "content": "Fetching metric weather for São Paulo and Tokyo in parallel.",
+        "usage": {
+          "prompt_tokens": 708,
+          "completion_tokens": 163,
+          "total_tokens": 871,
+          "prompt_tokens_details": {
+            "cached_tokens": 672,
+            "prefix_tokens": 672,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "prefix_end",
+            "reuse_end_tokens": 672
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 21
+          }
+        }
+      }
+    },
+    {
+      "name": "format_exact_json",
+      "passed": true,
+      "latency_s": 1.172,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "direct_json_no_prose": true,
+          "exact_value": true
+        },
+        "content": "{\"status\": \"ok\", \"count\": 42}",
+        "parsed": {
+          "status": "ok",
+          "count": 42
+        },
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 193,
+          "completion_tokens": 76,
+          "total_tokens": 269,
+          "prompt_tokens_details": {
+            "cached_tokens": 128,
+            "prefix_tokens": 128,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "prefix_end",
+            "reuse_end_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 54
+          }
+        }
+      }
+    },
+    {
+      "name": "format_exact_enum",
+      "passed": true,
+      "latency_s": 0.695,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "exact_enum": true
+        },
+        "content": "positive",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 192,
+          "completion_tokens": 47,
+          "total_tokens": 239,
+          "prompt_tokens_details": {
+            "cached_tokens": 128,
+            "prefix_tokens": 128,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "prefix_end",
+            "reuse_end_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 36
+          }
+        }
+      }
+    },
+    {
+      "name": "format_short_answer",
+      "passed": true,
+      "latency_s": 0.48,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "exact_answer": true
+        },
+        "content": "42",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 166,
+          "completion_tokens": 32,
+          "total_tokens": 198,
+          "prompt_tokens_details": {
+            "cached_tokens": 128,
+            "prefix_tokens": 128,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "prefix_end",
+            "reuse_end_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 21
+          }
+        }
+      }
+    },
+    {
+      "name": "needle_8k",
+      "passed": true,
+      "latency_s": 16.98,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "exact_needle": true
+        },
+        "target_tokens": 8000,
+        "prompt_tokens": 7920,
+        "content": "CHECK-8K-73QF",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 7920,
+          "completion_tokens": 66,
+          "total_tokens": 7986,
+          "prompt_tokens_details": {
+            "cached_tokens": 128,
+            "prefix_tokens": 128,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "prefix_end",
+            "reuse_end_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 49
+          }
+        }
+      },
+      "prompt_tokens": 7920
+    },
+    {
+      "name": "needle_32k",
+      "passed": true,
+      "latency_s": 72.675,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "exact_needle": true
+        },
+        "target_tokens": 32000,
+        "prompt_tokens": 31029,
+        "content": "CHECK-32K-91XM",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 31029,
+          "completion_tokens": 57,
+          "total_tokens": 31086,
+          "prompt_tokens_details": {
+            "cached_tokens": 128,
+            "prefix_tokens": 4000,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "kv_without_state",
+            "reuse_end_tokens": 3872
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 40
+          }
+        }
+      },
+      "prompt_tokens": 31029
+    },
+    {
+      "name": "needle_128k",
+      "passed": true,
+      "latency_s": 396.718,
+      "details": {
+        "checks": {
+          "finish_reason_stop": true,
+          "exact_needle": true
+        },
+        "target_tokens": 128000,
+        "prompt_tokens": 123479,
+        "content": "CHECK-128K-4ZTR",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 123479,
+          "completion_tokens": 59,
+          "total_tokens": 123538,
+          "prompt_tokens_details": {
+            "cached_tokens": 4000,
+            "prefix_tokens": 15552,
+            "state_source": "memory",
+            "lost_state": false,
+            "reuse_end": "kv_without_state",
+            "reuse_end_tokens": 11552
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 41
+          }
+        }
+      },
+      "prompt_tokens": 123479
+    },
+    {
+      "name": "stability",
+      "passed": true,
+      "latency_s": 0.010153299999728915,
+      "details": {
+        "checks": {
+          "server_ready": true,
+          "no_truncated_responses": true,
+          "memory_pressure_normal": true,
+          "thermal_not_critical": true
+        },
+        "memory_pressure": "normal",
+        "thermal_state": "fair",
+        "peak_mem_gb": 21.8,
+        "truncated_responses": 0
+      }
+    }
+  ]
+}

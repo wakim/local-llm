@@ -27,6 +27,7 @@ Run **Muse Glimmer 1.5 30B** on the MacBook (primary inference server), control 
 - [x] Benchmark Inkling 2 Mini on Splash (TTFT/decode at 4k/11k/32k) and record it in [docs/benchmarks/results/ttft-inkling.csv](docs/benchmarks/results/ttft-inkling.csv)
 - [x] Benchmark Muse Glimmer 1.5 long context on Splash (64k/128k/400k prompt tokens) after the macOS 27.3.1 update and record it in [docs/benchmarks/results/README.md](docs/benchmarks/results/README.md) and [ttft-splash.csv](docs/benchmarks/results/ttft-splash.csv)
 - [x] Vision/screen-grounding smoke test for Inkling 2 Mini: 15/15 deterministic checks passed ([notes](docs/benchmarks/results/vision-inkling.md))
+- [x] Hard gates for Muse Glimmer 1.5 and Inkling 2 Mini: 14/14 deterministic checks each ([notes](docs/benchmarks/results/hard-gates.md))
 
 ## Repository map
 

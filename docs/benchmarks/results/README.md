@@ -59,6 +59,15 @@ Tool-calling notes live in `agent-tool-calls.md`. Vision/screen-grounding smoke 
 
 Splash 1.9.1 + Inkling 2 Mini, synthetic 1280x720 screenshot, 3 runs per case via `scripts/vision_smoke.py` (temperature 0, max_tokens 512). All 15 checks passed: button-label OCR (0.49 s avg), selected sidebar item (0.44 s), checkbox state (0.41 s), and pixel grounding within 0–1 px of the target centers for the Delete account button (1.33 s) and Settings sidebar item (1.77 s). Full notes and limits: [vision-inkling.md](vision-inkling.md).
 
+## Hard gates — Muse Glimmer 1.5 and Inkling 2 Mini (2026-12-24)
+
+`scripts/hard_gates.py` ran the 14 deterministic hard gates from the validation guide (temperature 0, fresh server and clean cache per model, Splash 1.9.1, flags `--reasoning-effort low --persistent-cache --idle-release off --max-memory 28G`, one run per gate). Both models passed **14/14**: OpenAI compatibility, tool calls auto/required, restraint, tool-result loop, chained and parallel calls, exact JSON/enum/short answer, needle retrieval at ~8k/32k/128k, and stability.
+
+- Needle prompt tokens (Glimmer / Inkling): 7,920 / 8,595 (8k, 17.0 s / 8.1 s), 31,029 / 34,131 (32k, 72.7 s / 31.6 s), 123,479 / 136,290 (128k, 396.7 s / 188.5 s); exact checksum returned in all six runs.
+- Peak memory: 21.8 GB (Glimmer) and 21.23 GB (Inkling), memory pressure normal, no truncation/crash.
+- Summary, method and limits: [hard-gates.md](hard-gates.md). Raw traces: [hard-gates-glimmer.json](hard-gates-glimmer.json), [hard-gates-inkling.json](hard-gates-inkling.json).
+- Not covered: Loyal Puli 30B (no tool calling in its MLX runner; Splash cannot serve it on 48 GB), Qwen4-35B-A3B and Nemotron Cascade-3 (not installed). The quality suites were not run (benchmark/evaluation work cancelled 2026-12-24).
+
 ## Result files
 
 | File | What it records |
@@ -68,6 +77,9 @@ Splash 1.9.1 + Inkling 2 Mini, synthetic 1280x720 screenshot, 3 runs per case vi
 | `agent-tool-calls.md` | Tool-calling validation notes per engine |
 | `vision-inkling.md` | Vision/screen-grounding smoke test summary for Inkling 2 Mini |
 | `vision-inkling.json` | Raw per-run vision traces (content, reasoning, usage, checks) |
+| `hard-gates.md` | Deterministic hard-gates summary for Muse Glimmer 1.5 and Inkling 2 Mini |
+| `hard-gates-glimmer.json` | Raw per-gate results for Muse Glimmer 1.5 |
+| `hard-gates-inkling.json` | Raw per-gate results for Inkling 2 Mini |
 | `real-tasks.md` | 5-10 real coding tasks with pass/fail and time |
 
 ## Measurement checklist

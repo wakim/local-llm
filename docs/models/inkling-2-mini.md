@@ -36,5 +36,6 @@ Splash 1.9.1, `lmstudio-community/Inkling-2-Mini-MLX-4bit` (MLX 4-bit affine) wi
 - Prefill is ~1,250-1,380 tok/s, about 2.5-3x faster than Muse Glimmer 1.5 on the same Mac (~400-470 tok/s); decode is equal or better and peak memory is ~2 GB lower.
 - Tool calling: structured `tool_calls` work with `tool_choice` `auto` and `required` (see [results/agent-tool-calls.md](../benchmarks/results/agent-tool-calls.md)).
 - Vision/screen grounding (2026-12-24): passed 15/15 deterministic checks on a synthetic 1280x720 screenshot (button-label OCR, selected sidebar item, checkbox state, and pixel grounding exact to the target centers within 0–1 px; 0.4–1.8 s per request). See [results/vision-inkling.md](../benchmarks/results/vision-inkling.md). Real screenshots/PDFs and real coding tasks remain untested.
+- Hard gates (2026-12-24, Splash 1.9.1): passed 14/14 deterministic checks (OpenAI compatibility, tool calls auto/required/restraint/loop, chained and parallel calls, exact JSON/enum/short answer, needle retrieval at ~8.6k/34.1k/136.3k prompt tokens, stability); see [results/hard-gates.md](../benchmarks/results/hard-gates.md).
 
 Role so far: a strong candidate for vision/grounding and tool use, not yet for primary coding until the real-task comparison runs.
