@@ -35,14 +35,16 @@ def run_one(task_id: str, model_id: str, trial: int, timeout: int, log_path: Pat
     env["OPENCODE_CONFIG"] = config
     env["LOCAL_MAC_API_KEY"] = "local"
     env["OPENCODE_DISABLE_AUTOUPDATE"] = "1"
-    cmd = [str(OPENCODE), "run", "--model", f"local-mac/{model_id}", "--auto", "--format", "json", prompt]
+    # --standalone uses a private server that inherits OPENCODE_CONFIG; the shared
+    # background service does not pick up per-invocation provider config.
+    cmd = [str(OPENCODE), "--standalone", "run", "--model", f"local-mac/{model_id}", "--auto", "--format", "json", prompt]
 
     t0 = time.perf_counter()
     proc = subprocess.run(cmd, cwd=dest, env=env, capture_output=True, text=True, timeout=timeout, encoding="utf-8", errors="replace")
     elapsed = round(time.perf_counter() - t0, 1)
 
     # parse token usage and final text from opencode json events
-    tokens_in = tokens_out = 0
+    tokens_in = tokens_out = tokens_cache_read = tokens_reasoning = 0
     final_text = ""
     for line in proc.stdout.splitlines():
         line = line.strip()
@@ -59,6 +61,10 @@ def run_one(task_id: str, model_id: str, trial: int, timeout: int, log_path: Pat
         if isinstance(tok, dict):
             tokens_in += int(tok.get("input", 0) or 0)
             tokens_out += int(tok.get("output", 0) or 0)
+            tokens_reasoning += int(tok.get("reasoning", 0) or 0)
+            cache = tok.get("cache") or {}
+            if isinstance(cache, dict):
+                tokens_cache_read += int(cache.get("read", 0) or 0)
 
     # apply hidden tests and grade
     hidden_dst = dest / "tests_hidden"
@@ -88,6 +94,8 @@ def run_one(task_id: str, model_id: str, trial: int, timeout: int, log_path: Pat
         "time_s": elapsed,
         "tokens_in": tokens_in,
         "tokens_out": tokens_out,
+        "tokens_cache_read": tokens_cache_read,
+        "tokens_reasoning": tokens_reasoning,
         "changed_files": diff_files,
         "agent_exit": proc.returncode,
         "test_tail": (grade.stdout + "\n" + grade.stderr)[-1200:],
@@ -114,7 +122,7 @@ def main():
     for task in args.tasks:
         for trial in range(args.start_trial, args.start_trial + args.trials):
             rec = run_one(task, args.model, trial, args.timeout, log_path, args.config)
-            print(f"{task} trial {trial}: passed={rec['passed']} time={rec['time_s']}s in={rec['tokens_in']} out={rec['tokens_out']} files={rec['changed_files']}", flush=True)
+            print(f"{task} trial {trial}: passed={rec['passed']} time={rec['time_s']}s in={rec['tokens_in']} cache_read={rec['tokens_cache_read']} out={rec['tokens_out']} files={rec['changed_files']}", flush=True)
 
 
 if __name__ == "__main__":

@@ -108,7 +108,7 @@ Score = 50% own real tasks solved
 
 ### Own real tasks
 
-- Create `docs/benchmarks/results/real-tasks.md` when the first run happens (referenced by [results/README.md](../benchmarks/results/README.md) but not yet created).
+- Results in [real-tasks.md](../benchmarks/results/real-tasks.md); first run 2026-12-24 for Muse Glimmer 1.5 (15/18, pass^3 5/6).
 - 5–10 tasks from the user's actual repos; each task has: pinned base commit, task prompt, hidden test command, timeout, expected files touched, max diff size.
 - Same agent (OpenCode), same model endpoint, 3 trials per task; record pass/fail per trial, wall time and tokens for solved tasks.
 - Suggested record columns: `date,model,quant,engine,engine_version,harness,task_id,trial,passed,tests_output,time_s,tokens_in,tokens_out,notes`.
@@ -117,7 +117,7 @@ Score = 50% own real tasks solved
 
 | Model | Performance measured | Tool calling | Quality oracle | Status |
 | --- | --- | --- | --- | --- |
-| Muse Glimmer 1.5 + Splash | Yes (TTFT, decode, memory; 64k-400k long context) | Validated (smoke test); hard gates 14/14 (2026-12-24) | Not run | Provisional default for code/agent work until quality suites run |
+| Muse Glimmer 1.5 + Splash | Yes (TTFT, decode, memory; 64k-400k long context) | Validated (smoke test); hard gates 14/14 (2026-12-24) | Suite results + own real tasks 15/18 (2026-12-24) | Provisional default for code/agent work; composite score pending |
 | Inkling 2 Mini + Splash | Yes (faster prefill, lower memory) | Validated (smoke test); hard gates 14/14 (2026-12-24) | Not run | Strong fast/vision candidate; weaker published code scores |
 | Loyal Puli 30B | Yes (mlx runner, draft and 21k context) | Not testable on this hardware (no tools in the MLX runner; the 16-bit vLLM route exceeds the Mac's 48 GB) | Not run | Experimental; not eligible for agent work yet |
 | Qwen4-35B-A3B | Not measured locally | Not validated | Not run | Speed / long-context fallback candidate; not installed |

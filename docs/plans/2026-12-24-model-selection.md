@@ -28,7 +28,7 @@ or keys in the public repo.
 
 | Model | Installed | Hard gates | ToolCall-15 | coding-agent-bench | local-agent-evals | Own real tasks |
 | --- | --- | --- | --- | --- | --- | --- |
-| Muse Glimmer 1.5 | yes | 14/14 (archived) | 93/100 (28/30) | 88.3% mean (812/755/817) | 93.3% runner; briefing 12/12 pass^3; shuffle 6/6 strict | pending |
+| Muse Glimmer 1.5 | yes | 14/14 (archived) | 93/100 (28/30) | 88.3% mean (812/755/817) | 93.3% runner; briefing 12/12 pass^3; shuffle 6/6 strict | 15/18 (83.3%); pass^3 5/6; median 58.4 s |
 | Inkling 2 Mini | yes | 14/14 (archived) | pending | pending | pending | pending |
 | Qwen4-35B-A3B | approved, not downloaded | - | - | - | - | - |
 | Nemotron Cascade-3 | approved, not downloaded | - | - | - | - | - |
@@ -51,7 +51,9 @@ Raw Glimmer results and links: `docs/benchmarks/results/model-selection.md`.
   permissions allow read/edit/glob/grep/shell, deny web. Example:
   `scripts/fixtures/real-tasks/opencode-local.example.json`.
 - Real-task fixtures: `scripts/fixtures/real-tasks/` (RT-01..RT-06, validated by
-  `scripts/verify_real_tasks.py`); runner: `scripts/run_real_tasks.py`.
+  `scripts/verify_real_tasks.py`); runner: `scripts/run_real_tasks.py` (uses
+  `opencode --standalone` so the private server inherits `OPENCODE_CONFIG`; the
+  global OpenCode config also lists the `local-mac` provider for normal use).
 
 ## Notes and pitfalls
 
@@ -70,7 +72,9 @@ Raw Glimmer results and links: `docs/benchmarks/results/model-selection.md`.
 
 Tracked as T15-T19 (#16-#20) in [2026-12-23-pending-tasks.md](2026-12-23-pending-tasks.md): T15 Glimmer real tasks (#16), T16 Inkling 2 Mini (#17), T17 Qwen4 (#18), T18 Cascade-3 (#19), T19 composite score and decision note (#20).
 
-1. Run the 6 real tasks for Glimmer via OpenCode on the PC (3 trials each).
+1. ~~Run the 6 real tasks for Glimmer via OpenCode on the PC (3 trials each).~~
+   Done 2026-12-24: 15/18 (83.3%), pass^3 5/6; see
+   [real-tasks.md](../benchmarks/results/real-tasks.md).
 2. Download Qwen4 (33 GB) and Cascade-3 (17.8 GB) on the Mac; serve Qwen4 on
    Splash and Cascade-3 on oMLX, run hard gates + suites + real tasks for each.
 3. Run hard gates + suites + real tasks for Inkling 2 Mini.

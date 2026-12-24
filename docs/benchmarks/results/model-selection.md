@@ -8,7 +8,7 @@ Roster (decided 2026-12-24):
 
 | Model | Build | Engine | Status |
 | --- | --- | --- | --- |
-| Muse Glimmer 1.5 30B | `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` | Splash 1.9.1 | in progress |
+| Muse Glimmer 1.5 30B | `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` | Splash 1.9.1 | validation complete (composite pending T19) |
 | Inkling 2 Mini | `lmstudio-community/Inkling-2-Mini-MLX-4bit` | Splash 1.9.1 | queued |
 | Qwen4-35B-A3B | `mlx-community/Qwen4-35B-A3B-4bit` (33 GB, download approved) | Splash 1.9.1 | queued |
 | Nemotron-Labs Cascade-3 30B-A3B | `mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit` (17.8 GB, download approved) | oMLX (Splash lists no Cascade support) | queued |
@@ -83,6 +83,25 @@ An earlier attempt on the PC failed two tasks with a Python encoding error in th
 benchmark's temp-file writer; those runs were discarded and the Mac runs above are
 the recorded ones.
 
-### Own real tasks (OpenCode on PC via tunnel, 3 trials each)
+### Own real tasks (OpenCode on PC via tunnel, 3 trials each) — 15/18 (83.3%), pass^3 5/6
 
-PENDING
+Run on 2026-12-24 through OpenCode 2.6.7 on the PC against Splash on the Mac
+(`--reasoning-effort low --persistent-cache --idle-release off --max-memory 28G`),
+6 fixtures × 3 trials, deterministic hidden unittest oracles. Full method, token
+breakdown and per-trial table: [real-tasks.md](real-tasks.md). Raw:
+[real-tasks-glimmer.jsonl](real-tasks-glimmer.jsonl).
+
+| Task | Passed | pass^3 | Median time | Median input tokens (incl cache) | Median output tokens |
+| --- | ---: | --- | ---: | ---: | ---: |
+| RT-01 TTLCache with TTL/LRU | 3/3 | yes | 58.0 s | 201,673 | 1,755 |
+| RT-02 Log line parser and summarizer | 3/3 | yes | 67.1 s | 196,617 | 1,915 |
+| RT-03 Order total pricing bugfix | 3/3 | yes | 44.2 s | 83,116 | 999 |
+| RT-04 Dotted-path config helpers | 0/3 | no | 60.0 s | 105,679 | 1,701 |
+| RT-05 Token-bucket rate limiter | 3/3 | yes | 42.4 s | 104,646 | 1,186 |
+| RT-06 Directory tree snapshot and diff | 3/3 | yes | 70.3 s | 234,525 | 1,621 |
+
+Overall: **15/18 trials passed (83.3%)**, **5/6 tasks pass^3**; wall time median
+58.4 s / mean 58.5 s; input tokens median 163,567 / mean 164,982 (uncached mean
+5,871 + cache read mean 159,111); output tokens median 1,582 / mean 1,543.
+Only failure: RT-04 (0/3), where every trial overwrote a non-dict intermediate
+instead of raising `ValueError`, and trial 1 also failed `get_path(cfg, "")`.

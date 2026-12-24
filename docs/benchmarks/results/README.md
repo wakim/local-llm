@@ -72,7 +72,7 @@ Splash 1.9.1 + Inkling 2 Mini, synthetic 1280x720 screenshot, 3 runs per case vi
 
 Started the full validation protocol to pick the best local model as an OpenCode backend on the PC through the SSH tunnel. Roster: Muse Glimmer 1.5 30B, Inkling 2 Mini, Qwen4-35B-A3B and Nemotron-Labs Cascade-3 30B-A3B (last two approved for download). Summary, method and progress: [model-selection.md](model-selection.md); plan: [2026-12-24-model-selection.md](../../plans/2026-12-24-model-selection.md).
 
-Glimmer 1.5 intermediate results (Mac, 2026-12-24): ToolCall-15 **93/100** (28/30; only TC-03 failed), local-agent-evals runner **93.3%** (self-healing 0/10 -> 8/10), briefing 12/12 pass^3, shuffle 6/6 strict, coding-agent-bench **mean 794.7/900 (88.3%)** across 3 runs (812, 755, 817; POSIX regex is the weak spot). OpenCode real tasks pending. Raw files: `toolcall15-glimmer.json`, `local-agent-evals-*-glimmer.json`, `coding-agent-bench-glimmer*.json`.
+Glimmer 1.5 results (Mac, 2026-12-24): ToolCall-15 **93/100** (28/30; only TC-03 failed), local-agent-evals runner **93.3%** (self-healing 0/10 -> 8/10), briefing 12/12 pass^3, shuffle 6/6 strict, coding-agent-bench **mean 794.7/900 (88.3%)** across 3 runs (812, 755, 817; POSIX regex is the weak spot), own real tasks via OpenCode on the PC **15/18 (83.3%)**, pass^3 5/6 (RT-04 0/3; median 58.4 s and 163,567 input tokens per trial). See [real-tasks.md](real-tasks.md) for the method, per-task and per-trial tables. Raw files: `toolcall15-glimmer.json`, `local-agent-evals-*-glimmer.json`, `coding-agent-bench-glimmer*.json`, `real-tasks-glimmer.jsonl`.
 
 ## Result files
 
@@ -90,7 +90,8 @@ Glimmer 1.5 intermediate results (Mac, 2026-12-24): ToolCall-15 **93/100** (28/3
 | `toolcall15-glimmer.json` | ToolCall-15 raw results for Muse Glimmer 1.5 |
 | `local-agent-evals-*-glimmer.json` | local-agent-evals raw results (runner, briefing, shuffle) for Muse Glimmer 1.5 |
 | `coding-agent-bench-glimmer_r1..3.json` | coding-agent-bench v4 raw results (3 runs) for Muse Glimmer 1.5 |
-| `real-tasks.md` | 5-10 real coding tasks with pass/fail and time |
+| `real-tasks.md` | Own real coding tasks summary (method, pass/fail, time and tokens) |
+| `real-tasks-glimmer.jsonl` | Raw per-trial results of the 6 own real tasks for Muse Glimmer 1.5 |
 
 ## Measurement checklist
 
