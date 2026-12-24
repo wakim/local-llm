@@ -68,6 +68,12 @@ Splash 1.9.1 + Inkling 2 Mini, synthetic 1280x720 screenshot, 3 runs per case vi
 - Summary, method and limits: [hard-gates.md](hard-gates.md). Raw traces: [hard-gates-glimmer.json](hard-gates-glimmer.json), [hard-gates-inkling.json](hard-gates-inkling.json).
 - Not covered: Loyal Puli 30B (no tool calling in its MLX runner; Splash cannot serve it on 48 GB), Qwen4-35B-A3B and Nemotron Cascade-3 (not installed). The quality suites were not run (benchmark/evaluation work cancelled 2026-12-24).
 
+## Model selection for OpenCode (2026-12-24)
+
+Started the full validation protocol to pick the best local model as an OpenCode backend on the PC through the SSH tunnel. Roster: Muse Glimmer 1.5 30B, Inkling 2 Mini, Qwen4-35B-A3B and Nemotron-Labs Cascade-3 30B-A3B (last two approved for download). Summary, method and progress: [model-selection.md](model-selection.md); plan: [2026-12-24-model-selection.md](../../plans/2026-12-24-model-selection.md).
+
+Glimmer 1.5 intermediate results (Mac, 2026-12-24): ToolCall-15 **93/100** (28/30; only TC-03 failed), local-agent-evals runner **93.3%** (self-healing 0/10 -> 8/10), briefing 12/12 pass^3, shuffle 6/6 strict, coding-agent-bench **mean 794.7/900 (88.3%)** across 3 runs (812, 755, 817; POSIX regex is the weak spot). OpenCode real tasks pending. Raw files: `toolcall15-glimmer.json`, `local-agent-evals-*-glimmer.json`, `coding-agent-bench-glimmer*.json`.
+
 ## Result files
 
 | File | What it records |
@@ -80,6 +86,10 @@ Splash 1.9.1 + Inkling 2 Mini, synthetic 1280x720 screenshot, 3 runs per case vi
 | `hard-gates.md` | Deterministic hard-gates summary for Muse Glimmer 1.5 and Inkling 2 Mini |
 | `hard-gates-glimmer.json` | Raw per-gate results for Muse Glimmer 1.5 |
 | `hard-gates-inkling.json` | Raw per-gate results for Inkling 2 Mini |
+| `model-selection.md` | Model-selection summary for OpenCode use, 2026-12-24 |
+| `toolcall15-glimmer.json` | ToolCall-15 raw results for Muse Glimmer 1.5 |
+| `local-agent-evals-*-glimmer.json` | local-agent-evals raw results (runner, briefing, shuffle) for Muse Glimmer 1.5 |
+| `coding-agent-bench-glimmer_r1..3.json` | coding-agent-bench v4 raw results (3 runs) for Muse Glimmer 1.5 |
 | `real-tasks.md` | 5-10 real coding tasks with pass/fail and time |
 
 ## Measurement checklist

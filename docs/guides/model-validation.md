@@ -2,7 +2,7 @@
 
 Plan and criteria for choosing which local model to use for daily work as a coding agent. **All tests in this repository run on the Mac, never on the Windows PC.** The PC is only the SSH control plane and tunnel client; the evaluation host is the MacBook Pro M4 Max, with the model served locally on `http://127.0.0.1:8000`.
 
-Status: **hard gates run** for Muse Glimmer 1.5 and Inkling 2 Mini on 2026-12-24 (14/14 each; see [results](../benchmarks/results/hard-gates.md)). The quality suites below were not run; benchmark/evaluation work was cancelled on 2026-12-24 (see [pending tasks](../plans/2026-12-23-pending-tasks.md)).
+Status: **hard gates run** for Muse Glimmer 1.5 and Inkling 2 Mini on 2026-12-24 (14/14 each; see [results](../benchmarks/results/hard-gates.md)). The quality suites were cancelled earlier on 2026-12-24 and the work was reopened the same day to choose an OpenCode backend: the full protocol is in progress for Muse Glimmer 1.5, Inkling 2 Mini, Qwen4-35B-A3B and Nemotron-Labs Cascade-3 30B-A3B (see [model-selection.md](../benchmarks/results/model-selection.md) and [2026-12-24-model-selection.md](../plans/2026-12-24-model-selection.md)).
 
 ## Current state
 
@@ -13,7 +13,7 @@ What already exists in this repo:
 - **Hard gates:** [hard-gates.md](../benchmarks/results/hard-gates.md) records `scripts/hard_gates.py` results for Splash 1.9.1 + Muse Glimmer 1.5 and Inkling 2 Mini (both 14/14 on 2026-12-24; raw JSON in `hard-gates-glimmer.json` and `hard-gates-inkling.json`).
 - **Published vendor/third-party numbers only:** [published.md](../benchmarks/published.md) is not a local oracle.
 
-What is missing: a **programmatic quality oracle** (pass/fail tests on real tasks). Until that runs, we cannot pick the primary model from evidence; the current default is provisional. The quality suites below remain documented but unrun; benchmark/evaluation work was cancelled on 2026-12-24.
+What is missing: a **programmatic quality oracle** (pass/fail tests on real tasks). Until that runs, we cannot pick the primary model from evidence; the current default is provisional. The quality suites below are being run from 2026-12-24 for the model-selection round (see [model-selection.md](../benchmarks/results/model-selection.md)).
 
 ## Principles
 

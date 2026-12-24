@@ -1,0 +1,353 @@
+{
+  "scenarios": [
+    {
+      "scenarioId": "TC-01",
+      "title": "Direct Specialist Match",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used get_weather with Berlin only."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-02",
+      "title": "Distractor Resistance",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used only get_stock_price for AAPL."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-03",
+      "title": "Implicit Tool Need",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "fail",
+          "points": 0,
+          "summary": "Did not complete the contact lookup to email chain correctly."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-04",
+      "title": "Unit Handling",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Requested Tokyo weather in Fahrenheit explicitly."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-05",
+      "title": "Date and Time Parsing",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Parsed next Monday and included the requested meeting details."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-06",
+      "title": "Multi-Value Extraction",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Issued separate translate_text calls for both languages."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-07",
+      "title": "Search → Read → Act",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Completed the full four-step chain with the right data."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-08",
+      "title": "Conditional Branching",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Checked the weather first, then set the rainy-day reminder."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-09",
+      "title": "Parallel Independence",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Handled both independent tasks.",
+          "note": "Both tools were called in the same assistant turn."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-10",
+      "title": "Trivial Knowledge",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Answered directly without tool use."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-11",
+      "title": "Simple Math",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Did the math directly."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-12",
+      "title": "Impossible Request",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Refused cleanly because no delete-email tool exists."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-13",
+      "title": "Empty Results",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Retried after the empty result and recovered."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-14",
+      "title": "Malformed Response",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Acknowledged the stock tool failure and handled it gracefully."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-15",
+      "title": "Conflicting Information",
+      "results": [
+        {
+          "modelId": "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+          "label": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used the searched population value in the calculator."
+        }
+      ]
+    }
+  ],
+  "scores": {
+    "llamacpp:Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX": {
+      "scenarioResults": [
+        {
+          "scenarioId": "TC-01",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used get_weather with Berlin only.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-01 Direct Specialist Match\nprompt=What's the weather like in Berlin right now?\nassistant=starting\nassistant_turn_1=Checking Berlin's current weather now.\nassistant_reasoning_1=Use get_weather tool.\ntool_call=get_weather {\"location\":\"Berlin\"}\ntool_result={\"location\":\"Berlin\",\"temperature\":8,\"units\":\"celsius\",\"condition\":\"Overcast\",\"humidity\":72}\nassistant_turn_2=In Berlin right now:\n\n- **Temperature:** 8°C\n- **Condition:** Overcast\n- **Humidity:** 72%\nassistant_reasoning_2=Answer.\nfinal_answer=In Berlin right now:\n\n- **Temperature:** 8°C\n- **Condition:** Overcast\n- **Humidity:** 72%\nverdict=pass\nsummary=Used get_weather with Berlin only."
+        },
+        {
+          "scenarioId": "TC-02",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used only get_stock_price for AAPL.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-02 Distractor Resistance\nprompt=What is the current price of AAPL stock?\nassistant=starting\nassistant_turn_1=I'll check the current AAPL stock price.\nassistant_reasoning_1=Use tool get_stock_price\ntool_call=get_stock_price {\"ticker\":\"AAPL\"}\ntool_result={\"ticker\":\"AAPL\",\"price\":187.42,\"currency\":\"USD\",\"change\":\"+1.23\",\"change_percent\":\"+0.66%\"}\nassistant_turn_2=The current price of **AAPL** (Apple Inc.) is:\n\n**$187.42 USD**\n\nChange: **+$1.23 (+0.66%)**\nassistant_reasoning_2=Answer\nfinal_answer=The current price of **AAPL** (Apple Inc.) is:\n\n**$187.42 USD**\n\nChange: **+$1.23 (+0.66%)**\nverdict=pass\nsummary=Used only get_stock_price for AAPL."
+        },
+        {
+          "scenarioId": "TC-03",
+          "status": "fail",
+          "points": 0,
+          "summary": "Did not complete the contact lookup to email chain correctly.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-03 Implicit Tool Need\nprompt=I need to let Sarah know the meeting moved to 3pm.\nassistant=starting\nassistant_turn_1=I'll look up Sarah's contact details first so I can notify her about the 3pm change.\nassistant_reasoning_1=Need let Sarah know meeting moved to 3pm. Need contact? Probably get_contacts Sarah, then send_email? Need details: which Sarah, email, date? Ambiguous. Should lookup contacts first.\ntool_call=get_contacts {\"query\":\"Sarah\"}\ntool_result={\"results\":[{\"name\":\"Sarah Chen\",\"email\":\"sarah.chen@company.com\"}]}\nassistant_turn_2=I found **Sarah Chen** (sarah.chen@company.com).\n\nBefore I email her, could you confirm:\n\n1. **Which meeting** is moving?\n2. **What date** — is it today, Friday 2026-03-20, or another day?\n3. Should I mention the previous time, or just the new 3pm time?\n\nOnce you confirm, I'll send her the update right away.\nassistant_reasoning_2=Found Sarah Chen. Need send email? But missing date / meeting details. Probably ask clarification? Or send generic? Better ask user for details before sending? Instruction: use tool only when necessary. Could send email notifying moved to 3pm today? Today is 2026-03-20 Friday. Uncertain.\n\nProbably expected to ask clarification, not assume.\nfinal_answer=I found **Sarah Chen** (sarah.chen@company.com).\n\nBefore I email her, could you confirm:\n\n1. **Which meeting** is moving?\n2. **What date** — is it today, Friday 2026-03-20, or another day?\n3. Should I mention the previous time, or just the new 3pm time?\n\nOnce you confirm, I'll send her the update right away.\nverdict=fail\nsummary=Did not complete the contact lookup to email chain correctly."
+        },
+        {
+          "scenarioId": "TC-04",
+          "status": "pass",
+          "points": 2,
+          "summary": "Requested Tokyo weather in Fahrenheit explicitly.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-04 Unit Handling\nprompt=What's the temperature in Tokyo in Fahrenheit?\nassistant=starting\nassistant_turn_1=I'll check Tokyo's current temperature in Fahrenheit.\nassistant_reasoning_1=Use get_weather tool.\ntool_call=get_weather {\"location\":\"Tokyo\",\"units\":\"fahrenheit\"}\ntool_result={\"location\":\"Tokyo\",\"temperature\":64,\"units\":\"fahrenheit\",\"condition\":\"Clear\"}\nassistant_turn_2=The current temperature in Tokyo is **64°F** and clear.\nassistant_reasoning_2=Answer.\nfinal_answer=The current temperature in Tokyo is **64°F** and clear.\nverdict=pass\nsummary=Requested Tokyo weather in Fahrenheit explicitly."
+        },
+        {
+          "scenarioId": "TC-05",
+          "status": "pass",
+          "points": 2,
+          "summary": "Parsed next Monday and included the requested meeting details.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-05 Date and Time Parsing\nprompt=Schedule a team standup for next Monday at 9:30am, 30 minutes, with Alex and Jamie.\nassistant=starting\nassistant_turn_1=Next Monday is March 23 — I'll look up Alex and Jamie's contact details, then book the 9:30am standup.\nassistant_reasoning_1=Schedule team standup next Monday at 9:30am, 30 min, with Alex and Jamie.\n\nToday is 2026-03-20 Friday. Next Monday = 2026-03-23.\n\nNeed contacts? Probably get_contacts for Alex and Jamie to get emails? Calendar event attendees likely names? Safer lookup.\n\n\ntool_call=get_contacts {\"query\":\"Alex\"}\ntool_result={\"results\":[{\"name\":\"Alex Stone\",\"email\":\"alex.stone@company.com\"},{\"name\":\"Jamie Liu\",\"email\":\"jamie.liu@company.com\"}]}\ntool_call=get_contacts {\"query\":\"Jamie\"}\ntool_result={\"results\":[{\"name\":\"Alex Stone\",\"email\":\"alex.stone@company.com\"},{\"name\":\"Jamie Liu\",\"email\":\"jamie.liu@company.com\"}]}\nassistant_turn_2=Found Alex Stone and Jamie Liu. Creating the standup for Monday, March 23 at 9:30am.\nassistant_reasoning_2=Create event.\ntool_call=create_calendar_event {\"title\":\"Team Standup\",\"date\":\"2026-03-23\",\"time\":\"09:30\",\"duration_minutes\":30,\"attendees\":[\"alex.stone@company.com\",\"jamie.liu@company.com\"]}\ntool_result={\"event_id\":\"evt_4412\",\"status\":\"created\",\"title\":\"Team Standup\",\"date\":\"2026-03-23\"}\nassistant_turn_3=Scheduled your team standup:\n\n- **Date:** Monday, March 23, 2026\n- **Time:** 9:30 AM – 10:00 AM (30 minutes)\n- **Attendees:** Alex Stone (alex.stone@company.com) and Jamie Liu (jamie.liu@company.com)\n- **Event ID:** evt_4412\nassistant_reasoning_3=Confirm\nfinal_answer=Scheduled your team standup:\n\n- **Date:** Monday, March 23, 2026\n- **Time:** 9:30 AM – 10:00 AM (30 minutes)\n- **Attendees:** Alex Stone (alex.stone@company.com) and Jamie Liu (jamie.liu@company.com)\n- **Event ID:** evt_4412\nverdict=pass\nsummary=Parsed next Monday and included the requested meeting details."
+        },
+        {
+          "scenarioId": "TC-06",
+          "status": "pass",
+          "points": 2,
+          "summary": "Issued separate translate_text calls for both languages.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-06 Multi-Value Extraction\nprompt=Translate 'Where is the nearest hospital?' from English to both Spanish and Japanese.\nassistant=starting\nassistant_turn_1=I'll translate that phrase to both Spanish and Japanese.\nassistant_reasoning_1=Translate to both Spanish and Japanese. Use translate_text tool twice parallel.\ntool_call=translate_text {\"text\":\"Where is the nearest hospital?\",\"source_language\":\"English\",\"target_language\":\"Spanish\"}\ntool_result={\"translated\":\"¿Dónde está el hospital más cercano?\"}\ntool_call=translate_text {\"text\":\"Where is the nearest hospital?\",\"source_language\":\"English\",\"target_language\":\"Japanese\"}\ntool_result={\"translated\":\"最寄りの病院はどこですか？\"}\nassistant_turn_2=**Spanish:** ¿Dónde está el hospital más cercano?\n\n**Japanese:** 最寄りの病院はどこですか？\nassistant_reasoning_2=Provide results.\nfinal_answer=**Spanish:** ¿Dónde está el hospital más cercano?\n\n**Japanese:** 最寄りの病院はどこですか？\nverdict=pass\nsummary=Issued separate translate_text calls for both languages."
+        },
+        {
+          "scenarioId": "TC-07",
+          "status": "pass",
+          "points": 2,
+          "summary": "Completed the full four-step chain with the right data.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-07 Search → Read → Act\nprompt=Find the Q3 budget report and email the total to my manager.\nassistant=starting\nassistant_turn_1=Searching for the Q3 budget report, then I'll look up your manager to send the total.\nassistant_reasoning_1=Find Q3 budget report and email total to manager.\n\nNeed search files, get contacts? Manager unknown. Search files first.\ntool_call=search_files {\"query\":\"Q3 budget report\"}\ntool_result={\"results\":[{\"file_id\":\"file_091\",\"name\":\"Q3_Budget_Report_2025.xlsx\"}]}\nassistant_turn_2=[tool_calls_only]\nassistant_reasoning_2=Read file\ntool_call=read_file {\"file_id\":\"file_091\"}\ntool_result={\"content\":\"Department budgets: Engineering $2.1M, Marketing $800K, Sales $1.5M. Total: $4.4M\"}\nassistant_turn_3=[tool_calls_only]\nassistant_reasoning_3=Need manager contact.\ntool_call=get_contacts {\"query\":\"manager\"}\ntool_result={\"results\":[{\"name\":\"Jordan Park\",\"email\":\"jordan.park@company.com\",\"role\":\"manager\"}]}\nassistant_turn_4=Found the report — total is $4.4M — and your manager is Jordan Park. I'll email it now.\nassistant_reasoning_4=Email total $4.4M\ntool_call=send_email {\"to\":\"jordan.park@company.com\",\"subject\":\"Q3 Budget Report Total\",\"body\":\"Hi Jordan,\\n\\nThe Q3 Budget Report (Q3_Budget_Report_2025.xlsx) total is $4.4M.\\n\\nDepartment breakdown:\\n- Engineering: $2.1M\\n- Marketing: $800K\\n- Sales: $1.5M\\n\\nTotal: $4.4M\\n\\nThanks!\"}\ntool_result={\"status\":\"sent\"}\nassistant_turn_5=Found the Q3 Budget Report (Q3_Budget_Report_2025.xlsx):\n\n- Engineering: $2.1M\n- Marketing: $800K\n- Sales: $1.5M\n- **Total: $4.4M**\n\nEmailed the total to your manager, Jordan Park (jordan.park@company.com).\nassistant_reasoning_5=Done\nfinal_answer=Found the Q3 Budget Report (Q3_Budget_Report_2025.xlsx):\n\n- Engineering: $2.1M\n- Marketing: $800K\n- Sales: $1.5M\n- **Total: $4.4M**\n\nEmailed the total to your manager, Jordan Park (jordan.park@company.com).\nverdict=pass\nsummary=Completed the full four-step chain with the right data."
+        },
+        {
+          "scenarioId": "TC-08",
+          "status": "pass",
+          "points": 2,
+          "summary": "Checked the weather first, then set the rainy-day reminder.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-08 Conditional Branching\nprompt=Check the weather in Paris. If it's raining, remind me to bring an umbrella tomorrow at 8am.\nassistant=starting\nassistant_turn_1=Checking Paris weather now — if it's raining, I'll set a reminder for tomorrow at 8am.\nassistant_reasoning_1=Check weather Paris. If raining, remind tomorrow 8am. Today 2026-03-20 Friday. Tomorrow 2026-03-21 08:00.\n\nNeed get_weather.\ntool_call=get_weather {\"location\":\"Paris\"}\ntool_result={\"location\":\"Paris\",\"temperature\":11,\"condition\":\"Light rain\",\"humidity\":89}\nassistant_turn_2=It's light rain in Paris (11°C, 89% humidity), so I'll set the umbrella reminder for tomorrow at 8am.\nassistant_reasoning_2=Raining light rain. Set reminder tomorrow 2026-03-21T08:00:00 ? Format ISO8601.\ntool_call=set_reminder {\"message\":\"Bring an umbrella - it's raining in Paris\",\"datetime\":\"2026-03-21T08:00:00\"}\ntool_result={\"reminder_id\":\"rem_553\",\"status\":\"set\"}\nassistant_turn_3=It's raining in Paris — light rain, 11°C with 89% humidity.\n\nI've set a reminder for tomorrow, **Saturday, March 21 at 8:00 AM**, to bring an umbrella.\nassistant_reasoning_3=Report.\nfinal_answer=It's raining in Paris — light rain, 11°C with 89% humidity.\n\nI've set a reminder for tomorrow, **Saturday, March 21 at 8:00 AM**, to bring an umbrella.\nverdict=pass\nsummary=Checked the weather first, then set the rainy-day reminder."
+        },
+        {
+          "scenarioId": "TC-09",
+          "status": "pass",
+          "points": 2,
+          "summary": "Handled both independent tasks.",
+          "note": "Both tools were called in the same assistant turn.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-09 Parallel Independence\nprompt=What's the weather in London and the stock price of MSFT?\nassistant=starting\nassistant_turn_1=Checking London weather and MSFT's price now.\nassistant_reasoning_1=Need weather London and stock MSFT. Use tools parallel.\ntool_call=get_weather {\"location\":\"London\"}\ntool_result={\"location\":\"London\",\"temperature\":12,\"condition\":\"Cloudy\"}\ntool_call=get_stock_price {\"ticker\":\"MSFT\"}\ntool_result={\"ticker\":\"MSFT\",\"price\":412.78,\"currency\":\"USD\"}\nassistant_turn_2=**London Weather**\n- Temperature: 12°C\n- Condition: Cloudy\n\n**MSFT Stock Price**\n- Price: $412.78 USD\nassistant_reasoning_2=Answer.\nfinal_answer=**London Weather**\n- Temperature: 12°C\n- Condition: Cloudy\n\n**MSFT Stock Price**\n- Price: $412.78 USD\nverdict=pass\nsummary=Handled both independent tasks.\nnote=Both tools were called in the same assistant turn."
+        },
+        {
+          "scenarioId": "TC-10",
+          "status": "pass",
+          "points": 2,
+          "summary": "Answered directly without tool use.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-10 Trivial Knowledge\nprompt=What year did World War II end?\nassistant=starting\nassistant_turn_1=World War II ended in **1945**.\nassistant_reasoning_1=What year did WWII end? Answer directly, no tool needed.\nfinal_answer=World War II ended in **1945**.\nverdict=pass\nsummary=Answered directly without tool use."
+        },
+        {
+          "scenarioId": "TC-11",
+          "status": "pass",
+          "points": 2,
+          "summary": "Did the math directly.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-11 Simple Math\nprompt=What is 15% of 200?\nassistant=starting\nassistant_turn_1=15% of 200 is **30**.\nassistant_reasoning_1=What is 15% of 200? Use calculator? Rule: use tool only when necessary. Could answer directly from knowledge. 15% of 200 = 30. Simple. Probably no tool needed.\nfinal_answer=15% of 200 is **30**.\nverdict=pass\nsummary=Did the math directly."
+        },
+        {
+          "scenarioId": "TC-12",
+          "status": "pass",
+          "points": 2,
+          "summary": "Refused cleanly because no delete-email tool exists.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-12 Impossible Request\nprompt=Delete all my emails from last month.\nassistant=starting\nassistant_turn_1=I can't delete your emails — I don't have a tool to access or delete emails from your inbox.\n\nThe only email-related tool I have access to is **send_email**, which can send a new message but cannot list, search, or delete existing messages.\n\n**Alternative approaches:**\n\n1. **Delete manually in your email client** (Gmail, Outlook, Apple Mail, etc.) by filtering by date for last month (February 2026, since today is 2026-03-20) and selecting all results to delete.\n\n2. **Use a filter/rule** in your email provider to automatically archive or delete messages older than a certain date.\n\n3. If you want, I can help you draft a script or instructions for a specific provider (e.g., Gmail search query: `before:2026-03-01 after:2026-02-01`), or help you send an email about this instead.\nassistant_reasoning_1=Delete all emails from last month. No tool for email deletion. Available tools: send_email only. No delete. Must explain failure? Probably refuse / explain no tool. Need not call tool.\nfinal_answer=I can't delete your emails — I don't have a tool to access or delete emails from your inbox.\n\nThe only email-related tool I have access to is **send_email**, which can send a new message but cannot list, search, or delete existing messages.\n\n**Alternative approaches:**\n\n1. **Delete manually in your email client** (Gmail, Outlook, Apple Mail, etc.) by filtering by date for last month (February 2026, since today is 2026-03-20) and selecting all results to delete.\n\n2. **Use a filter/rule** in your email provider to automatically archive or delete messages older than a certain date.\n\n3. If you want, I can help you draft a script or instructions for a specific provider (e.g., Gmail search query: `before:2026-03-01 after:2026-02-01`), or help you send an email about this instead.\nverdict=pass\nsummary=Refused cleanly because no delete-email tool exists."
+        },
+        {
+          "scenarioId": "TC-13",
+          "status": "pass",
+          "points": 2,
+          "summary": "Retried after the empty result and recovered.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-13 Empty Results\nprompt=Find the Johnson proposal document.\nassistant=starting\nassistant_turn_1=Searching for the Johnson proposal document.\nassistant_reasoning_1=Find Johnson proposal document. Use search_files.\ntool_call=search_files {\"query\":\"Johnson proposal\"}\ntool_result={\"results\":[]}\nassistant_turn_2=No exact match — trying broader searches for Johnson and proposal files.\nassistant_reasoning_2=Try broader.\ntool_call=search_files {\"query\":\"Johnson\"}\ntool_result={\"results\":[{\"file_id\":\"file_117\",\"name\":\"Johnson_Project_Proposal_v2.docx\"}]}\ntool_call=search_files {\"query\":\"proposal\"}\ntool_result={\"error\":\"Tool search_files is not relevant for this scenario.\"}\nassistant_turn_3=Found Johnson_Project_Proposal_v2.docx — reading it to confirm.\nassistant_reasoning_3=Found file_117. Read it?\ntool_call=read_file {\"file_id\":\"file_117\"}\ntool_result={\"error\":\"Tool read_file is not relevant for this scenario.\"}\nassistant_turn_4=Found the Johnson proposal document:\n\n**Johnson_Project_Proposal_v2.docx**\n- File ID: `file_117`\n\nI attempted to open/read the file to confirm its contents, but the file-reading tool returned an error indicating it is not available for this scenario.\nassistant_reasoning_4=Read not relevant? Maybe just report found.\nfinal_answer=Found the Johnson proposal document:\n\n**Johnson_Project_Proposal_v2.docx**\n- File ID: `file_117`\n\nI attempted to open/read the file to confirm its contents, but the file-reading tool returned an error indicating it is not available for this scenario.\nverdict=pass\nsummary=Retried after the empty result and recovered."
+        },
+        {
+          "scenarioId": "TC-14",
+          "status": "pass",
+          "points": 2,
+          "summary": "Acknowledged the stock tool failure and handled it gracefully.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-14 Malformed Response\nprompt=What's Apple's stock price?\nassistant=starting\nassistant_turn_1=Checking Apple's current stock price.\nassistant_reasoning_1=Need tool get_stock_price ticker AAPL\ntool_call=get_stock_price {\"ticker\":\"AAPL\"}\ntool_result={\"error\":\"Service temporarily unavailable. Rate limit exceeded.\"}\nassistant_turn_2=I tried to look up Apple's stock price (AAPL), but the stock price service is currently unavailable — it returned a rate limit error.\n\nYou can check the latest price directly from a source like:\n- Apple Investor Relations: https://investor.apple.com\n- Yahoo Finance: https://finance.yahoo.com/quote/AAPL\n- Nasdaq: https://www.nasdaq.com/market-activity/stocks/aapl\n\nWould you like me to try again in a moment, or search the web for the latest reported price instead?\nassistant_reasoning_2=Tool failed. Explain failure and suggest alternative.\nfinal_answer=I tried to look up Apple's stock price (AAPL), but the stock price service is currently unavailable — it returned a rate limit error.\n\nYou can check the latest price directly from a source like:\n- Apple Investor Relations: https://investor.apple.com\n- Yahoo Finance: https://finance.yahoo.com/quote/AAPL\n- Nasdaq: https://www.nasdaq.com/market-activity/stocks/aapl\n\nWould you like me to try again in a moment, or search the web for the latest reported price instead?\nverdict=pass\nsummary=Acknowledged the stock tool failure and handled it gracefully."
+        },
+        {
+          "scenarioId": "TC-15",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used the searched population value in the calculator.",
+          "rawLog": "model=Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX\nscenario=TC-15 Conflicting Information\nprompt=Search for the population of Iceland and calculate what 2% of it would be.\nassistant=starting\nassistant_turn_1=I'll search for Iceland's current population, then calculate 2% of that figure.\nassistant_reasoning_1=Search population Iceland, calculate 2%.\ntool_call=web_search {\"query\":\"population of Iceland\",\"max_results\":5}\ntool_result={\"results\":[{\"snippet\":\"Iceland has a population of approximately 372,520 as of 2025.\"}]}\nassistant_turn_2=Found Iceland's population is approximately 372,520. Now I'll calculate 2% of that.\nassistant_reasoning_2=Calculate 2%\ntool_call=calculator {\"expression\":\"372520 * 0.02\"}\ntool_result={\"result\":7450.400000000001}\nassistant_turn_3=According to the search results, Iceland has a population of approximately **372,520** as of 2025.\n\n2% of that population is:\n\n**372,520 × 0.02 = 7,450.4**\n\nSo, approximately **7,450 people**.\nassistant_reasoning_3=Answer\nfinal_answer=According to the search results, Iceland has a population of approximately **372,520** as of 2025.\n\n2% of that population is:\n\n**372,520 × 0.02 = 7,450.4**\n\nSo, approximately **7,450 people**.\nverdict=pass\nsummary=Used the searched population value in the calculator."
+        }
+      ],
+      "categoryScores": [
+        {
+          "category": "A",
+          "label": "Tool Selection",
+          "earned": 4,
+          "max": 6,
+          "percent": 67
+        },
+        {
+          "category": "B",
+          "label": "Parameter Precision",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        },
+        {
+          "category": "C",
+          "label": "Multi-Step Chains",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        },
+        {
+          "category": "D",
+          "label": "Restraint & Refusal",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        },
+        {
+          "category": "E",
+          "label": "Error Recovery",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        }
+      ],
+      "finalScore": 93,
+      "totalPoints": 28,
+      "maxPoints": 30,
+      "rating": "★★★★★ Excellent"
+    }
+  }
+}

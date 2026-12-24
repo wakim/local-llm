@@ -1,0 +1,72 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "local-mac": {
+      "name": "Local Mac (Splash)",
+      "env": [
+        "LOCAL_MAC_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8000/v1",
+        "timeout": 1800000
+      },
+      "models": {
+        "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX": {
+          "name": "Muse Glimmer 1.5 30B"
+        },
+        "lmstudio-community/Inkling-2-Mini-MLX-4bit": {
+          "name": "Inkling 2 Mini"
+        },
+        "mlx-community/Qwen4-35B-A3B-4bit": {
+          "name": "Qwen4-35B-A3B"
+        },
+        "mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit": {
+          "name": "Nemotron Cascade-3 30B-A3B"
+        }
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "glob",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "grep",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "question",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ]
+}
