@@ -53,6 +53,17 @@ Measured on 2026-12-23 with the same Mac, flags and method (Splash 1.9.1, MLX 4-
 
 The same 13,150-token target renders as 11,092 tokens with Inkling's tokenizer and 10,389 with Glimmer's, so compare prefill speed rather than seconds: ~1,250 tok/s vs ~470 tok/s, a ~2.5-3x gain. Decode is equal or better and peak memory is ~2 GB lower. The 25,664-token cold run reported 573 tok/s decode; that is an outlier of the short 256-token sample (the warm run gave 117 tok/s).
 
+### 1k to 400k (2026-12-24, macOS 27.3.1)
+
+Fresh server and clean cache dir per size; same prompt targets as Glimmer (`ttft-inkling.csv`):
+
+| Prompt tokens | Cold TTFT | Warm TTFT | Decode tok/s | Peak memory |
+| ---: | ---: | ---: | ---: | ---: |
+| 1,102 (chat) | 0.9 s | 0.09 s | 106–133 | 18.1 GB |
+| 70,538 | 75.1 s | 0.18–0.28 s | 117–148 | 19.4 GB |
+| 141,400 | 262.2 s | 0.26–0.29 s | 83–100 | 20.5 GB |
+| 442,916 | 1,288.6 s | 0.32–0.34 s | 67–78 | 25.2 GB |
+
 Tool-calling notes live in `agent-tool-calls.md`. Vision/screen-grounding smoke test: see [vision-inkling.md](vision-inkling.md) (15/15 deterministic checks passed on a synthetic screenshot); Muse Glimmer 1.5 also passed 15/15, see [vision-glimmer.md](vision-glimmer.md).
 
 ## Vision and screen grounding — Inkling 2 Mini (2026-12-24)

@@ -10,10 +10,9 @@ In execution order; T14 is independent of the round and was cancelled on 2026-12
 
 | ID | Task | Status | Issue | Notes |
 | --- | --- | --- | --- | --- |
-| T16 | Run all remaining tests on Inkling 2 Mini | todo | [#17](https://github.com/wakim/local-llm/issues/17) | Already installed. Missing: three suites, own real tasks, short chat and 64k-400k |
 | T18 | Download Nemotron Cascade-3 30B-A3B and run all tests on oMLX | todo | [#19](https://github.com/wakim/local-llm/issues/19) | ~17.8 GB, download approved. oMLX support unconfirmed; no vision (text only) |
 | T17 | Download Qwen4-35B-A3B and run all tests on Splash | todo | [#18](https://github.com/wakim/local-llm/issues/18) | ~33 GB, download approved. Settle the memory configuration first: the build exceeds the 28G cap |
-| T19 | Compute the composite score and write the decision note | blocked | [#20](https://github.com/wakim/local-llm/issues/20) | Blocked by T16, T17 and T18 |
+| T19 | Compute the composite score and write the decision note | blocked | [#20](https://github.com/wakim/local-llm/issues/20) | Blocked by T17 and T18 |
 | T14 | Install and use the Skyfall app on the Mac, no benchmarks | cancelled | [#15](https://github.com/wakim/local-llm/issues/15) | Cancelled 2026-12-24; issue closed. The app asks for broad permissions; app, data and permissions removed from the Mac |
 
 ## Done
@@ -25,6 +24,7 @@ In execution order; T14 is independent of the round and was cancelled on 2026-12
 | T11 | Glimmer TTFT, decode and memory at 64k, 128k and 400k | [#12](https://github.com/wakim/local-llm/issues/12) | [Results README](../benchmarks/results/README.md) |
 | T15 | Glimmer suites and own real tasks | [#16](https://github.com/wakim/local-llm/issues/16) | 15/18 real tasks; [model-selection.md](../benchmarks/results/model-selection.md) |
 | T20 | Glimmer vision smoke test | [#21](https://github.com/wakim/local-llm/issues/21) | 15/15; [vision-glimmer.md](../benchmarks/results/vision-glimmer.md) |
+| T16 | All remaining tests on Inkling 2 Mini | [#17](https://github.com/wakim/local-llm/issues/17) | 11/18 real tasks; [model-selection.md](../benchmarks/results/model-selection.md) |
 
 ## Replaced
 

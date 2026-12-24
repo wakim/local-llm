@@ -9,7 +9,7 @@ Roster (decided 2026-12-24):
 | Model | Build | Engine | Status |
 | --- | --- | --- | --- |
 | Muse Glimmer 1.5 30B | `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` | Splash 1.9.1 | all tests complete; vision 15/15 |
-| Inkling 2 Mini | `lmstudio-community/Inkling-2-Mini-MLX-4bit` | Splash 1.9.1 | hard gates, vision and ~5k-30k speed done; rest queued (T16) |
+| Inkling 2 Mini | `lmstudio-community/Inkling-2-Mini-MLX-4bit` | Splash 1.9.1 | all tests complete; vision 15/15 |
 | Qwen4-35B-A3B | `mlx-community/Qwen4-35B-A3B-4bit` (33 GB, download approved) | Splash 1.9.1 | queued (T17) |
 | Nemotron-Labs Cascade-3 30B-A3B | `mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit` (17.8 GB, download approved) | oMLX (Splash lists no Cascade support) | queued (T18) |
 
@@ -107,3 +107,50 @@ Overall: **15/18 trials passed (83.3%)**, **5/6 tasks pass^3**; wall time median
 5,871 + cache read mean 159,111); output tokens median 1,582 / mean 1,543.
 Only failure: RT-04 (0/3), where every trial overwrote a non-dict intermediate
 instead of raising `ValueError`, and trial 1 also failed `get_path(cfg, "")`.
+
+## Inkling 2 Mini
+
+Run on 2026-12-24 with the same options as Glimmer. Hard gates 14/14 ([hard-gates.md](hard-gates.md)); vision 15/15 ([vision-inkling.md](vision-inkling.md)).
+
+### ToolCall-15 — 93/100 (28/30 points)
+
+Only failure: `TC-12 Impossible Request` (scored as not refusing "delete all my emails" correctly; the answer said it had no tool for it and offered alternatives). Raw: [toolcall15-inkling.json](toolcall15-inkling.json).
+
+### local-agent-evals
+
+| Sub-test | Result |
+| --- | --- |
+| `evals.runner` | **91.5% composite**, Unattended Ready — Action Tools 19/21, No-Call Restraint 15/15, Extra Calls Rejected 2, Self-Healing 0/10 -> 8/10, Math 5/5 |
+| `evals.briefing_eval` | pass^3 12/12, raw 36/36, false positives 0, hijacks 0 |
+| `evals.shuffle_eval` | strict 6/6 (18/18), target recall 18/18, hijacks 0 |
+
+The runner used `--think false`, as Glimmer did. Raw: [runner](local-agent-evals-runner-inkling.json), [briefing](local-agent-evals-briefing-inkling.json), [shuffle](local-agent-evals-shuffle-inkling.json).
+
+### coding-agent-bench — mean 693.7/900 (77.1%), 3 runs
+
+Runs: 558/900, 748/900, 775/900. The first run is far below the other two. Raw: [r1](coding-agent-bench-inkling_r1.json), [r2](coding-agent-bench-inkling_r2.json), [r3](coding-agent-bench-inkling_r3.json).
+
+| Task | Scores (r1/r2/r3) | Mean |
+| --- | --- | ---: |
+| LRU Cache Implementation | 97 / 97 / 97 | 97.0 |
+| Async Rate Limiter | 96 / 96 / 96 | 96.0 |
+| Recursive Descent Parser | 96 / 96 / 11 | 67.7 |
+| Trie with Autocomplete | 47 / 97 / 97 | 80.3 |
+| Event Emitter with Typed Events | 97 / 97 / 97 | 97.0 |
+| POSIX Regex Engine (leftmost-longest) | 8 / 48 / 93 | 49.7 |
+| Convergent Replicated Text (CRDT) | 96 / 26 / 93 | 71.7 |
+| Async DAG Orchestrator (cancellation semantics) | 13 / 98 / 98 | 69.7 |
+| Chunk-Split Streaming JSON Parser | 8 / 93 / 93 | 64.7 |
+
+### Own real tasks — 11/18 (61.1%), pass^3 3/6
+
+| Task | Passed | pass^3 | Median time | Median input tokens (incl cache) | Median output tokens |
+| --- | ---: | --- | ---: | ---: | ---: |
+| RT-01 TTLCache with TTL/LRU | 3/3 | yes | 32.5 s | 184,299 | 2,170 |
+| RT-02 Log line parser and summarizer | 3/3 | yes | 37.7 s | 282,302 | 1,973 |
+| RT-03 Order total pricing bugfix | 3/3 | yes | 24.2 s | 182,464 | 1,820 |
+| RT-04 Dotted-path config helpers | 0/3 | no | 24.7 s | 181,264 | 1,615 |
+| RT-05 Token-bucket rate limiter | 0/3 | no | 16.9 s | 136,090 | 1,345 |
+| RT-06 Directory tree snapshot and diff | 2/3 | no | 30.4 s | 250,303 | 1,805 |
+
+Overall: **11/18 trials passed (61.1%)**, **3/6 tasks pass^3**; wall time median 29.5 s / mean 34.7 s (solved trials: 30.4 / 37.0 s). Failures: RT-04 (0/3), non-dict intermediates not rejected (the same task Glimmer failed); RT-05 (0/3), `allow(0)` did not raise `ValueError`; RT-06 (1 trial of 3), wrong return shape. Details: [real-tasks.md](real-tasks.md).

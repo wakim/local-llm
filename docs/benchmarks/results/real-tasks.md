@@ -90,3 +90,22 @@ code, hidden-test tail, final answer tail): [real-tasks-glimmer.jsonl](real-task
 Note: the runner was switched to `opencode --standalone` for this run because the
 shared OpenCode background service does not inherit per-invocation
 `OPENCODE_CONFIG`; the private server does and uses the same provider config.
+
+## Inkling 2 Mini
+
+Same runner, fixtures and settings, run on 2026-12-24 with `lmstudio-community/Inkling-2-Mini-MLX-4bit`. The sections above describe Muse Glimmer 1.5.
+
+| Task | Passed | pass^3 | Median time | Median input tokens (incl cache) | Median output tokens |
+| --- | ---: | --- | ---: | ---: | ---: |
+| RT-01 TTLCache with TTL/LRU | 3/3 | yes | 32.5 s | 184,299 | 2,170 |
+| RT-02 Log line parser and summarizer | 3/3 | yes | 37.7 s | 282,302 | 1,973 |
+| RT-03 Order total pricing bugfix | 3/3 | yes | 24.2 s | 182,464 | 1,820 |
+| RT-04 Dotted-path config helpers | 0/3 | no | 24.7 s | 181,264 | 1,615 |
+| RT-05 Token-bucket rate limiter | 0/3 | no | 16.9 s | 136,090 | 1,345 |
+| RT-06 Directory tree snapshot and diff | 2/3 | no | 30.4 s | 250,303 | 1,805 |
+
+Overall: **11/18 trials passed (61.1%)**, **3/6 tasks pass^3**; wall time median 29.5 s / mean 34.7 s (solved trials: 30.4 / 37.0 s).
+
+Failures: RT-04 (0/3), non-dict intermediates not rejected (the same task Glimmer failed); RT-05 (0/3), `allow(0)` did not raise `ValueError`; RT-06 (1 trial of 3), wrong return shape.
+
+Raw: [real-tasks-inkling.jsonl](real-tasks-inkling.jsonl).
