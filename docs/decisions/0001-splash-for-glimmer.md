@@ -25,6 +25,7 @@ Use **oMLX 0.8.9+** as the fallback/alternative engine, including for the TTFT e
 - Negative/risks: verify structured tool calls with the official build on M4 Max; Splash cache namespace can cold-start on version upgrades; INT8 prefill flag is experimental and untested on M4 Max.
 - Mitigation: Phase 3/5 validation in the initial setup plan; keep same weights and model settings ready for oMLX fallback; document measured results in `docs/benchmarks/results/`.
 - Local validation (2026-12-23): Splash 1.9.1 beat oMLX 0.8.9 on the same 10.4k-token prompt (22.2 s vs 51.5 s cold TTFT; 107-115 vs 58-85 tok/s decode). A8 prefill gave no speed-up on the M4.
+- Local long-context validation (2026-12-24, macOS 27.3.1): Glimmer on Splash 1.9.1 accepted a 399,661-token prompt with 23.1 GB peak memory (under the 28G cap, int8 KV). Cold TTFT was 163.5 s at 64k, 464.1 s at 128k and 2,364.8 s (~39.4 min) at 400k; prefill fell from 468 to 169 tok/s and decode from ~107 to ~49 tok/s, while warm prefix-cache hits stayed ~0.5 s. No decision change: Splash remains the engine for Glimmer; the numbers support routing prompts above ~64k to Qwen4 if prefill speed matters.
 
 ## Alternatives considered
 

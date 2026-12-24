@@ -57,7 +57,7 @@ Actions:
 ## Lever 5 — route by task
 
 - Use **Qwen4-35B-A3B** for quick answers and very long contexts: community prefill ~1,400 tok/s (10k prompt in ~7 s) vs Glimmer's 532 tok/s. Glimmer compensates on hard coding tasks by needing ~3x fewer tokens per task (66k vs 205k published), so total task time may still favor Glimmer.
-- Keep Glimmer for code up to ~64k context per day-to-day use; above ~64k prompt reading becomes slow (oMLX estimates: ~2.5 min for 32k, ~10 min for 128k, ~33 min for 400k; Splash is faster but still linear).
+- Keep Glimmer for code up to ~64k context per day-to-day use; above ~64k prompt reading becomes slow. Measured on this M4 Max (Splash 1.9.1, int8 KV): cold TTFT 22.2 s at 10k, 163.5 s at 64k, 464.1 s at 128k and ~39.4 min at 400k; prefill falls from 468 to 169 tok/s and decode from ~107 to ~49 tok/s, while warm cache hits stay ~0.5 s at every size. oMLX is slower (~200-250 tok/s prefill).
 - `--reasoning-effort low` for daily use; `high`/`xhigh` only for long-horizon agent tasks.
 
 ## What to measure after SSH setup

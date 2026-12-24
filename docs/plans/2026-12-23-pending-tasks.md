@@ -1,6 +1,6 @@
 # Pending tasks
 
-Consolidated open work as of 2026-12-23, gathered from the [initial setup plan](2026-12-23-initial-setup.md), the [validation guide](../guides/model-validation.md), the [results README](../benchmarks/results/README.md) and the [backlog](../backlog/README.md).
+Consolidated open work as of 2026-12-23 (updated 2026-12-24 after the T11 long-context benchmarks), gathered from the [initial setup plan](2026-12-23-initial-setup.md), the [validation guide](../guides/model-validation.md), the [results README](../benchmarks/results/README.md) and the [backlog](../backlog/README.md).
 
 Status values: `todo`, `waiting-user` (needs the user at the Mac or router), `blocked`, `done`.
 

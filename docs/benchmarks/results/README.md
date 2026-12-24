@@ -26,6 +26,19 @@ Same engine, model, flags and method, with a fresh server and clean cache dir pe
 
 Prefill speed falls steadily with context (468 -> 391 -> 276 -> 169 tok/s), and decode drops from ~107 to ~49 tok/s at 400k, while peak memory stays well inside the 28G cap (int8 KV; 23.1 GB at 400k). Prefix-cache hits remain ~0.5 s even at 400k, so the cost is concentrated in the first uncached prompt read.
 
+`--target-tokens` is an approximation (the real counts come from the response `usage`); the target values used were 13150, 90200, 182100 and 573000 for the four rows above. Reproduce with:
+
+~~~bash
+# On the Mac: fresh server and clean cache dir per size, one model at a time
+splash serve --model Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX \
+  --reasoning-effort low --persistent-cache --idle-release off --max-memory 28G \
+  --cache-dir ~/.cache/splash-bench-<size>
+
+# On the Windows PC over the SSH tunnel (ssh -N -L 8000:127.0.0.1:8000 macbook)
+python scripts/bench_ttft.py --kind agent --target-tokens <N> --runs 3 --label cold \
+  --timeout 5400 --csv docs/benchmarks/results/ttft-splash.csv --notes "~<size> prompt tokens; macOS 27.3.1; fresh server, clean cache dir"
+~~~
+
 oMLX 0.8.9 comparison (same prompt, `a8_prefill_enabled` on, DFlash2 block 8; `ttft-omlx.csv`): 51.5 s cold TTFT (10,466 tokens, ~203 tok/s prefill), 0.33–0.54 s warm, 58–85 tok/s decode. Splash is 2.3x faster at cold prefill and ~1.4x at decode on this Mac.
 
 ## Inkling 2 Mini

@@ -13,7 +13,7 @@ Run **Muse Glimmer 1.5 30B** on the MacBook (primary inference server), control 
 | MacBook Pro 16" | Apple M4 Max, 48 GB unified memory, 1 TB SSD, macOS 27.3.1 | Inference server |
 | Windows PC | 32 GB RAM, NVIDIA RTX 4050 Laptop (6 GB VRAM) | Daily driver, agent host, SSH client / control plane |
 
-## Status (2026-12-23)
+## Status (2026-12-24)
 
 - [x] Model, engine, quantization, and benchmark research
 - [x] Repository scaffold and documentation
@@ -25,6 +25,7 @@ Run **Muse Glimmer 1.5 30B** on the MacBook (primary inference server), control 
 - [ ] Use the Mac endpoint from a coding agent on the PC for a real task
 - [x] Run Loyal Puli 30B (ternary, 6.5 GiB) on the Mac and record measurements in [docs/benchmarks/results/puli-local.md](docs/benchmarks/results/puli-local.md)
 - [x] Benchmark Inkling 2 Mini on Splash (TTFT/decode at 4k/11k/32k) and record it in [docs/benchmarks/results/ttft-inkling.csv](docs/benchmarks/results/ttft-inkling.csv)
+- [x] Benchmark Muse Glimmer 1.5 long context on Splash (64k/128k/400k prompt tokens) after the macOS 27.3.1 update and record it in [docs/benchmarks/results/README.md](docs/benchmarks/results/README.md) and [ttft-splash.csv](docs/benchmarks/results/ttft-splash.csv)
 
 ## Repository map
 
