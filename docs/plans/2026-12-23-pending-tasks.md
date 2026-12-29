@@ -13,7 +13,6 @@ In execution order; T14 is independent of the round and was cancelled on 2026-12
 | T17 | Download Qwen4-35B-A3B and run all tests on Splash | paused | [#18](https://github.com/wakim/local-llm/issues/18) | Partial: gates, vision, ToolCall-15 and 2 of 3 coding runs done. [Where we stopped](2026-12-24-model-selection.md#where-we-stopped-2026-12-24) |
 | T19 | Compute the composite score and write the decision note | blocked | [#20](https://github.com/wakim/local-llm/issues/20) | Blocked by T17 |
 | T21 | Experiment with Unsloth Dynamic v3.5 Qwen4-35B-A3B GGUFs (llama.cpp on the Mac) | active | [#22](https://github.com/wakim/local-llm/issues/22) | Outside the model-selection round. [Plan](2026-12-28-unsloth-ud35-qwen4.md) |
-| T22 | Test Nanbeige4.3-33B on the Mac (oMLX or llama.cpp) | active | [#24](https://github.com/wakim/local-llm/issues/24) | Outside the model-selection round. [Plan](2026-12-29-nanbeige43-33b.md) |
 | T14 | Install and use the Skyfall app on the Mac, no benchmarks | cancelled | [#15](https://github.com/wakim/local-llm/issues/15) | Cancelled 2026-12-24; issue closed. The app asks for broad permissions; app, data and permissions removed from the Mac |
 
 ## Done
@@ -27,6 +26,7 @@ In execution order; T14 is independent of the round and was cancelled on 2026-12
 | T20 | Glimmer vision smoke test | [#21](https://github.com/wakim/local-llm/issues/21) | 15/15; [vision-glimmer.md](../benchmarks/results/vision-glimmer.md) |
 | T16 | All remaining tests on Inkling 2 Mini | [#17](https://github.com/wakim/local-llm/issues/17) | 11/18 real tasks; [model-selection.md](../benchmarks/results/model-selection.md) |
 | T18 | Nemotron Cascade-3 on oMLX | [#19](https://github.com/wakim/local-llm/issues/19) | Not eligible; stopped by user decision. [model-selection.md](../benchmarks/results/model-selection.md) |
+| T22 | Test Nanbeige4.3-33B on the Mac (oMLX or llama.cpp) | [#24](https://github.com/wakim/local-llm/issues/24) | 12/13 gates (stability harness limit), ToolCall-15 100/100, RT-01 timeout 900 s. [nanbeige4.3-33b.md](../benchmarks/results/nanbeige4.3-33b.md) |
 
 ## Replaced
 

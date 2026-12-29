@@ -59,6 +59,12 @@ The vendor table scores Muse-Glimmer-30B far below what we measured on our own t
 
 Artificial Analysis (independent): Intelligence Index v5 **20**, level with Qwen3.8-27B (xhigh); strong terminal use, weak knowledge (AA-Omniscience accuracy 11.67%, HLE-Diamond 6.9%, Terminal-Bench 4.1 29.3, FrontierCode-AA 2.0 10.7).
 
-## Test plan (T22)
+## Test results (T22, 2026-12-29)
 
-Tracked in [#24](https://github.com/wakim/local-llm/issues/24) with plan [2026-12-29-nanbeige43-33b.md](../plans/2026-12-29-nanbeige43-33b.md). Outside the model-selection round: minimal experiment (gates, ToolCall-15, one real task, speed/memory), not the full matrix.
+Tested on oMLX 0.8.9 with `pyros-vault/Nanbeige4.3-33B-oQ4e` (18.6 GB loaded). Tracked in [#24](https://github.com/wakim/local-llm/issues/24); plan [2026-12-29-nanbeige43-33b.md](../plans/2026-12-29-nanbeige43-33b.md); full results [nanbeige4.3-33b.md](../benchmarks/results/nanbeige4.3-33b.md).
+
+- Hard gates 12/13 (only `stability` failed: oMLX has no Splash `/status`; needles 8k/32k passed, 128k not run because the dense KV cache does not fit).
+- ToolCall-15 **100/100** (30/30), temperature 0.
+- Real task RT-01 (1 trial, 900 s): timed out, 2/4 hidden tests passed.
+- Speed: short chat ~24 tok/s decode, TTFT 4.61 s cold / 1.12 s warm; agent ~10k tokens 52.1 s cold / 0.65 s warm; peak 36.5 GB at ~38k tokens (hard memory pressure).
+- Conclusion: strong tool calling but too slow for the harness as a dense 33B; not a replacement for Glimmer or Qwen4.

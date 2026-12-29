@@ -1,0 +1,5 @@
+date,engine,engine_version,model,quant,draft,flags,prompt_tokens,run_kind,cold_warm,ttft_s,decode_tok_s,peak_mem_gb,notes
+2026-12-29,omlx,0.8.9,Nanbeige4.3-33B-oQ4e,oQ4e,none,server defaults temp 1.0 top_p 0.95; OMLX_BASE_PATH=~/llm/omlx-t22; --headless,942,chat-1000,cold,4.61,24.3,,Nanbeige4.3-33B-oQ4e short chat
+2026-12-29,omlx,0.8.9,Nanbeige4.3-33B-oQ4e,oQ4e,none,server defaults temp 1.0 top_p 0.95; OMLX_BASE_PATH=~/llm/omlx-t22; --headless,942,chat-1000,warm,1.124,24.2,,Nanbeige4.3-33B-oQ4e short chat
+2026-12-29,omlx,0.8.9,Nanbeige4.3-33B-oQ4e,oQ4e,none,server defaults temp 1.0 top_p 0.95; OMLX_BASE_PATH=~/llm/omlx-t22; --headless,8733,agent-10000,cold,52.146,20.7,,Nanbeige4.3-33B-oQ4e agent ~10k
+2026-12-29,omlx,0.8.9,Nanbeige4.3-33B-oQ4e,oQ4e,none,server defaults temp 1.0 top_p 0.95; OMLX_BASE_PATH=~/llm/omlx-t22; --headless,8733,agent-10000,warm,0.653,21.6,,Nanbeige4.3-33B-oQ4e agent ~10k
