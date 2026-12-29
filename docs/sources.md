@@ -22,6 +22,11 @@
 - Nemotron Cascade-3 MLX 4-bit (mlx-community): https://huggingface.co/mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit
 - GLM-5.4 uncensored announcement: https://x.com/atomic_chat_hq/status/2135871422903824740
 - llama.cpp GLM Loop support PR #35707: https://github.com/ggml-org/llama.cpp/pull/35707
+- Nanbeige4.3-33B (official): https://huggingface.co/Nanbeige/Nanbeige4.3-33B
+- Nanbeige4.3-33B oMLX oQ4e: https://huggingface.co/pyros-vault/Nanbeige4.3-33B-oQ4e
+- Nanbeige4.3-33B GGUF (bartowski): https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF
+- Nanbeige4.3-33B Artificial Analysis: https://artificialanalysis.ai/models/nanbeige4-3-33b
+- Splash Nanbeige support issue #595: https://github.com/incoai/splash/issues/595
 
 ## Engines
 

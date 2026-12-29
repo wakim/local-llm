@@ -19,6 +19,8 @@ Excluded: Mistral 5 Flash and GLM-5.4 Uncensored (do not fit 48 GB); Mistral 5 N
 
 Which tests ran on which model: [test matrix](../../plans/2026-12-24-model-selection.md#test-matrix).
 
+Outside the roster, Nanbeige4.3-33B was tested separately as T22 on 2026-12-29 (oMLX, minimal experiment): see [Nanbeige4.3-33B](#nanbeige43-33b--tested-outside-the-round-t22-2026-12-29) and the [cross-model comparison](#cross-model-comparison-2026-12-29).
+
 Method: full protocol from [model-validation.md](../../guides/model-validation.md).
 Suites run on the Mac; the OpenCode real tasks run on the PC through the tunnel.
 Settings per model: Splash flags `--reasoning-effort low --persistent-cache --idle-release off --max-memory 28G`,
@@ -202,3 +204,55 @@ Splash 1.9.1 with the `incoai/Qwen4-35B-A3B-DFlash2` draft, `--reasoning-effort 
 | local-agent-evals | not run |
 | Own real tasks | not run |
 | TTFT, decode, memory | not run |
+
+## Cross-model comparison (2026-12-29)
+
+The official composite score (50% own real tasks, 30% suites, 20% time per
+solved task) is not computed yet: T19 ([#20](https://github.com/wakim/local-llm/issues/20))
+is blocked on T17, Qwen4 is partial, and Cascade-3 and Nanbeige4.3-33B did not
+run every test. Raw results side by side:
+
+| Test | Muse Glimmer 1.5 | Inkling 2 Mini | Qwen4-35B-A3B | Nemotron Cascade-3 | Nanbeige4.3-33B (T22, outside round) |
+| --- | --- | --- | --- | --- | --- |
+| Hard gates | 14/14 | 14/14 | 14/14 | 13/14 (stability: oMLX `/status`) | 12/13 (stability: oMLX `/status`; 128k needle not run) |
+| ToolCall-15 | 93/100 | 93/100 | 93/100 | 70/100 | **100/100** |
+| coding-agent-bench v4 | 88.3% mean (3 runs) | 77.1% mean (3 runs) | 61.1% / 67.4% (2 of 3 runs) | 59.9% mean (3 runs) | not run |
+| local-agent-evals runner | 93.3% | 91.5% | not run | 73.7% | not run |
+| briefing / shuffle | 12/12 / 6/6 | 12/12 / 6/6 | not run | 6/12 / 0/6 | not run |
+| Own real tasks (3 trials) | 15/18 (83.3%) | 11/18 (61.1%) | not run | stopped | RT-01, 1 trial: failed, timeout 900 s |
+| Vision smoke test | 15/15 | 15/15 | 15/15 | n/a (text only) | n/a (text only) |
+| Decode tok/s (agent ~10k) | 104-108 | 115-145 | not run | not run | 21.6 |
+| Cold TTFT agent ~10k | 22.2 s | 8.9 s | not run | not run | 52.1 s |
+
+On the suites each model actually ran, Nanbeige has the best ToolCall-15 of all
+candidates (100 vs 93 for Glimmer, Inkling and Qwen4, 70 for Cascade-3). It did
+not run coding-agent-bench or local-agent-evals, its only real task timed out
+at 900 s with 2/4 hidden tests passing, and its decode speed is 4-5x slower than
+the Splash models. It therefore has no composite score and is not a contender
+for the primary backend.
+
+## Nanbeige4.3-33B — tested outside the round (T22, 2026-12-29)
+
+Tracked in [#24](https://github.com/wakim/local-llm/issues/24); full report,
+raw files and comparison: [nanbeige4.3-33b.md](nanbeige4.3-33b.md). Model card:
+[nanbeige4.3-33b.md](../../models/nanbeige4.3-33b.md).
+
+Setup: 33.1B dense, text only, Apache 2.0; oMLX 0.8.9 with
+`pyros-vault/Nanbeige4.3-33B-oQ4e` (oQ4e, 18.6 GB loaded; Splash cannot serve it,
+incoai/splash#595); `OMLX_BASE_PATH=~/llm/omlx-t22`; server defaults (temperature
+1.0, top_p 0.95, max_tokens 32,768); thinking on by default with no
+reasoning-effort control.
+
+| Test | Result |
+| --- | --- |
+| Hard gates | **12/13**. Only `stability` failed (oMLX has no Splash `/status`, HTTP 404); needles 8k/32k passed, 128k not run because the dense KV cache does not fit 48 GB. Raw: [hard-gates-nanbeige.json](hard-gates-nanbeige.json) |
+| ToolCall-15 (temperature 0) | **100/100 (30/30, 5 stars)** - all 15 scenarios passed in 371 s. Raw: [toolcall15-nanbeige.json](toolcall15-nanbeige.json) |
+| coding-agent-bench, local-agent-evals | not run (outside the round; minimal experiment) |
+| Own real task | RT-01, 1 trial, 900 s limit: **failed, timed out**; 2/4 hidden tests passed; 29,234 input / 137,216 cache read / 3,425 output tokens over 76 requests. Raw: [real-tasks-nanbeige.jsonl](real-tasks-nanbeige.jsonl) |
+| Speed | Chat ~1k: 24.2 tok/s decode, TTFT 4.61 s cold / 1.12 s warm. Agent ~10k: 21.6 tok/s, TTFT 52.1 s cold / 0.65 s warm. Raw: [ttft-nanbeige.csv](ttft-nanbeige.csv) |
+| Memory | 18.6 GB model loaded in 2.24 s; idle RSS 16.8 GB; observed peak 36.5 GB at a ~38k-token prompt, when oMLX hit hard memory pressure and reclaimed the prefix cache |
+
+**Conclusion:** strong tool calling (best ToolCall-15 so far) but too slow as a
+dense 33B on oMLX for the OpenCode harness, with the real task timing out and
+memory pressure at ~38k context. Not a replacement for Glimmer or Qwen4; no
+further tests were run.

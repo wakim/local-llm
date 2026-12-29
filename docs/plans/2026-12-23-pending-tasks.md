@@ -52,6 +52,7 @@ Cancelled on 2026-12-24, then covered when the benchmark work was reopened the s
 
 ## Done recently
 
+- T22 done 2026-12-29: Nanbeige4.3-33B on oMLX 0.8.9 (`pyros-vault/Nanbeige4.3-33B-oQ4e`): ToolCall-15 100/100, hard gates 12/13 (stability fails on oMLX `/status` 404), RT-01 timed out at 900 s (2/4 hidden tests), ~21-24 tok/s decode; see [nanbeige4.3-33b.md](../benchmarks/results/nanbeige4.3-33b.md).
 - T15 done 2026-12-24: Muse Glimmer 1.5 own real tasks through OpenCode on the PC via SSH tunnel, 6 tasks × 3 trials: **15/18 (83.3%)**, pass^3 5/6 (RT-04 failed 0/3 on non-dict intermediates); see [real-tasks.md](../benchmarks/results/real-tasks.md). Runner now uses `opencode --standalone` so `OPENCODE_CONFIG` is honored.
 - Model-selection round started 2026-12-24 (commit `980fd9a`): Glimmer 1.5 ToolCall-15 93/100, local-agent-evals 93.3% runner / briefing 12/12 / shuffle 6/6, coding-agent-bench mean 794.7/900 (3 runs); real-task fixtures and runner under `scripts/`. See [model-selection.md](../benchmarks/results/model-selection.md).
 - Inkling 2 Mini vision/screen-grounding smoke test: 15/15 deterministic checks on a synthetic screenshot (OCR, sidebar selection, checkbox state, pixel grounding); see [vision-inkling.md](../benchmarks/results/vision-inkling.md).

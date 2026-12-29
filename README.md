@@ -29,6 +29,7 @@ Run **Muse Glimmer 1.5 30B** on the MacBook (primary inference server), control 
 - [x] Vision/screen-grounding smoke test for Inkling 2 Mini: 15/15 deterministic checks passed ([notes](docs/benchmarks/results/vision-inkling.md))
 - [x] Hard gates for Muse Glimmer 1.5 and Inkling 2 Mini: 14/14 deterministic checks each ([notes](docs/benchmarks/results/hard-gates.md))
 - [x] Quality suites and own real tasks for Muse Glimmer 1.5 ([results](docs/benchmarks/results/model-selection.md))
+- [x] Test Nanbeige4.3-33B outside the selection round (T22, 2026-12-29): ToolCall-15 100/100, hard gates 12/13, RT-01 timed out; [results](docs/benchmarks/results/nanbeige4.3-33b.md)
 - [ ] Run every test on every roster model: Muse Glimmer 1.5, Inkling 2 Mini, Qwen4-35B-A3B and Nemotron Cascade-3 ([test matrix](docs/plans/2026-12-24-model-selection.md))
 - [ ] Compute the composite score and choose the OpenCode backend
 

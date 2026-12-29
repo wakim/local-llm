@@ -68,3 +68,4 @@ Tested on oMLX 0.8.9 with `pyros-vault/Nanbeige4.3-33B-oQ4e` (18.6 GB loaded). T
 - Real task RT-01 (1 trial, 900 s): timed out, 2/4 hidden tests passed.
 - Speed: short chat ~24 tok/s decode, TTFT 4.61 s cold / 1.12 s warm; agent ~10k tokens 52.1 s cold / 0.65 s warm; peak 36.5 GB at ~38k tokens (hard memory pressure).
 - Conclusion: strong tool calling but too slow for the harness as a dense 33B; not a replacement for Glimmer or Qwen4.
+- Comparison: ToolCall-15 100 vs 93 for Glimmer, Inkling and Qwen4 and 70 for Cascade-3; decode 21-24 tok/s vs 104-145 tok/s for Glimmer and Inkling on Splash. The official composite score is not computed yet (T19); Nanbeige is outside the round and has no composite score. See the [comparison table](../benchmarks/results/nanbeige4.3-33b.md#comparison-with-the-roster).

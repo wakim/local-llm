@@ -52,6 +52,7 @@ Outside the roster, so not in the matrix:
 | Loyal Puli 30B | No OpenAI-compatible tool-calling runner on this hardware; speed and memory already measured ([puli-local.md](../benchmarks/results/puli-local.md)) |
 | Mistral 5 Flash, GLM-5.4 Uncensored | Do not fit in 48 GB |
 | Mistral 5 Nano 48 GB fork | Needs a custom mlx-serve fork, untested on physical 48 GB Macs |
+| Nanbeige4.3-33B | Tested separately as T22 ([#24](https://github.com/wakim/local-llm/issues/24)) on oMLX oQ4e: ToolCall-15 100/100, gates 12/13, RT-01 timed out, ~21-24 tok/s decode; not a roster change ([results](../benchmarks/results/nanbeige4.3-33b.md)) |
 
 ## Where we stopped (2026-12-24)
 

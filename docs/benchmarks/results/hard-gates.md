@@ -40,3 +40,13 @@ These are the hard gates (section 1) from [model-validation.md](../../guides/mod
 ~~~bash
 python scripts/hard_gates.py --model <model-id> --json docs/benchmarks/results/hard-gates-<name>.json
 ~~~
+
+## Other models (raw results, 2026-12-24 to 2026-12-29)
+
+Runs beyond Glimmer and Inkling are recorded in their own raw files; details and comparison are in [model-selection.md](model-selection.md) and [nanbeige4.3-33b.md](nanbeige4.3-33b.md):
+
+| Model | Engine | Passed | Notes | Raw |
+| --- | --- | ---: | --- | --- |
+| Qwen4-35B-A3B | Splash 1.9.1 | 14/14 | Peak 23.3 GB; needle 8k/32k/128k passed | [hard-gates-qwen4.json](hard-gates-qwen4.json) |
+| Nemotron Cascade-3 | oMLX 0.8.9 | 13/14 | `stability` fails because oMLX lacks Splash's `/status` (HTTP 404) | [hard-gates-cascade3.json](hard-gates-cascade3.json) |
+| Nanbeige4.3-33B | oMLX 0.8.9 | 12/13 | `stability` fails on oMLX `/status` 404; needles 8k/32k passed, 128k not run; rerun was warm after an SSH tunnel timeout | [hard-gates-nanbeige.json](hard-gates-nanbeige.json) |

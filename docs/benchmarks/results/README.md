@@ -77,13 +77,24 @@ Splash 1.9.1 + Inkling 2 Mini, synthetic 1280x720 screenshot, 3 runs per case vi
 - Needle prompt tokens (Glimmer / Inkling): 7,920 / 8,595 (8k, 17.0 s / 8.1 s), 31,029 / 34,131 (32k, 72.7 s / 31.6 s), 123,479 / 136,290 (128k, 396.7 s / 188.5 s); exact checksum returned in all six runs.
 - Peak memory: 21.8 GB (Glimmer) and 21.23 GB (Inkling), memory pressure normal, no truncation/crash.
 - Summary, method and limits: [hard-gates.md](hard-gates.md). Raw traces: [hard-gates-glimmer.json](hard-gates-glimmer.json), [hard-gates-inkling.json](hard-gates-inkling.json).
-- Not covered: Loyal Puli 30B (no tool calling in its MLX runner; Splash cannot serve it on 48 GB), Qwen4-35B-A3B and Nemotron Cascade-3 (not installed yet, T17 and T18).
+- Not covered by this Splash-only summary: Loyal Puli 30B (no tool calling in its MLX runner; Splash cannot serve it on 48 GB), Nemotron Cascade-3 (oMLX, T18, stopped), Nanbeige4.3-33B (oMLX, T22, outside the round). Qwen4-35B-A3B gates and vision are in the [model-selection results](model-selection.md) (T17, partial).
 
 ## Model selection for OpenCode (2026-12-24)
 
 Started the full validation protocol to pick the best local model as an OpenCode backend on the PC through the SSH tunnel. Roster: Muse Glimmer 1.5 30B, Inkling 2 Mini, Qwen4-35B-A3B and Nemotron-Labs Cascade-3 30B-A3B (last two approved for download). Summary, method and progress: [model-selection.md](model-selection.md); plan: [2026-12-24-model-selection.md](../../plans/2026-12-24-model-selection.md).
 
 Glimmer 1.5 results (Mac, 2026-12-24): ToolCall-15 **93/100** (28/30; only TC-03 failed), local-agent-evals runner **93.3%** (self-healing 0/10 -> 8/10), briefing 12/12 pass^3, shuffle 6/6 strict, coding-agent-bench **mean 794.7/900 (88.3%)** across 3 runs (812, 755, 817; POSIX regex is the weak spot), own real tasks via OpenCode on the PC **15/18 (83.3%)**, pass^3 5/6 (RT-04 0/3; median 58.4 s and 163,567 input tokens per trial). See [real-tasks.md](real-tasks.md) for the method, per-task and per-trial tables. Raw files: `toolcall15-glimmer.json`, `local-agent-evals-*-glimmer.json`, `coding-agent-bench-glimmer*.json`, `real-tasks-glimmer.jsonl`.
+
+## Nanbeige4.3-33B — T22 experiment, outside the selection round (2026-12-29)
+
+oMLX 0.8.9 with `pyros-vault/Nanbeige4.3-33B-oQ4e` (oQ4e, 18.6 GB loaded) on the M4 Max 48 GB, server defaults (temperature 1.0, top_p 0.95, max_tokens 32,768), `OMLX_BASE_PATH=~/llm/omlx-t22`, headless. Splash cannot serve this model (incoai/splash#595). Full report: [nanbeige4.3-33b.md](nanbeige4.3-33b.md); model card: [nanbeige4.3-33b.md](../../models/nanbeige4.3-33b.md).
+
+| Prompt | Prompt tokens | Cold TTFT | Warm TTFT | Decode tok/s | Peak memory |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Short chat | 942 | 4.61 s | 1.12 s | 24.2 | not measured |
+| Agent | 8,733 | 52.1 s | 0.65 s | 21.6 | not measured |
+
+Raw: [ttft-nanbeige.csv](ttft-nanbeige.csv). Observed peak 36.5 GB at a ~38k-token prompt during RT-01 (oMLX hard memory pressure); memory above ~40k context is not practical on 48 GB. Hard gates 12/13 (`stability` fails on oMLX `/status` 404; needle 8k/32k passed, 128k not run), ToolCall-15 **100/100**, RT-01 failed (timeout 900 s, 2/4 hidden tests). Raw: [hard-gates-nanbeige.json](hard-gates-nanbeige.json), [toolcall15-nanbeige.json](toolcall15-nanbeige.json), [real-tasks-nanbeige.jsonl](real-tasks-nanbeige.jsonl).
 
 ## Result files
 
@@ -105,6 +116,11 @@ Glimmer 1.5 results (Mac, 2026-12-24): ToolCall-15 **93/100** (28/30; only TC-03
 | `coding-agent-bench-glimmer_r1..3.json` | coding-agent-bench v4 raw results (3 runs) for Muse Glimmer 1.5 |
 | `real-tasks.md` | Own real coding tasks summary (method, pass/fail, time and tokens) |
 | `real-tasks-glimmer.jsonl` | Raw per-trial results of the 6 own real tasks for Muse Glimmer 1.5 |
+| `ttft-nanbeige.csv` | TTFT/decode for Nanbeige4.3-33B on oMLX (T22) |
+| `hard-gates-nanbeige.json` | Hard gates raw results for Nanbeige4.3-33B (T22, oMLX; 13 gates, 12/13) |
+| `toolcall15-nanbeige.json` | ToolCall-15 raw results for Nanbeige4.3-33B (100/100) |
+| `real-tasks-nanbeige.jsonl` | Raw per-trial real task results for Nanbeige4.3-33B (RT-01 trial 1, timeout) |
+| `nanbeige4.3-33b.md` | Nanbeige4.3-33B T22 report and cross-model comparison |
 
 ## Measurement checklist
 

@@ -84,3 +84,23 @@ decodes at ~21-24 tok/s, is ~4-5x slower than the Splash roster models, and
 the one real coding task timed out at 900 s with partial work and memory
 pressure at ~38k context. Not a replacement for Glimmer or Qwen4; no further
 tests were run.
+
+## Comparison with the roster
+
+Official composite scores are not computed yet (T19 / #20 is blocked on T17;
+Nanbeige did not run every suite and is outside the round). Raw results:
+
+| Test | Muse Glimmer 1.5 | Inkling 2 Mini | Qwen4-35B-A3B | Nemotron Cascade-3 | Nanbeige4.3-33B |
+| --- | --- | --- | --- | --- | --- |
+| Hard gates | 14/14 | 14/14 | 14/14 | 13/14 (oMLX `/status`) | 12/13 (oMLX `/status`; 128k not run) |
+| ToolCall-15 | 93/100 | 93/100 | 93/100 | 70/100 | **100/100** |
+| coding-agent-bench v4 | 88.3% | 77.1% | 61.1% / 67.4% (2 of 3) | 59.9% | not run |
+| local-agent-evals runner | 93.3% | 91.5% | not run | 73.7% | not run |
+| briefing / shuffle | 12/12 / 6/6 | 12/12 / 6/6 | not run | 6/12 / 0/6 | not run |
+| Own real tasks | 15/18 (83.3%) | 11/18 (61.1%) | not run | stopped | RT-01, 1 trial: failed (timeout 900 s) |
+| Decode tok/s (agent ~10k) | 104-108 | 115-145 | not run | not run | 21.6 |
+| Cold TTFT agent ~10k | 22.2 s | 8.9 s | not run | not run | 52.1 s |
+
+Nanbeige leads ToolCall-15 by 7 points over Glimmer, Inkling and Qwen4 and 30
+over Cascade-3, but trails them heavily in speed and failed its only real task.
+Full roster context: [model-selection.md](model-selection.md#cross-model-comparison-2026-12-29).

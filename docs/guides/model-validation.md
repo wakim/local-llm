@@ -2,20 +2,20 @@
 
 Plan and criteria for choosing which local model to use for daily work as a coding agent. **Inference always runs on the MacBook Pro M4 Max**, served on `http://127.0.0.1:8000`. The quality suites also run on the Mac; OpenCode real tasks and the lightweight client scripts run on the Windows PC through the SSH tunnel.
 
-Status: every test runs on every roster model (Muse Glimmer 1.5, Inkling 2 Mini, Qwen4-35B-A3B, Nemotron-Labs Cascade-3 30B-A3B). What ran and what is missing: [test matrix](../plans/2026-12-24-model-selection.md#test-matrix). Scores: [model-selection.md](../benchmarks/results/model-selection.md).
+Status: every test runs on every roster model (Muse Glimmer 1.5, Inkling 2 Mini, Qwen4-35B-A3B, Nemotron-Labs Cascade-3 30B-A3B). T22 also tested Nanbeige4.3-33B outside the roster (minimal experiment). What ran and what is missing: [test matrix](../plans/2026-12-24-model-selection.md#test-matrix). Scores and cross-model comparison: [model-selection.md](../benchmarks/results/model-selection.md).
 
 ## Current state
 
 What already exists in this repo:
 
-- **Deterministic performance measurements:** TTFT (cold/warm), decode tok/s, prefill tok/s and peak memory, collected with `scripts/bench_ttft.py` for Muse Glimmer 1.5, Inkling 2 Mini and Loyal Puli 30B. See [results](../benchmarks/results/README.md) and [puli-local](../benchmarks/results/puli-local.md).
+- **Deterministic performance measurements:** TTFT (cold/warm), decode tok/s, prefill tok/s and peak memory, collected with `scripts/bench_ttft.py` for Muse Glimmer 1.5, Inkling 2 Mini, Loyal Puli 30B and Nanbeige4.3-33B on oMLX (T22, [nanbeige4.3-33b.md](../benchmarks/results/nanbeige4.3-33b.md)). See [results](../benchmarks/results/README.md) and [puli-local](../benchmarks/results/puli-local.md).
 - **One tool-calling smoke test:** [agent-tool-calls.md](../benchmarks/results/agent-tool-calls.md) validates structured `tool_calls` (auto, required, tool-result loop, no-tool restraint) for Splash 1.9.1 + Inkling 2 Mini, and now the same for Muse Glimmer 1.5.
-- **Hard gates:** [hard-gates.md](../benchmarks/results/hard-gates.md) records `scripts/hard_gates.py` results for Splash 1.9.1 + Muse Glimmer 1.5 and Inkling 2 Mini (both 14/14 on 2026-12-24; raw JSON in `hard-gates-glimmer.json` and `hard-gates-inkling.json`).
+- **Hard gates:** [hard-gates.md](../benchmarks/results/hard-gates.md) records `scripts/hard_gates.py` results: Glimmer 1.5 and Inkling 2 Mini 14/14 (Splash 1.9.1), Qwen4 14/14 (partial round), Cascade-3 13/14 and Nanbeige4.3-33B 12/13 (both oMLX; `stability` fails because oMLX has no `/status`). Raw JSON files: `hard-gates-{glimmer,inkling,qwen4,cascade3,nanbeige}.json`.
 - **Published vendor/third-party numbers only:** [published.md](../benchmarks/published.md) is not a local oracle.
 
-- **Quality oracles:** ToolCall-15, coding-agent-bench, local-agent-evals and own real tasks, recorded for Muse Glimmer 1.5 only.
+- **Quality oracles:** ToolCall-15, coding-agent-bench, local-agent-evals and own real tasks are complete for Muse Glimmer 1.5 and Inkling 2 Mini, partial for Qwen4-35B-A3B (T17), stopped for Cascade-3 (T18), and a minimal experiment for Nanbeige4.3-33B (T22: ToolCall-15 100/100, gates 12/13, RT-01 timeout). See [model-selection.md](../benchmarks/results/model-selection.md).
 
-What is missing: the same tests on the other three models. Until they run, the current default is provisional.
+What is missing: Qwen4's third coding-agent-bench run, local-agent-evals, real tasks and TTFT; the composite score (T19); and all suites except ToolCall-15 for Nanbeige. Until then the current default is provisional.
 
 ## Principles
 
