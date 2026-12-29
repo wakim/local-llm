@@ -95,6 +95,22 @@ oMLX 0.8.9 with `pyros-vault/Nanbeige4.3-33B-oQ4e` (oQ4e, 18.6 GB loaded) on the
 | Agent | 8,733 | 52.1 s | 0.65 s | 21.6 | not measured |
 
 Raw: [ttft-nanbeige.csv](ttft-nanbeige.csv). Observed peak 36.5 GB at a ~38k-token prompt during RT-01 (oMLX hard memory pressure); memory above ~40k context is not practical on 48 GB. Hard gates 12/13 (`stability` fails on oMLX `/status` 404; needle 8k/32k passed, 128k not run), ToolCall-15 **100/100**, RT-01 failed (timeout 900 s, 2/4 hidden tests). Raw: [hard-gates-nanbeige.json](hard-gates-nanbeige.json), [toolcall15-nanbeige.json](toolcall15-nanbeige.json), [real-tasks-nanbeige.jsonl](real-tasks-nanbeige.jsonl).
+## Qwen4-35B-A3B (T17, 2026-12-24 / resumed 2026-12-29)
+
+Splash 1.9.1, `mlx-community/Qwen4-35B-A3B-4bit`, `incoai/Qwen4-35B-A3B-DFlash2` draft, flags `--reasoning-effort low --persistent-cache --idle-release off --max-memory 36G`, fresh server and clean cache dir per size, 3 runs per size (`cold-1` uncached; `cold-2/3` in-run prefix-cache hits). Raw: [ttft-qwen4.csv](ttft-qwen4.csv). Full results: [model-selection.md](model-selection.md#qwen4-35b-a3b).
+
+| Prompt | Prompt tokens | Cold TTFT | Warm TTFT | Decode tok/s | Peak memory |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Short chat ~1k | 1,121 | 0.68 s | 0.10 s | 145-187 | 21.5 GB |
+| Agent ~5k | 4,722 | 2.63 s | 0.08-0.09 s | 143-173 | 21.5 GB |
+| Agent ~10k | 11,046 | 5.71 s | 0.07-0.08 s | 128-177 | 21.5 GB |
+| Agent ~30k | 25,774 | 13.18 s | 0.07-0.09 s | 148-171 | 21.5 GB |
+| Agent ~64k | 71,140 | 38.93 s | 0.10-0.31 s | 166-190 | 21.8-21.9 GB |
+| Agent ~128k | 142,782 | 85.43 s | 0.14-0.15 s | 153-164 | 22.6 GB |
+| Agent ~400k | 447,598 | 297.91 s | 0.22-0.25 s | 135-157 | 25.7-25.8 GB |
+
+All sizes fit inside the 36G cap. Other Qwen4 results (2026-12-24 and 2026-12-29): hard gates 14/14, vision 15/15, ToolCall-15 93/100, coding-agent-bench mean 62.2% (3 runs), local-agent-evals 66.7% / 11/12 / 6/6, own real tasks 6/18 (pass^3 1/6). Raw: `hard-gates-qwen4.json`, `vision-qwen4.json`, `toolcall15-qwen4.json`, `coding-agent-bench-qwen4_r1..3.json`, `local-agent-evals-*-qwen4.json`, `real-tasks-qwen4.jsonl`.
+
 
 ## Result files
 
@@ -121,6 +137,10 @@ Raw: [ttft-nanbeige.csv](ttft-nanbeige.csv). Observed peak 36.5 GB at a ~38k-tok
 | `toolcall15-nanbeige.json` | ToolCall-15 raw results for Nanbeige4.3-33B (100/100) |
 | `real-tasks-nanbeige.jsonl` | Raw per-trial real task results for Nanbeige4.3-33B (RT-01 trial 1, timeout) |
 | `nanbeige4.3-33b.md` | Nanbeige4.3-33B T22 report and cross-model comparison |
+| `ttft-qwen4.csv` | TTFT/decode/memory for Qwen4-35B-A3B on Splash, 1k to 400k (T17) |
+| `coding-agent-bench-qwen4_r1..3.json` | coding-agent-bench v4 raw results (3 runs) for Qwen4-35B-A3B |
+| `local-agent-evals-*-qwen4.json` | local-agent-evals raw results (runner, briefing, shuffle) for Qwen4-35B-A3B |
+| `real-tasks-qwen4.jsonl` | Raw per-trial results of the 6 own real tasks for Qwen4-35B-A3B |
 
 ## Measurement checklist
 

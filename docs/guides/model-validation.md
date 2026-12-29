@@ -8,14 +8,14 @@ Status: every test runs on every roster model (Muse Glimmer 1.5, Inkling 2 Mini,
 
 What already exists in this repo:
 
-- **Deterministic performance measurements:** TTFT (cold/warm), decode tok/s, prefill tok/s and peak memory, collected with `scripts/bench_ttft.py` for Muse Glimmer 1.5, Inkling 2 Mini, Loyal Puli 30B and Nanbeige4.3-33B on oMLX (T22, [nanbeige4.3-33b.md](../benchmarks/results/nanbeige4.3-33b.md)). See [results](../benchmarks/results/README.md) and [puli-local](../benchmarks/results/puli-local.md).
+- **Deterministic performance measurements:** TTFT (cold/warm), decode tok/s, prefill tok/s and peak memory, collected with `scripts/bench_ttft.py` for Muse Glimmer 1.5, Inkling 2 Mini, Qwen4-35B-A3B (T17, 1k to 400k with a fresh server and clean cache per size), Loyal Puli 30B and Nanbeige4.3-33B on oMLX (T22, [nanbeige4.3-33b.md](../benchmarks/results/nanbeige4.3-33b.md)). See [results](../benchmarks/results/README.md) and [puli-local](../benchmarks/results/puli-local.md).
 - **One tool-calling smoke test:** [agent-tool-calls.md](../benchmarks/results/agent-tool-calls.md) validates structured `tool_calls` (auto, required, tool-result loop, no-tool restraint) for Splash 1.9.1 + Inkling 2 Mini, and now the same for Muse Glimmer 1.5.
 - **Hard gates:** [hard-gates.md](../benchmarks/results/hard-gates.md) records `scripts/hard_gates.py` results: Glimmer 1.5 and Inkling 2 Mini 14/14 (Splash 1.9.1), Qwen4 14/14 (partial round), Cascade-3 13/14 and Nanbeige4.3-33B 12/13 (both oMLX; `stability` fails because oMLX has no `/status`). Raw JSON files: `hard-gates-{glimmer,inkling,qwen4,cascade3,nanbeige}.json`.
 - **Published vendor/third-party numbers only:** [published.md](../benchmarks/published.md) is not a local oracle.
 
-- **Quality oracles:** ToolCall-15, coding-agent-bench, local-agent-evals and own real tasks are complete for Muse Glimmer 1.5 and Inkling 2 Mini, partial for Qwen4-35B-A3B (T17), stopped for Cascade-3 (T18), and a minimal experiment for Nanbeige4.3-33B (T22: ToolCall-15 100/100, gates 12/13, RT-01 timeout). See [model-selection.md](../benchmarks/results/model-selection.md).
+- **Quality oracles:** ToolCall-15, coding-agent-bench, local-agent-evals and own real tasks are complete for Muse Glimmer 1.5, Inkling 2 Mini and Qwen4-35B-A3B (T17, 2026-12-29), stopped for Cascade-3 (T18), and a minimal experiment for Nanbeige4.3-33B (T22: ToolCall-15 100/100, gates 12/13, RT-01 timeout). See [model-selection.md](../benchmarks/results/model-selection.md).
 
-What is missing: Qwen4's third coding-agent-bench run, local-agent-evals, real tasks and TTFT; the composite score (T19); and all suites except ToolCall-15 for Nanbeige. Until then the current default is provisional.
+What is missing: the composite score and decision note (T19, now unblocked after T17); Nanbeige only ran the minimal experiment outside the round. Until T19, the current default is provisional.
 
 ## Principles
 

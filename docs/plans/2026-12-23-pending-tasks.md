@@ -10,8 +10,7 @@ In execution order; T14 is independent of the round and was cancelled on 2026-12
 
 | ID | Task | Status | Issue | Notes |
 | --- | --- | --- | --- | --- |
-| T17 | Download Qwen4-35B-A3B and run all tests on Splash | paused | [#18](https://github.com/wakim/local-llm/issues/18) | Partial: gates, vision, ToolCall-15 and 2 of 3 coding runs done. [Where we stopped](2026-12-24-model-selection.md#where-we-stopped-2026-12-24) |
-| T19 | Compute the composite score and write the decision note | blocked | [#20](https://github.com/wakim/local-llm/issues/20) | Blocked by T17 |
+| T19 | Compute the composite score and write the decision note | active | [#20](https://github.com/wakim/local-llm/issues/20) | Unblocked 2026-12-29 (T17 complete). |
 | T21 | Experiment with Unsloth Dynamic v3.5 Qwen4-35B-A3B GGUFs (llama.cpp on the Mac) | active | [#22](https://github.com/wakim/local-llm/issues/22) | Outside the model-selection round. [Plan](2026-12-28-unsloth-ud35-qwen4.md) |
 | T23 | Test Muse Glimmer 1.5 30B Thinkingless (token cut at high/xhigh, parity, control) | active | [#25](https://github.com/wakim/local-llm/issues/25) | Outside the model-selection round. [Plan](2026-12-29-muse-glimmer-thinkingless.md) |
 | T14 | Install and use the Skyfall app on the Mac, no benchmarks | cancelled | [#15](https://github.com/wakim/local-llm/issues/15) | Cancelled 2026-12-24; issue closed. The app asks for broad permissions; app, data and permissions removed from the Mac |
@@ -27,6 +26,7 @@ In execution order; T14 is independent of the round and was cancelled on 2026-12
 | T20 | Glimmer vision smoke test | [#21](https://github.com/wakim/local-llm/issues/21) | 15/15; [vision-glimmer.md](../benchmarks/results/vision-glimmer.md) |
 | T16 | All remaining tests on Inkling 2 Mini | [#17](https://github.com/wakim/local-llm/issues/17) | 11/18 real tasks; [model-selection.md](../benchmarks/results/model-selection.md) |
 | T18 | Nemotron Cascade-3 on oMLX | [#19](https://github.com/wakim/local-llm/issues/19) | Not eligible; stopped by user decision. [model-selection.md](../benchmarks/results/model-selection.md) |
+| T17 | Download Qwen4-35B-A3B and run all tests on Splash | [#18](https://github.com/wakim/local-llm/issues/18) | 6/18 real tasks, ToolCall-15 93/100, coding 62.2%, LAE 66.7%, TTFT 1k-400k. [model-selection.md](../benchmarks/results/model-selection.md#qwen4-35b-a3b) |
 | T22 | Test Nanbeige4.3-33B on the Mac (oMLX or llama.cpp) | [#24](https://github.com/wakim/local-llm/issues/24) | 12/13 gates (stability harness limit), ToolCall-15 100/100, RT-01 timeout 900 s. [nanbeige4.3-33b.md](../benchmarks/results/nanbeige4.3-33b.md) |
 
 ## Replaced
@@ -53,6 +53,7 @@ Cancelled on 2026-12-24, then covered when the benchmark work was reopened the s
 
 ## Done recently
 
+- T17 done 2026-12-29: Qwen4-35B-A3B on Splash 1.9.1 (32 GB, `--max-memory 36G`, DFlash2): coding-agent-bench mean 62.2% (3 runs), local-agent-evals 66.7% / 11/12 / 6/6, own real tasks 6/18 (pass^3 1/6), TTFT/decode/memory 1k-400k (447,598 tokens, 25.8 GB peak). See [model-selection.md](../benchmarks/results/model-selection.md#qwen4-35b-a3b). T19 is now unblocked.
 - T22 done 2026-12-29: Nanbeige4.3-33B on oMLX 0.8.9 (`pyros-vault/Nanbeige4.3-33B-oQ4e`): ToolCall-15 100/100, hard gates 12/13 (stability fails on oMLX `/status` 404), RT-01 timed out at 900 s (2/4 hidden tests), ~21-24 tok/s decode; see [nanbeige4.3-33b.md](../benchmarks/results/nanbeige4.3-33b.md).
 - T15 done 2026-12-24: Muse Glimmer 1.5 own real tasks through OpenCode on the PC via SSH tunnel, 6 tasks × 3 trials: **15/18 (83.3%)**, pass^3 5/6 (RT-04 failed 0/3 on non-dict intermediates); see [real-tasks.md](../benchmarks/results/real-tasks.md). Runner now uses `opencode --standalone` so `OPENCODE_CONFIG` is honored.
 - Model-selection round started 2026-12-24 (commit `980fd9a`): Glimmer 1.5 ToolCall-15 93/100, local-agent-evals 93.3% runner / briefing 12/12 / shuffle 6/6, coding-agent-bench mean 794.7/900 (3 runs); real-task fixtures and runner under `scripts/`. See [model-selection.md](../benchmarks/results/model-selection.md).

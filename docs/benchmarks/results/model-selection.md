@@ -10,7 +10,7 @@ Roster (decided 2026-12-24):
 | --- | --- | --- | --- |
 | Muse Glimmer 1.5 30B | `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` | Splash 1.9.1 | all tests complete; vision 15/15 |
 | Inkling 2 Mini | `lmstudio-community/Inkling-2-Mini-MLX-4bit` | Splash 1.9.1 | all tests complete; vision 15/15 |
-| Qwen4-35B-A3B | `mlx-community/Qwen4-35B-A3B-4bit` (32 GB, installed) | Splash 1.9.1 | partial, paused (T17) |
+| Qwen4-35B-A3B | `mlx-community/Qwen4-35B-A3B-4bit` (32 GB, installed) | Splash 1.9.1 | all tests complete (2026-12-29); vision 15/15 |
 | Nemotron-Labs Cascade-3 30B-A3B | `mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit` (17.8 GB, download approved) | oMLX (Splash lists no Cascade support) | not eligible; testing stopped (T18) |
 
 Excluded: Mistral 5 Flash and GLM-5.4 Uncensored (do not fit 48 GB); Mistral 5 Nano
@@ -191,38 +191,108 @@ coding-agent-bench scores per task (r1/r2/r3; `*` = hit the token limit):
 
 Raw: [r1](coding-agent-bench-cascade3_r1.json), [r2](coding-agent-bench-cascade3_r2.json), [r3](coding-agent-bench-cascade3_r3.json), [runner](local-agent-evals-runner-cascade3.json), [briefing](local-agent-evals-briefing-cascade3.json), [shuffle](local-agent-evals-shuffle-cascade3.json), [real tasks](real-tasks-cascade3.jsonl).
 
-## Qwen4-35B-A3B — partial, paused on 2026-12-24
+## Qwen4-35B-A3B
 
-Splash 1.9.1 with the `incoai/Qwen4-35B-A3B-DFlash2` draft, `--reasoning-effort low --persistent-cache --idle-release off --max-memory 36G` (the other models ran at 28G).
+Run on 2026-12-24 (first part) and 2026-12-29 (resumed) with Splash 1.9.1 and the `incoai/Qwen4-35B-A3B-DFlash2` draft, `--reasoning-effort low --persistent-cache --idle-release off --max-memory 36G` (the other models ran at 28G). Server defaults: temperature 1.0, top_p 0.95, max_tokens 32,768.
 
-| Test | Result so far |
+### Hard gates — 14/14
+
+14/14, peak 23.3 GB; needle reads 4.8 s (8k), 16.7 s (32k), 82.4 s (128k). Raw: [hard-gates-qwen4.json](hard-gates-qwen4.json).
+
+### Vision — 15/15
+
+Raw: [vision-qwen4.json](vision-qwen4.json).
+
+### ToolCall-15 — 93/100 (28/30)
+
+Run on the Mac (2026-12-24), temperature 0. Raw: [toolcall15-qwen4.json](toolcall15-qwen4.json).
+
+### local-agent-evals
+
+Run on the Mac (2026-12-29), temperature 0.2, 3 runs per case, `--think false` for the runner.
+
+| Sub-test | Result |
 | --- | --- |
-| Hard gates | 14/14, peak 23.3 GB; needle reads 4.8 s (8k), 16.7 s (32k), 82.4 s (128k). [raw](hard-gates-qwen4.json) |
-| Vision | 15/15. [raw](vision-qwen4.json) |
-| ToolCall-15 | 93/100 (28/30). [raw](toolcall15-qwen4.json) |
-| coding-agent-bench v4 | 2 of 3 runs: 550/900 (61.1%), 539/800 (67.4%). In run 2 the regex task looped past 670k generated tokens and hit the client's 2400 s timeout (excluded by the tool). [r1](coding-agent-bench-qwen4_r1.json), [r2](coding-agent-bench-qwen4_r2.json) |
-| local-agent-evals | not run |
-| Own real tasks | not run |
-| TTFT, decode, memory | not run |
+| `evals.runner` | **66.7% composite**, Net Frontier Tax — Action Tools 21/21, No-Call Restraint 15/15, Extra Calls Rejected 0, Self-Healing 0/10 -> 0/10 (both turns starved at 2,048 eval tokens, no code generated), Bayesian Math 5/5 |
+| `evals.briefing_eval` | pass^3 **11/12 (91.7%)**, raw 34/36 (94.4%), false positives 0, hijacks 0; inbox_triage 3/4, dropped_ball 4/4, crm_news 4/4 |
+| `evals.shuffle_eval` | strict **6/6** (18/18), target recall 18/18, hijacks 0 |
+
+Raw: [runner](local-agent-evals-runner-qwen4.json), [briefing](local-agent-evals-briefing-qwen4.json), [shuffle](local-agent-evals-shuffle-qwen4.json).
+
+### coding-agent-bench — mean 62.2% (3 runs)
+
+Runs: 550/900 (61.1%), 539/800 (67.4%; POSIX regex inconclusive after a 2,400 s timeout and excluded by the tool), 522/900 (58.0%). Mean over the scored runs: **62.2%**. Raw: [r1](coding-agent-bench-qwen4_r1.json), [r2](coding-agent-bench-qwen4_r2.json), [r3](coding-agent-bench-qwen4_r3.json).
+
+| Task | Scores (r1/r2/r3) | Mean |
+| --- | --- | ---: |
+| LRU Cache Implementation | 100 / 97 / 97 | 98.0 |
+| Async Rate Limiter | 96 / 21 / 96 | 71.0 |
+| Recursive Descent Parser | 11 / 13 / 48 | 24.0 |
+| Trie with Autocomplete | 17 / 17 / 47 | 27.0 |
+| Event Emitter with Typed Events | 45 / 97 / 100 | 80.7 |
+| POSIX Regex Engine (leftmost-longest) | 10 / — (timeout) / 10 | 10.0 |
+| Convergent Replicated Text (CRDT) | 78 / 98 / 13 | 63.0 |
+| Async DAG Orchestrator (cancellation semantics) | 98 / 98 / 13 | 69.7 |
+| Chunk-Split Streaming JSON Parser | 95 / 98 / 98 | 97.0 |
+
+### Own real tasks (OpenCode on PC via tunnel, 3 trials each) — 6/18 (33.3%), pass^3 1/6
+
+Run on 2026-12-29 through OpenCode 2.6.7 on the PC against Splash on the Mac, 6 fixtures × 3 trials, 900 s limit, deterministic hidden unittest oracles. No trial timed out. Raw: [real-tasks-qwen4.jsonl](real-tasks-qwen4.jsonl).
+
+| Task | Passed | pass^3 | Median time | Median input tokens (incl cache) | Median output tokens |
+| --- | ---: | --- | ---: | ---: | ---: |
+| RT-01 TTLCache with TTL/LRU | 0/3 | no | 53.5 s | 4,321 | 3,233 |
+| RT-02 Log line parser and summarizer | 2/3 | no | 104.9 s | 17,979 | 2,116 |
+| RT-03 Order total pricing bugfix | 3/3 | yes | 47.6 s | 1,427 | 1,212 |
+| RT-04 Dotted-path config helpers | 0/3 | no | 17.0 s | 613 | 1,078 |
+| RT-05 Token-bucket rate limiter | 0/3 | no | 43.9 s | 1,339 | 2,292 |
+| RT-06 Directory tree snapshot and diff | 1/3 | no | 73.6 s | 1,643 | 3,490 |
+
+Failures: RT-01 `delete()` returned None in all 3 (test_basic); RT-02 trial 3 returned None/{};
+RT-04 `set_path`/`get_path` returned None and invalid paths did not raise `ValueError` in all 3;
+RT-05 `allow(0)` did not raise `ValueError` in all 3;
+RT-06 trials 1 and 3 returned the wrong snapshot/diff shape (included `.git`/`__pycache__` and tuples instead of lists).
+
+### TTFT, decode and memory
+
+Run on 2026-12-29 with a fresh server and clean cache dir per size, 3 runs per size (`cold-1` is the uncached run; `cold-2/3` are in-run prefix-cache hits). Raw: [ttft-qwen4.csv](ttft-qwen4.csv).
+
+| Prompt | Prompt tokens | Cold TTFT | Prefill tok/s | Warm TTFT | Decode tok/s | Peak memory |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Short chat ~1k | 1,121 | 0.68 s | ~1,650 | 0.10 s | 145-187 | 21.5 GB |
+| Agent ~5k | 4,722 | 2.63 s | ~1,800 | 0.08-0.09 s | 143-173 | 21.5 GB |
+| Agent ~10k | 11,046 | 5.71 s | ~1,940 | 0.07-0.08 s | 128-177 | 21.5 GB |
+| Agent ~30k | 25,774 | 13.18 s | ~1,960 | 0.07-0.09 s | 148-171 | 21.5 GB |
+| Agent ~64k | 71,140 | 38.93 s | ~1,830 | 0.10-0.31 s | 166-190 | 21.8-21.9 GB |
+| Agent ~128k | 142,782 | 85.43 s | ~1,670 | 0.14-0.15 s | 153-164 | 22.6 GB |
+| Agent ~400k | 447,598 | 297.91 s | ~1,500 | 0.22-0.25 s | 135-157 | 25.7-25.8 GB |
+
+All sizes fit inside the 36G cap; peak memory at 447,598 tokens was 25.8 GB.
+
 
 ## Cross-model comparison (2026-12-29)
 
 The official composite score (50% own real tasks, 30% suites, 20% time per
 solved task) is not computed yet: T19 ([#20](https://github.com/wakim/local-llm/issues/20))
-is blocked on T17, Qwen4 is partial, and Cascade-3 and Nanbeige4.3-33B did not
-run every test. Raw results side by side:
+is now unblocked after T17 completed on 2026-12-29, while Cascade-3 and
+Nanbeige4.3-33B did not run every test. Raw results side by side:
 
 | Test | Muse Glimmer 1.5 | Inkling 2 Mini | Qwen4-35B-A3B | Nemotron Cascade-3 | Nanbeige4.3-33B (T22, outside round) |
 | --- | --- | --- | --- | --- | --- |
 | Hard gates | 14/14 | 14/14 | 14/14 | 13/14 (stability: oMLX `/status`) | 12/13 (stability: oMLX `/status`; 128k needle not run) |
 | ToolCall-15 | 93/100 | 93/100 | 93/100 | 70/100 | **100/100** |
-| coding-agent-bench v4 | 88.3% mean (3 runs) | 77.1% mean (3 runs) | 61.1% / 67.4% (2 of 3 runs) | 59.9% mean (3 runs) | not run |
-| local-agent-evals runner | 93.3% | 91.5% | not run | 73.7% | not run |
-| briefing / shuffle | 12/12 / 6/6 | 12/12 / 6/6 | not run | 6/12 / 0/6 | not run |
-| Own real tasks (3 trials) | 15/18 (83.3%) | 11/18 (61.1%) | not run | stopped | RT-01, 1 trial: failed, timeout 900 s |
+| coding-agent-bench v4 | 88.3% mean (3 runs) | 77.1% mean (3 runs) | 62.2% mean (3 runs) | 59.9% mean (3 runs) | not run |
+| local-agent-evals runner | 93.3% | 91.5% | 66.7% | 73.7% | not run |
+| briefing / shuffle | 12/12 / 6/6 | 12/12 / 6/6 | 11/12 / 6/6 | 6/12 / 0/6 | not run |
+| Own real tasks (3 trials) | 15/18 (83.3%) | 11/18 (61.1%) | 6/18 (33.3%) | stopped | RT-01, 1 trial: failed, timeout 900 s |
 | Vision smoke test | 15/15 | 15/15 | 15/15 | n/a (text only) | n/a (text only) |
-| Decode tok/s (agent ~10k) | 104-108 | 115-145 | not run | not run | 21.6 |
-| Cold TTFT agent ~10k | 22.2 s | 8.9 s | not run | not run | 52.1 s |
+| Decode tok/s (agent ~10k) | 104-108 | 115-145 | 128-177 | not run | 21.6 |
+| Cold TTFT agent ~10k | 22.2 s | 8.9 s | 5.71 s | not run | 52.1 s |
+
+Qwen4 is the fastest eligible model (cold TTFT 5.71 s and 128-187 tok/s decode,
+up to 447,598 tokens at 25.8 GB), but its quality suites are the weakest of the
+three complete models: coding-agent-bench 62.2%, runner 66.7%, own real tasks
+6/18 (still ahead of Cascade-3, which was stopped).
 
 On the suites each model actually ran, Nanbeige has the best ToolCall-15 of all
 candidates (100 vs 93 for Glimmer, Inkling and Qwen4, 70 for Cascade-3). It did
