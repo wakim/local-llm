@@ -272,10 +272,25 @@ All sizes fit inside the 36G cap; peak memory at 447,598 tokens was 25.8 GB.
 
 ## Cross-model comparison (2026-12-29)
 
-The official composite score (50% own real tasks, 30% suites, 20% time per
-solved task) is not computed yet: T19 ([#20](https://github.com/wakim/local-llm/issues/20))
-is now unblocked after T17 completed on 2026-12-29, while Cascade-3 and
-Nanbeige4.3-33B did not run every test. Raw results side by side:
+Official composite score (50% own real tasks, 30% suites, 20% time per
+solved task), computed 2026-12-30 in T19 (#20) and recorded in
+[ADR 0002](../../decisions/0002-opencode-backend-glimmer.md). Only the three
+models with complete results are scored; Cascade-3 (not eligible) and
+Nanbeige4.3-33B (outside the round) have no composite.
+
+| Model | Real tasks (50%) | Suites (30%): TC15 / coding / LAE runner | Time per solved trial (20%) | **Composite** |
+| --- | ---: | --- | --- | ---: |
+| **Muse Glimmer 1.5** | 15/18 = 83.3% | 93 / 88.3% / 93.3% → 91.53% | 58.27 s mean (63.5% of fastest) | **81.83** |
+| Inkling 2 Mini | 11/18 = 61.1% | 93 / 77.1% / 91.5% → 87.19% | 37.01 s mean (fastest, 100%) | **76.71** |
+| Qwen4-35B-A3B | 6/18 = 33.3% | 93 / 62.2% / 66.7% → 73.96% | 95.13 s mean (38.9% of fastest) | **46.63** |
+
+Glimmer leads Inkling by 5.1 points, above the 1-2 point tie threshold, so the
+time tie-breaker is not needed. Sensitivity: median instead of mean time gives
+Glimmer 79.61 / Inkling 76.71 / Qwen4 47.76; pass^3 instead of per-trial real
+tasks gives 81.83 / 71.16 / 38.30; Glimmer's runner at 100% (first PC run)
+gives 82.50. Ranking is unchanged in all three.
+
+Raw results side by side:
 
 | Test | Muse Glimmer 1.5 | Inkling 2 Mini | Qwen4-35B-A3B | Nemotron Cascade-3 | Nanbeige4.3-33B (T22, outside round) |
 | --- | --- | --- | --- | --- | --- |

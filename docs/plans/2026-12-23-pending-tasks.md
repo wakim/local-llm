@@ -10,7 +10,7 @@ In execution order; T14 is independent of the round and was cancelled on 2026-12
 
 | ID | Task | Status | Issue | Notes |
 | --- | --- | --- | --- | --- |
-| T19 | Compute the composite score and write the decision note | active | [#20](https://github.com/wakim/local-llm/issues/20) | Unblocked 2026-12-29 (T17 complete). |
+| T19 | Compute the composite score and write the decision note | done | [#20](https://github.com/wakim/local-llm/issues/20) | Complete 2026-12-30: Glimmer 81.83, Inkling 76.71, Qwen4 46.63; Glimmer primary on Splash. [ADR 0002](../decisions/0002-opencode-backend-glimmer.md) |
 | T21 | Experiment with Unsloth Dynamic v3.5 Qwen4-35B-A3B GGUFs (llama.cpp on the Mac) | active | [#22](https://github.com/wakim/local-llm/issues/22) | Outside the model-selection round. [Plan](2026-12-28-unsloth-ud35-qwen4.md) |
 | T23 | Test Muse Glimmer 1.5 30B Thinkingless (token cut at high/xhigh, parity, control) | done | [#25](https://github.com/wakim/local-llm/issues/25) | Outside the model-selection round. Complete 2026-12-30: all 5 arms done; combined reasoning deltas high −26.6%, xhigh −44.9% with quality parity, control +9.0% (no compression); supported in substance (pre-declared ±5 pp band not hit exactly). [Results](../benchmarks/results/glimmer-thinkingless.md), [Plan](2026-12-29-muse-glimmer-thinkingless.md) |
 | T13 | Retest Muse Glimmer 1.5 on Strata | active | [#14](https://github.com/wakim/local-llm/issues/14) | Reopened 2026-12-29: fixed in Strata 0.2.42+; 0.2.45 ships Glimmer engine 0.1.97 (AIR v27 verified). Update app from 0.2.40. |

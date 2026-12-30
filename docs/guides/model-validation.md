@@ -15,7 +15,7 @@ What already exists in this repo:
 
 - **Quality oracles:** ToolCall-15, coding-agent-bench, local-agent-evals and own real tasks are complete for Muse Glimmer 1.5, Inkling 2 Mini and Qwen4-35B-A3B (T17, 2026-12-29), stopped for Cascade-3 (T18), and a minimal experiment for Nanbeige4.3-33B (T22: ToolCall-15 100/100, gates 12/13, RT-01 timeout). See [model-selection.md](../benchmarks/results/model-selection.md).
 
-What is missing: the composite score and decision note (T19, now unblocked after T17); Nanbeige only ran the minimal experiment outside the round. Until T19, the current default is provisional.
+T19 closed the round on 2026-12-30: composite score and decision note in [ADR 0002](../decisions/0002-opencode-backend-glimmer.md) (Glimmer 81.83, Inkling 76.71, Qwen4 46.63; Cascade-3 not scored). Nanbeige and Thinkingless ran minimal experiments outside the round. The primary backend is Muse Glimmer 1.5 30B on Splash.
 
 ## Principles
 

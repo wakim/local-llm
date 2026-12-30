@@ -37,6 +37,13 @@ Use **oMLX 0.8.9+** as the fallback/alternative engine, including for the TTFT e
 | MTPLX | Self-reported benchmarks, Inkling-focused |
 | Splash M1 fork | Only for M1/M2; reported Glimmer tool-call bug |
 
+## Model selection addendum (2026-12-30)
+
+The model-selection round closed in [ADR 0002](0002-opencode-backend-glimmer.md):
+Muse Glimmer 1.5 30B on Splash remains the primary OpenCode backend (composite
+score 81.83 vs 76.71 Inkling 2 Mini, 46.63 Qwen4-35B-A3B; Cascade-3 not
+scored). This ADR's engine decision is unchanged.
+
 ## References
 
 - [Models: Muse Glimmer 1.5](../models/muse-glimmer-1.5.md)

@@ -71,7 +71,7 @@ Pitfalls seen on 2026-12-24:
 2. T16: Inkling (done 2026-12-24).
 3. T18: Cascade-3 (stopped 2026-12-24: not eligible, user decision).
 4. T17: Qwen4 (done 2026-12-29).
-5. T19: score and decision note (next).
+5. T19: score and decision note (done 2026-12-30 — [ADR 0002](../decisions/0002-opencode-backend-glimmer.md): Glimmer 81.83, Inkling 76.71, Qwen4 46.63; round closed).
 
 ## Open risks
 
