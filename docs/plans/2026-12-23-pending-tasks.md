@@ -13,6 +13,8 @@ In execution order; T14 is independent of the round and was cancelled on 2026-12
 | T19 | Compute the composite score and write the decision note | active | [#20](https://github.com/wakim/local-llm/issues/20) | Unblocked 2026-12-29 (T17 complete). |
 | T21 | Experiment with Unsloth Dynamic v3.5 Qwen4-35B-A3B GGUFs (llama.cpp on the Mac) | active | [#22](https://github.com/wakim/local-llm/issues/22) | Outside the model-selection round. [Plan](2026-12-28-unsloth-ud35-qwen4.md) |
 | T23 | Test Muse Glimmer 1.5 30B Thinkingless (token cut at high/xhigh, parity, control) | active | [#25](https://github.com/wakim/local-llm/issues/25) | Outside the model-selection round. [Plan](2026-12-29-muse-glimmer-thinkingless.md) |
+| T13 | Retest Muse Glimmer 1.5 on Strata | active | [#14](https://github.com/wakim/local-llm/issues/14) | Reopened 2026-12-29: fixed in Strata 0.2.42+; 0.2.45 ships Glimmer engine 0.1.97 (AIR v27 verified). Update app from 0.2.40. |
+| T24 | Test Qwen4-35B-A3B on Strata | active | [#26](https://github.com/wakim/local-llm/issues/26) | Queued after T13; outside the model-selection round. [Plan](2026-12-29-qwen4-strata.md) |
 | T14 | Install and use the Skyfall app on the Mac, no benchmarks | cancelled | [#15](https://github.com/wakim/local-llm/issues/15) | Cancelled 2026-12-24; issue closed. The app asks for broad permissions; app, data and permissions removed from the Mac |
 
 ## Done
@@ -49,7 +51,6 @@ Cancelled on 2026-12-24, then covered when the benchmark work was reopened the s
 | T07 | Verify and run the skyfall cards SKY-001 to SKY-006 | [#8](https://github.com/wakim/local-llm/issues/8), [#1](https://github.com/wakim/local-llm/issues/1) | Not in this round; needs a Swift 6.4+ toolchain. RT-01..RT-06 are the own real tasks |
 | T08 | Evaluate GLM-5.4 Uncensored | [#9](https://github.com/wakim/local-llm/issues/9) | 185 GB, does not fit in 48 GB |
 | T10 | Prewarm Splash with the real agent prompt | [#11](https://github.com/wakim/local-llm/issues/11) | Latency optimization, not a model test |
-| T13 | Retest Glimmer on Strata | [#14](https://github.com/wakim/local-llm/issues/14) | Engine test, not a model test |
 
 ## Done recently
 

@@ -11,7 +11,7 @@ Alibaba's open-weights MoE model (Apache 2.0), released around 2026-12-03/04. 35
 | mlx-community oQ4e-mtp | 35 GB | Used in some M4 Max 48 GB oMLX measurements (tight fit) |
 | Strata Compact | 11.5 GB | 1M-context memory saver but loses quality |
 
-Strata's own packages use `.strata` files tied to the Strata engine; switching to Splash or llama.cpp requires another download.
+Strata's own packages use `.strata` files tied to the Strata engine; switching to Splash or llama.cpp requires another download. Strata 0.2.45 added direct pure-GGUF loading on Apple Silicon.
 
 ## Performance and memory
 
@@ -43,4 +43,8 @@ Tested with Splash 1.9.1, `incoai/Qwen4-35B-A3B-DFlash2` draft, `--reasoning-eff
 - Own real tasks: **6/18 (33.3%)**, pass^3 1/6 (RT-03 only); RT-01, RT-04 and RT-05 0/3, RT-02 2/3, RT-06 1/3; no timeouts.
 - TTFT/decode: 1k cold 0.68 s / 187 tok/s; 10k cold 5.71 s; 64k 38.9 s; 128k 85.4 s; 400k (447,598 tokens) 297.9 s at 25.8 GB peak. All sizes fit within 36G.
 - Conclusion: fastest model in the roster (cold TTFT and decode) and the only one measured at 400k, but the weakest quality scores of the three complete models. Raw files: `hard-gates-qwen4.json`, `vision-qwen4.json`, `toolcall15-qwen4.json`, `coding-agent-bench-qwen4_r1..3.json`, `local-agent-evals-*-qwen4.json`, `real-tasks-qwen4.jsonl`, `ttft-qwen4.csv`.
+
+## Strata test (T24, queued 2026-12-29)
+
+Queued after T13 (Glimmer retest). Strata 0.2.45 (engine 0.1.97) fixes the macOS Metal blocker; T24 will serve Qwen4-35B-A3B on Strata (official Balanced package 22.6 GB or a pure GGUF), then compare hard gates, ToolCall-15, TTFT/decode/memory 1k-400k and one real task against the Splash T17 baseline. Plan: [2026-12-29-qwen4-strata.md](../plans/2026-12-29-qwen4-strata.md); issue [#26](https://github.com/wakim/local-llm/issues/26).
 

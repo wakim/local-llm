@@ -2,10 +2,12 @@
 
 Mac inference engine and structured package ecosystem by `Niko1221`: https://github.com/Niko1221/Strata (MIT license).
 
+**Status 2026-12-29:** 0.2.45 (engine 0.1.97) fixes the macOS Metal blocker for Muse Glimmer 1.5; T13 ([#14](https://github.com/wakim/local-llm/issues/14)) is reopened and Qwen4-35B-A3B on Strata is queued as T24 ([#26](https://github.com/wakim/local-llm/issues/26)).
+
 ## Why consider it
 
 - Official ready-made `.strata` packages for Glimmer/Qwen4/Inkling; app for Mac.
-- `0.2.39+` fixes a bug that gave wrong responses above ~2,000 tokens on Mac (present in 0.2.35-0.2.38, PR #10751); use **>= 0.2.39** at minimum.
+- `0.2.42+` fixes the macOS Metal shader target that broke Glimmer on macOS 26.x; use the current **0.2.45+** (engine 0.1.97). Use **>= 0.2.39** at minimum for the earlier >2,000-token bug fix (present in 0.2.35-0.2.38, PR #10751).
 - Better speed retention than oMLX at long context in one M5 Ultra 96 GB comparison, though behind Splash:
 
   | Engine | Prompt read (512k context) | Generation |
@@ -24,26 +26,30 @@ Mac inference engine and structured package ecosystem by `Niko1221`: https://git
 - Strata's quality claims (e.g., Qwen4 Balanced picks same token as original 96.8%, Inkling SQ-20 lossless) are vendor measurements on their own tests and not directly comparable to ISTA's numbers.
 - The recommendation to default to ISTA in Strata's MODELS.md is written for Qwen3.8-Flash-Next, a larger model.
 
-## Glimmer 1.5 on Strata (noted 2026-12-23)
+## Glimmer 1.5 on Strata (unblocked 2026-12-29)
 
 Glimmer runs on Strata from **GGUF**, not from a `.strata` package: the Strata README lists ISTA-DASLab GSQ-RCO (recommended: IQ2_XS 10.99, IQ2_S 11.81, IQ3_XXS 12.63, IQ3_S 13.44 GB), Unsloth (UD-Q4_K_XL 14.61 GB, NVFP4 15.24 GB, ...), and Meta INT4-Q4_K (14.61 GB), with built-in sidecars DFlash-2 drafter (1.88 GB) and Vision mmproj (Q8_0 2.06 GB / BF16 3.85 GB). There is no official `strata-engine` `.strata` package for Glimmer as of 2026-12-23; the community `alesha-pro/...-Uncensored-Strata` and `Xylolabs/...-tt-model` repos use different weights, so do not benchmark them as the Shiftedx model.
 
-**Blocked upstream on 2026-12-23.** With Strata.app 0.2.40, terminal 0.1.92 and engine 0.1.91 macos-arm64-metal (the newest), the Glimmer engine fails at startup on macOS 26.7.2 (M4 Max): `FAIL MetalCtx: failed to load embedded metallib: This library is using a deployment target (0x00020009) that is not supported on this OS`. Reproduced twice with the official GSQ-RCO-IQ3_S build, which is downloaded and kept; the engine log also shows `ignoring unknown argument in --serve mode: --prompt-cache-spread`.
+### Metal blocker fixed in Strata 0.2.42+ (verified 2026-12-29)
 
-Upstream blockers (do not retry the engine until these are closed or a newer engine ships):
+On 2026-12-23, Strata.app 0.2.40 with Glimmer engine 0.1.91 failed at startup on macOS 26.7.2 (M4 Max): `FAIL MetalCtx: failed to load embedded metallib: This library is using a deployment target (0x00020009) that is not supported on this OS`. The embedded `glimmer_kernels.metallib` was compiled for `air64_v29-apple-macosx27.3.0` (SDK 27.3), which macOS 26 rejects.
 
-- [#11178](https://github.com/Niko1221/Strata/issues/11178) - the exact failure: Glimmer 0.1.91 metallib built for macosx27.3.0/AIR v29 fails on macOS 26.x (deployment target 0x00020009)
-- [#11184](https://github.com/Niko1221/Strata/issues/11184) - fix: target the macOS deployment target in the Metal compile
-- [#11081](https://github.com/Niko1221/Strata/issues/11081) - fix: pass `-mmacosx-version-min` when compiling Metal shaders
+- Issue [#11178](https://github.com/Niko1221/Strata/issues/11178) was closed on 2026-12-24: the maintainer fixed it in **v0.2.42** (`strata-glimmer 0.1.94` Metal) by passing `-mmacosx-version-min=15.0` to the Metal compile, producing AIR v27.
+- PR [#11184](https://github.com/Niko1221/Strata/issues/11184) (same fix) is closed; PR [#11081](https://github.com/Niko1221/Strata/issues/11081) is still open but redundant.
+- **v0.2.45 ships engine 0.1.97**. Checked the `strata-glimmer-0.1.97-macos-arm64-metal.tar.gz` asset on 2026-12-29: its `glimmer_kernels.metallib` targets `air64_v27-apple-macosx15.0.0`, so it loads on macOS 26.x/27.x.
+- 0.2.45 also brings pure-GGUF loading on Apple Silicon (no `--pack`), zero-copy unified memory loading, "full M1–M4 compatibility", a redesigned desktop app, built-in 4-stage benchmark, desktop-safe 70% CPU Vision cap, and Glimmer 1.5 speedups (M5 Max numbers only; no M4 Max data).
+- Windows gets official WinGet support (`winget install Niko1221.Strata`), plus NVIDIA/AMD/Intel Arc GPU support; not needed for this Mac benchmark.
 
-Installed on this Mac: Strata.app 0.2.40, terminal/control 0.1.92, Glimmer engine 0.1.91 (macos-arm64-metal). Re-checked the signed feed on 2026-12-23: it still ships `strata-glimmer-0.1.91-macos-arm64-metal` (the 0.1.92 in the feed is the Control, not the engine), so no engine with the fix exists yet. The PR branch only changes `engine/src/glimmer/CMakeLists.txt`; reusing it means rebuilding the engine, which needs full Xcode (the Command Line Tools here have no Metal compiler).
+Installed on this Mac as of 2026-12-23 (needs update): Strata.app 0.2.40, terminal/control 0.1.92, Glimmer engine 0.1.91 (`macos-arm64-metal`). Run `strata update` (or Update in the app) to reach 0.2.45 / engine 0.1.97 before the retest; recheck `sw_vers` first. T13 is reopened for this.
 
-Path to run it:
+### Path to run it (T13)
 
 1. CLI: `/Applications/Strata.app/Contents/Resources/control/bin/strata` (Strata.app 0.2.40+ bundles its own Python 3.12; no extra deps).
-2. `strata update` fetches the engine from the signed feed (macos-arm64-metal 0.1.91, ~4 MB).
-3. Download the GGUFs from Hugging Face into one folder, `strata scan <folder>` to see what it recognizes, then `strata launch --model-path <gguf> --no-tui --port 8000 --access local` (stop Splash first, one model at a time).
+2. `strata update` fetches the engine from the signed feed (now 0.1.97, ~4 MB).
+3. Use the GSQ-RCO-IQ3_S Glimmer GGUF already downloaded and kept on the Mac (or download GGUFs from Hugging Face into one folder), `strata scan <folder>` to see what it recognizes, then `strata launch --model-path <gguf> --no-tui --port 8000 --access local` (stop Splash first, one model at a time).
 4. Benchmark with the same ~10.7k prompt and `scripts/bench_ttft.py`, save `docs/benchmarks/results/ttft-strata.csv`, and compare with the Splash 1.9.1 baseline.
+
+Qwen4-35B-A3B on Strata is queued as T24 ([#26](https://github.com/wakim/local-llm/issues/26), plan [2026-12-29-qwen4-strata.md](../plans/2026-12-29-qwen4-strata.md)) after T13.
 
 ## Config recommendations from the research session
 
