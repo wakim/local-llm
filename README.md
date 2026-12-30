@@ -31,7 +31,7 @@ Run **Muse Glimmer 1.5 30B** on the MacBook (primary inference server), control 
 - [x] Quality suites and own real tasks for Muse Glimmer 1.5 ([results](docs/benchmarks/results/model-selection.md))
 - [x] Test Nanbeige4.3-33B outside the selection round (T22, 2026-12-29): ToolCall-15 100/100, hard gates 12/13, RT-01 timed out; [results](docs/benchmarks/results/nanbeige4.3-33b.md)
 - [x] Run every test on every roster model: Muse Glimmer 1.5, Inkling 2 Mini, Qwen4-35B-A3B and Nemotron Cascade-3 (Qwen4 completed 2026-12-29; Cascade-3 stopped as not eligible) ([test matrix](docs/plans/2026-12-24-model-selection.md))
-- [ ] Compute the composite score and choose the OpenCode backend
+- [x] Compute the composite score and choose the OpenCode backend (2026-12-30): **Muse Glimmer 1.5 30B on Splash** wins with 81.83 vs Inkling 76.71 and Qwen4 46.63 ([ADR 0002](docs/decisions/0002-opencode-backend-glimmer.md))
 
 ## Repository map
 
@@ -50,6 +50,7 @@ Run **Muse Glimmer 1.5 30B** on the MacBook (primary inference server), control 
 
 ## Recommended setup at a glance
 
+- **Primary model (ADR 0002):** Muse Glimmer 1.5 30B (`Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX`) on Splash — composite 81.83/100; Inkling 2 Mini 76.71 (faster fallback), Qwen4-35B-A3B 46.63 (speed/long-context route)
 - **Engine:** [Splash](docs/engines/splash.md) (official `incoai/tap/splash`, 1.9.1+)
 - **Model:** `Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX` (MLX 4-bit QAD repack, ~18.6 GB)
 - **Sampling:** temperature `1.0`, top-p `0.95`, top-k `64`
