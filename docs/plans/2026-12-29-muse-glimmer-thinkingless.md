@@ -3,16 +3,19 @@
 Task T23 ([#25](https://github.com/wakim/local-llm/issues/25)), opened 2026-12-29.
 Model card: `docs/models/muse-glimmer-thinkingless.md`.
 
-**Status 2026-12-29: PAUSED at the user's request (~23:07).** Partial results and
-raw JSON are in `docs/benchmarks/results/glimmer-thinkingless.md`; llama-server
-and proxy were stopped and the Mac was shut down. Completed: base/high,
-lora/high, base/xhigh, plus lora/xhigh hard gates and ToolCall-15. Remaining:
-control/xhigh (~40 min) and lora/xhigh coding-agent-bench v2 (~15 min).
+**Status 2026-12-30: COMPLETE.** Paused at the user's request on 2026-12-29
+after 3.5 of 5 arms; resumed on 2026-12-30 with lora/xhigh coding-agent-bench
+v2 (~9 min) and control/xhigh (~42 min). All five arms finished and the
+server/proxy were stopped. Full results and raw JSON are in
+`docs/benchmarks/results/glimmer-thinkingless.md`.
 Implementation notes: base used unsloth `UD-Q4_K_XL` (no plain Q4_K_M base
 published); hard gates ran with `--min-max-tokens 16384`; coding-agent-bench
 v4 ran on base/high only (54 min) and v2 (5 core tasks) on the other arms.
-Verdict so far: partial — reasoning tokens −27.4% (high) and −32.1% (xhigh)
-on hard gates+ToolCall-15 with parity on completed quality sets; control untested.
+Verdict: supported in substance — reasoning tokens −26.6% (high) and −44.9%
+(xhigh) over matched combined sets with quality parity; combined control
++9.0% (no compression, short-tool subset −12.7%). The pre-declared ±5 pp band
+was not hit exactly (high 1.4 pp smaller cut, xhigh 4.9 pp larger cut when
+coding is included).
 
 Source: [Ash_Eriga on X](https://x.com/Ash_Eriga/status/2137977443826774209)
 (2026-12-29): "Muse Glimmer 1.5 30B Thinkingless - our training-free, weight

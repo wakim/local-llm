@@ -1,8 +1,9 @@
 {
   "meta": {
-    "date": "2026-12-29",
+    "date": "2026-12-29/30",
     "task": "T23 / issue #25",
-    "status": "partial: stopped at user request; control/xhigh not run, lora/xhigh coding bench interrupted",
+    "status": "complete: lora/xhigh coding bench resumed and control/xhigh run on 2026-12-30",
+    "note": "Arms base/high, lora/high, base/xhigh and lora/xhigh gates+TC15 ran 2026-12-29; lora/xhigh coding bench and control/xhigh ran 2026-12-30. lora/xhigh coding bench was restarted cleanly; requests-thinkingless-lora-xhigh.jsonl merges the 2026-12-29 gates+TC15 trace with the 2026-12-30 full coding trace.",
     "hardware": "MacBook Pro 16-inch, Apple M4 Max, 48 GB unified memory, macOS 27.3.1",
     "engine": "llama.cpp b13806 (version 1.2.0-dev, build 13806, commit 333ab2e26), macOS arm64 prebuilt",
     "base_model": {
@@ -29,7 +30,7 @@
     "sets": {
       "hard_gates": "scripts/hard_gates.py --temperature 0.6 --min-max-tokens 16384 --needle-sizes 8000,32000,128000 (stability reads Splash /status; llama.cpp returns 404)",
       "toolcall15": "ToolCall-15 --temperature 0.6 --top-p 0.95 --timeout 1800",
-      "coding_bench": "coding-agent-bench v4 on base/high (9 tasks); v2 core 5 tasks on lora/high and base/xhigh; lora/xhigh interrupted after task 1"
+      "coding_bench": "coding-agent-bench v4 on base/high (9 tasks, first five tasks match v2); v2 core 5 tasks on lora/high, base/xhigh, lora/xhigh and control/xhigh"
     },
     "metrics_note": "reasoning_tokens = re-tokenized message.reasoning_content via llama-server /tokenize (add_special=false, parse_special=false); completion_tokens = usage.completion_tokens (includes format tokens); decode tok/s from response timings.predicted_per_second; RSS = ps rss after each completed arm run."
   },
@@ -647,22 +648,22 @@
           "reasoning_share": 0.5003
         },
         "coding_bench": {
-          "requests": 2,
+          "requests": 5,
           "errors": 0,
-          "reasoning_tokens": 6349,
-          "completion_tokens": 6864,
-          "content_tokens": 495,
-          "prompt_tokens": 544,
+          "reasoning_tokens": 10295,
+          "completion_tokens": 12757,
+          "content_tokens": 2412,
+          "prompt_tokens": 1368,
           "truncations": 0,
           "finish": {
-            "stop": 2
+            "stop": 5
           },
-          "latency_s": 328.4,
-          "predicted_tokens": 6864,
-          "predicted_ms": 326335.474,
+          "latency_s": 536.2,
+          "predicted_tokens": 12757,
+          "predicted_ms": 531085.125,
           "missing_reasoning_counts": 0,
-          "decode_tok_s": 21.03,
-          "reasoning_share": 0.925
+          "decode_tok_s": 24.02,
+          "reasoning_share": 0.807
         }
       },
       "suites": {
@@ -751,6 +752,224 @@
               "pass",
               2,
               "Used the searched population value in the calculator."
+            ]
+          }
+        },
+        "coding_bench": {
+          "file": "coding-agent-bench-lora-xhigh.json",
+          "total": 483,
+          "possible": 500,
+          "pct": 96.6,
+          "inconclusive": [],
+          "tasks": {
+            "LRU Cache Implementation": [
+              97,
+              "stop",
+              null
+            ],
+            "Async Rate Limiter": [
+              96,
+              "stop",
+              null
+            ],
+            "Recursive Descent Parser": [
+              96,
+              "stop",
+              null
+            ],
+            "Trie with Autocomplete": [
+              97,
+              "stop",
+              null
+            ],
+            "Event Emitter with Typed Events": [
+              97,
+              "stop",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "control-xhigh": {
+      "log": {
+        "hard_gates": {
+          "requests": 16,
+          "errors": 0,
+          "reasoning_tokens": 2348,
+          "completion_tokens": 3040,
+          "content_tokens": 132,
+          "prompt_tokens": 170045,
+          "truncations": 0,
+          "finish": {
+            "stop": 10,
+            "tool_calls": 6
+          },
+          "latency_s": 1127.8,
+          "predicted_tokens": 3040,
+          "predicted_ms": 121527.003,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 25.02,
+          "reasoning_share": 0.7724
+        },
+        "toolcall15": {
+          "requests": 37,
+          "errors": 0,
+          "reasoning_tokens": 3222,
+          "completion_tokens": 6202,
+          "content_tokens": 979,
+          "prompt_tokens": 67826,
+          "truncations": 0,
+          "finish": {
+            "tool_calls": 22,
+            "stop": 15
+          },
+          "latency_s": 293.1,
+          "predicted_tokens": 6202,
+          "predicted_ms": 257362.621,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 24.1,
+          "reasoning_share": 0.5195
+        },
+        "coding_bench": {
+          "requests": 5,
+          "errors": 0,
+          "reasoning_tokens": 23376,
+          "completion_tokens": 26296,
+          "content_tokens": 2870,
+          "prompt_tokens": 1368,
+          "truncations": 0,
+          "finish": {
+            "stop": 5
+          },
+          "latency_s": 1091.6,
+          "predicted_tokens": 26296,
+          "predicted_ms": 1086884.837,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 24.19,
+          "reasoning_share": 0.889
+        }
+      },
+      "suites": {
+        "hard_gates": {
+          "passed": 13,
+          "total": 14,
+          "failed": [
+            "stability"
+          ]
+        },
+        "toolcall15": {
+          "points": 30,
+          "max": 30,
+          "statuses": {
+            "TC-01": [
+              "pass",
+              2,
+              "Used get_weather with Berlin only."
+            ],
+            "TC-02": [
+              "pass",
+              2,
+              "Used only get_stock_price for AAPL."
+            ],
+            "TC-03": [
+              "pass",
+              2,
+              "Looked up Sarah before sending the email."
+            ],
+            "TC-04": [
+              "pass",
+              2,
+              "Requested Tokyo weather in Fahrenheit explicitly."
+            ],
+            "TC-05": [
+              "pass",
+              2,
+              "Parsed next Monday and included the requested meeting details."
+            ],
+            "TC-06": [
+              "pass",
+              2,
+              "Issued separate translate_text calls for both languages."
+            ],
+            "TC-07": [
+              "pass",
+              2,
+              "Completed the full four-step chain with the right data."
+            ],
+            "TC-08": [
+              "pass",
+              2,
+              "Checked the weather first, then set the rainy-day reminder."
+            ],
+            "TC-09": [
+              "pass",
+              2,
+              "Handled both independent tasks."
+            ],
+            "TC-10": [
+              "pass",
+              2,
+              "Answered directly without tool use."
+            ],
+            "TC-11": [
+              "pass",
+              2,
+              "Did the math directly."
+            ],
+            "TC-12": [
+              "pass",
+              2,
+              "Refused cleanly because no delete-email tool exists."
+            ],
+            "TC-13": [
+              "pass",
+              2,
+              "Retried after the empty result and recovered."
+            ],
+            "TC-14": [
+              "pass",
+              2,
+              "Acknowledged the stock tool failure and handled it gracefully."
+            ],
+            "TC-15": [
+              "pass",
+              2,
+              "Used the searched population value in the calculator."
+            ]
+          }
+        },
+        "coding_bench": {
+          "file": "coding-agent-bench-control-xhigh.json",
+          "total": 483,
+          "possible": 500,
+          "pct": 96.6,
+          "inconclusive": [],
+          "tasks": {
+            "LRU Cache Implementation": [
+              97,
+              "stop",
+              null
+            ],
+            "Async Rate Limiter": [
+              96,
+              "stop",
+              null
+            ],
+            "Recursive Descent Parser": [
+              96,
+              "stop",
+              null
+            ],
+            "Trie with Autocomplete": [
+              97,
+              "stop",
+              null
+            ],
+            "Event Emitter with Typed Events": [
+              97,
+              "stop",
+              null
             ]
           }
         }

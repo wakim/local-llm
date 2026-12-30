@@ -64,22 +64,24 @@ roster: on this M4 Max 48 GB the Q4_K_XL base decoded at ~20.5–21.7 tok/s and
 prefilled at ~145–197 tok/s (~865–906 s for a 128k-token needle prompt), with
 ~21–22 GB server RSS.
 
-## Our test (partial, 2026-12-29)
+## Our test (complete, 2026-12-29/30)
 
 Full report and raw JSON: [glimmer-thinkingless.md](../benchmarks/results/glimmer-thinkingless.md).
-Stopped at the user's request before control/xhigh and before finishing the
-lora/xhigh coding bench; server stopped and Mac shut down. Completed paired arms:
+All five arms completed (lora/xhigh coding bench and control/xhigh finished on
+2026-12-30); server stopped and Mac clean.
 
-| Pair | Hard gates | ToolCall-15 | coding-agent-bench | Reasoning tokens delta |
+| Pair | Hard gates | ToolCall-15 | coding-agent-bench v2 | Reasoning tokens delta (gates / TC15 / coding / combined) |
 | --- | --- | --- | --- | --- |
-| base/high → lora/high | 13/14 → 13/14 | 93 → 100 | v2 481 → 481/500 | gates −29.9%, TC15 −25.4%, combined −27.4% |
-| base/xhigh → lora/xhigh | 13/14 → 13/14 | 100 → 100 | base 481/500; lora interrupted | gates −51.0%, TC15 −17.2%, combined −32.1% |
+| base/high → lora/high | 13/14 → 13/14 | 93 → 100 | 481 → 481/500 | −29.9% / −25.4% / −26.2% / **−26.6%** |
+| base/xhigh → lora/xhigh | 13/14 → 13/14 | 100 → 100 | 481 → 483/500 | −51.0% / −17.2% / −48.9% / **−44.9%** |
+| base/xhigh → control/xhigh | 13/14 → 13/14 | 100 → 100 | 481 → 483/500 | −16.4% / −9.8% / +15.9% / **+9.0%** |
 
 All arms passed the 13 functional hard gates (`stability` fails on llama.cpp
 because the harness reads Splash's `/status`), had zero truncations, and kept
-the same decode speed. The control arm did not run, so the non-compression
-control claim is untested; see the results report for the full caveats and
-remaining work.
+decode speed (~20–25 tok/s). Verdict: supported in substance — the token cut
+is real with quality parity and the control does not compress overall; the
+pre-declared ±5 pp band was not met exactly (high slightly smaller, xhigh
+larger than claimed when coding is included).
 
 ## Caveats
 
