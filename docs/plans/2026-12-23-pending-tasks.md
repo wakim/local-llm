@@ -16,6 +16,7 @@ In execution order; T14 is independent of the round and was cancelled on 2026-12
 | T13 | Retest Muse Glimmer 1.5 on Strata | active | [#14](https://github.com/wakim/local-llm/issues/14) | Reopened 2026-12-29: fixed in Strata 0.2.42+; 0.2.45 ships Glimmer engine 0.1.97 (AIR v27 verified). Update app from 0.2.40. |
 | T24 | Test Qwen4-35B-A3B on Strata | active | [#26](https://github.com/wakim/local-llm/issues/26) | Queued after T13; outside the model-selection round. [Plan](2026-12-29-qwen4-strata.md) |
 | T25 | Test Magnitude Elastic Quants for Muse Glimmer 1.5 30B (Precise/Balanced) on the M4 Max | active | [#27](https://github.com/wakim/local-llm/issues/27) | Outside the model-selection round. Magnitude engine vs Splash QAD-INT4 MLX baseline. [Plan](2026-12-30-magnitude-elastic-glimmer.md) |
+| T26 | Define and run the fast screening battery on every model | active | [#28](https://github.com/wakim/local-llm/issues/28) | Outside the model-selection round. `scripts/run_screening.py` (gates 8k/32k, suites, TTFT 1k-30k, RT-01/03/05 x 1, vision) -> `screening-<slug>.md`. [Plan](2026-12-30-screening-battery.md) |
 | T14 | Install and use the Skyfall app on the Mac, no benchmarks | cancelled | [#15](https://github.com/wakim/local-llm/issues/15) | Cancelled 2026-12-24; issue closed. The app asks for broad permissions; app, data and permissions removed from the Mac |
 
 ## Done
