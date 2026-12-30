@@ -1,6 +1,6 @@
 # Tasks
 
-Every task with its GitHub issue. Updated 2026-12-29.
+Every task with its GitHub issue. Updated 2026-12-30.
 
 The current work is the model-selection round: run every test on every roster model. Which test ran on which model is tracked only in the [test matrix](2026-12-24-model-selection.md#test-matrix).
 
@@ -15,6 +15,7 @@ In execution order; T14 is independent of the round and was cancelled on 2026-12
 | T23 | Test Muse Glimmer 1.5 30B Thinkingless (token cut at high/xhigh, parity, control) | paused | [#25](https://github.com/wakim/local-llm/issues/25) | Outside the model-selection round. Paused 2026-12-29: 3/5 arms complete, lora/xhigh gates+TC15 done but coding interrupted, control/xhigh not run; partial results in [glimmer-thinkingless.md](../benchmarks/results/glimmer-thinkingless.md). [Plan](2026-12-29-muse-glimmer-thinkingless.md) |
 | T13 | Retest Muse Glimmer 1.5 on Strata | active | [#14](https://github.com/wakim/local-llm/issues/14) | Reopened 2026-12-29: fixed in Strata 0.2.42+; 0.2.45 ships Glimmer engine 0.1.97 (AIR v27 verified). Update app from 0.2.40. |
 | T24 | Test Qwen4-35B-A3B on Strata | active | [#26](https://github.com/wakim/local-llm/issues/26) | Queued after T13; outside the model-selection round. [Plan](2026-12-29-qwen4-strata.md) |
+| T25 | Test Magnitude Elastic Quants for Muse Glimmer 1.5 30B (Precise/Balanced) on the M4 Max | active | [#27](https://github.com/wakim/local-llm/issues/27) | Outside the model-selection round. Magnitude engine vs Splash QAD-INT4 MLX baseline. [Plan](2026-12-30-magnitude-elastic-glimmer.md) |
 | T14 | Install and use the Skyfall app on the Mac, no benchmarks | cancelled | [#15](https://github.com/wakim/local-llm/issues/15) | Cancelled 2026-12-24; issue closed. The app asks for broad permissions; app, data and permissions removed from the Mac |
 
 ## Done
