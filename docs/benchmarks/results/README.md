@@ -116,6 +116,10 @@ All sizes fit inside the 36G cap. Other Qwen4 results (2026-12-24 and 2026-12-29
 
 llama.cpp b13806 on the Mac, base `unsloth/Muse-Glimmer-1.5-30B-GGUF` `UD-Q4_K_XL` (15.69 GB) with 452 KiB `thinkingless_lora.gguf` or `thinkingless_control.gguf` via `--lora`, sampling temp 0.6 / top_p 0.95 / seed 42, max_tokens 65536. All 5 arms complete (lora/xhigh coding bench and control/xhigh finished 2026-12-30); server stopped. Combined paired reasoning-token deltas: high **-26.6%** (gates -29.9%, TC15 -25.4%, coding v2 -26.2%) and xhigh **-44.9%** (gates -51.0%, TC15 -17.2%, coding v2 -48.9%) with quality parity (gates 13/14 all arms - only the Splash `/status` stability check; ToolCall-15 93→100 high and 100→100 xhigh; coding v2 481→481 high, 481→483 xhigh). Control/xhigh: -16.4% gates, -9.8% TC15, +15.9% coding v2, **+9.0% combined** (no compression) with 483/500 coding. Verdict: supported in substance; the pre-declared ±5 pp band was not hit exactly (high 1.4 pp smaller, xhigh 4.9 pp larger cut than claimed). Full report: [glimmer-thinkingless.md](glimmer-thinkingless.md); model card: [muse-glimmer-thinkingless.md](../../models/muse-glimmer-thinkingless.md); raw files: `glimmer-thinkingless-summary.json`, `hard-gates-thinkingless-*.json`, `toolcall15-thinkingless-*.json`, `coding-agent-bench-thinkingless-*.json`, `requests-thinkingless-*.jsonl`.
 
+## Magnitude Elastic EQ4 for Muse Glimmer 1.5 30B - T25 experiment (2026-12-30)
+
+Magnitude 0.3.59 on the Mac, `magnitudedev/Muse-Glimmer-1.5-30B-Magnitude` **EQ4 (Precise)** (13.95 GB + 1.66 GB projector + 1.88 GB DFlash2 drafter), 1M context, sampling temp 1.0 / top_p 0.95 / top_k 64, reasoning_effort low injected by `scripts/magnitude_v1_proxy.py`. Same full tests as the round: hard gates **13/14** (`stability` fails only on Splash `/status`), ToolCall-15 **100/100**, coding-agent-bench v4 **91.0% mean** (871/750/837 of 900), local-agent-evals runner **100%** / briefing 12/12 / shuffle 6/6, real tasks **15/18 (83.3%), pass^3 4/6** (median 184.6 s), vision **15/15**, TTFT 10k **54.4 s** / 64k 416.8 s / 128k 990.4 s / 400k **4,893.6 s** with decode ~15–20 tok/s at 64–128k and 8–10 tok/s at 400k. Verdict: not supported as a Splash replacement (quality parity/edge, 2–3× slower, pass^3 4/6 vs 5/6). Full report: [magnitude-glimmer-elastic.md](magnitude-glimmer-elastic.md); engine: [magnitude.md](../../engines/magnitude.md); raw files: `hard-gates-magnitude-eq4.json`, `toolcall15-magnitude-eq4.json`, `coding-agent-bench-magnitude-eq4_r1..3.json`, `local-agent-evals-*-magnitude-eq4.json`, `real-tasks-magnitude-eq4.jsonl`, `ttft-magnitude-glimmer.csv`, `vision-magnitude-eq4.json`.
+
 ## Result files
 
 | File | What it records |
@@ -145,6 +149,8 @@ llama.cpp b13806 on the Mac, base `unsloth/Muse-Glimmer-1.5-30B-GGUF` `UD-Q4_K_X
 | `coding-agent-bench-qwen4_r1..3.json` | coding-agent-bench v4 raw results (3 runs) for Qwen4-35B-A3B |
 | `local-agent-evals-*-qwen4.json` | local-agent-evals raw results (runner, briefing, shuffle) for Qwen4-35B-A3B |
 | `real-tasks-qwen4.jsonl` | Raw per-trial results of the 6 own real tasks for Qwen4-35B-A3B |
+| `magnitude-glimmer-elastic.md` | Magnitude Elastic EQ4 (T25) full report, raw files and verdict |
+| `ttft-magnitude-glimmer.csv` | TTFT/decode for Magnitude EQ4, 1k to 400k (T25) |
 
 ## Measurement checklist
 

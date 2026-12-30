@@ -12,6 +12,18 @@ Repos:
 - Quants and benchmarks: <https://huggingface.co/magnitudedev/Muse-Glimmer-1.5-30B-Magnitude>
 - Engine (Apache 2.0): <https://github.com/magnitudedev/magnitude>
 
+**Status 2026-12-30: COMPLETE — not supported as a Splash replacement (partial on
+engine viability/quality).** Ran the full model-selection protocol on EQ4:
+hard gates 13/14 (`stability` fails only on Splash `/status`), ToolCall-15
+100/100, coding-agent-bench v4 91.0% mean, local-agent-evals runner 100% /
+briefing 12/12 / shuffle 6/6, real tasks 15/18 pass^3 4/6 (Splash: 15/18
+pass^3 5/6), vision 15/15, TTFT 2.1–2.6× slower than Splash (400k 4,893.6 s),
+decode 15–20 tok/s at 64–128k and 8–10 at 400k. Real tasks median 184.6 s vs
+58.4 s. EQ3/EQ2 were not run. Full results:
+[magnitude-glimmer-elastic.md](../benchmarks/results/magnitude-glimmer-elastic.md);
+engine notes: [magnitude.md](../engines/magnitude.md); server/proxy/tunnel
+stopped.
+
 ## Claims to test
 
 From the post (dense 30B, so every weight runs on every token):

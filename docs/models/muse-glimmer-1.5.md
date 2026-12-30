@@ -54,6 +54,24 @@ splash serve --model Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX --reasoni
 - Splash splits each FFN across the Neural Engine for faster prefill.
 - 1.9.1 improves Glimmer decode up to 15% via optimized Q4_K kernels and adds 4-bit KV (`--kv-format q4_gs32_zpf16`, 39% less memory per token in full-attention layers; sliding-window layers stay BF16).
 
+### Magnitude 0.3.59 + Elastic EQ4 (tested in T25, 2026-12-30)
+
+Magnitude's `EQ4` (Precise) quant of Glimmer is 13.95 GB plus a 1.66 GB vision
+projector and 1.88 GB DFlash2 drafter (17.5 GB total), served on 1M context with
+23.7 GB accounted memory. Sampled at temperature 1.0 / top-p 0.95 / top-k 64
+with `reasoning_effort=low` (injected by the local /v1 proxy; Magnitude's own
+default is xhigh). Full suite results: ToolCall-15 **100/100**,
+coding-agent-bench v4 mean **91.0%** (871/750/837 of 900), local-agent-evals
+runner **100%** / briefing 12/12 / shuffle 6/6, real tasks **15/18** (pass^3
+**4/6**), vision 15/15. However, it is **much slower** than Splash on this M4
+Max: cold TTFT 54.4 s vs 22.2 s at ~10k, 416.8 vs 163.5 s at 64k, 990.4 vs
+464.1 s at 128k, 4,893.6 vs 2,364.8 s at 400k; decode ~15-20 tok/s at 64-128k
+and 8-10 tok/s at 400k; real tasks median 184.6 s vs 58.4 s. Under the T25
+pre-declared criteria it is **not supported as a replacement for Splash**; the
+suite quality holds, but speed drops ~2-3x and pass^3 loses one task. Details:
+[magnitude-glimmer-elastic.md](../benchmarks/results/magnitude-glimmer-elastic.md),
+engine notes [magnitude.md](../engines/magnitude.md).
+
 ### oMLX (fallback / alternative)
 
 Minimum oMLX >= 0.8.7. Example `model_settings.json` from the model author (replace `<dir-name>` and the absolute draft path):

@@ -10,6 +10,7 @@ Scripts used against the Mac endpoint (`http://127.0.0.1:8000` through the SSH t
 | `vision_smoke.py` | Send the synthetic screenshot fixture to a vision endpoint and run deterministic OCR/grounding checks |
 | `hard_gates.py` | Run the deterministic hard gates (OpenAI compatibility, tool calls, needle retrieval, exact formats, stability) and write per-gate JSON results; `--min-max-tokens` raises the small per-gate caps for reasoning models |
 | `recording_proxy.py` | Pass-through HTTP proxy that logs request settings and response reasoning/content/usage/tool calls per chat completion (used for T23) |
+| `magnitude_v1_proxy.py` | Local reverse proxy that maps `/v1/*` to Magnitude's `/inference/v1/*` on port 8000 and injects a default `reasoning_effort` (used for T25) |
 | `run_real_tasks.py` | Run the own real tasks (RT-01..RT-06) through OpenCode and grade them with hidden unit tests |
 | `run_screening.py` | Fast screening battery for a new model/engine/quant: gates (8k/32k), ToolCall-15 + local-agent-evals via SSH, TTFT 1k-30k, RT-01/RT-03/RT-05 x 1 trial, vision smoke; writes `docs/benchmarks/results/screening-<slug>.md` |
 | `verify_real_tasks.py` | Check that each real-task stub fails and a reference solution passes its hidden tests |

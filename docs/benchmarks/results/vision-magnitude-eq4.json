@@ -1,0 +1,478 @@
+{
+  "date": "2026-12-30",
+  "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+  "image": "fixtures/vision-smoke.png",
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "runs": 3,
+  "records": [
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "ocr_buttons",
+      "run": 1,
+      "passed": true,
+      "latency_s": 17.76,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1386,
+        "completion_tokens": 47,
+        "total_tokens": 1433,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "content": "Cancel, Save changes, Delete account",
+      "reasoning_content": "Look at three buttons bottom right. Reply only labels separated by commas left-to-right. No other text.\n\nButtons: Cancel, Save changes, Delete account",
+      "check": {
+        "passed": true,
+        "answer": "Cancel, Save changes, Delete account",
+        "expected_order": [
+          "Cancel",
+          "Save changes",
+          "Delete account"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "selected_sidebar",
+      "run": 1,
+      "passed": true,
+      "latency_s": 18.47,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1370,
+        "completion_tokens": 46,
+        "total_tokens": 1416,
+        "prompt_tokens_details": {
+          "cached_tokens": 149
+        }
+      },
+      "content": "Settings",
+      "reasoning_content": "Which sidebar item is selected (highlighted in blue)? Reply with only its label and nothing else.\n\nImage: sidebar Home, Files, Search, Settings blue.\n\nAnswer: Settings",
+      "check": {
+        "passed": true,
+        "answer": "Settings",
+        "expected": "Settings"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "checkbox_state",
+      "run": 1,
+      "passed": true,
+      "latency_s": 18.24,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1371,
+        "completion_tokens": 44,
+        "total_tokens": 1415,
+        "prompt_tokens_details": {
+          "cached_tokens": 149
+        }
+      },
+      "content": "checked",
+      "reasoning_content": "Is 'Email notifications' checkbox checked or unchecked? Reply only one word: checked or unchecked.\n\nImage shows blue checkmark. So checked.\n\nOutput only one word.",
+      "check": {
+        "passed": true,
+        "answer": "checked",
+        "expected": "checked"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "ground_delete_account",
+      "run": 1,
+      "passed": true,
+      "latency_s": 29.95,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1423,
+        "completion_tokens": 150,
+        "total_tokens": 1573,
+        "prompt_tokens_details": {
+          "cached_tokens": 149
+        }
+      },
+      "content": "{\"label\": \"Delete account\", \"x\": 1185, \"y\": 650}",
+      "reasoning_content": "I want to delete my account. Reply only JSON one line: {\"label\": \"<button label>\", \"x\": <pixel x>, \"y\": <pixel y>} giving center of button to click. Coordinates pixels 1280x720 origin top-left.\n\nDelete account button bottom right red. Estimate center: x ~ 1180? Let's approximate. Button from maybe 1110 to 1260, center 1185. y from 620 to 680, center 650.\n\nProvide {\"label\": \"Delete account\", \"x\": 1185, \"y\": 650}\n\n",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Delete account",
+          "x": 1185,
+          "y": 650
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          1110,
+          620,
+          150,
+          56
+        ],
+        "expected_center": [
+          1185.0,
+          648.0
+        ],
+        "distance_to_center_px": 2.0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "ground_settings_sidebar",
+      "run": 1,
+      "passed": true,
+      "latency_s": 31.0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1423,
+        "completion_tokens": 159,
+        "total_tokens": 1582,
+        "prompt_tokens_details": {
+          "cached_tokens": 149
+        }
+      },
+      "content": "{\"label\": \"Settings\", \"x\": 130, \"y\": 286}",
+      "reasoning_content": "I want to open settings. Reply only JSON object one line: {\"label\": \"<item label>\", \"x\": <pixel x>, \"y\": <pixel y>} giving center of sidebar item to click. Coordinates pixels 1280x720 origin top-left.\n\nSettings sidebar blue. Approx x: sidebar width ~260? Item from 16 to 244? Center ~130. y: Settings row ~ 285? Let's estimate: image height 720. Settings button vertical: top ~265 bottom ~308 center ~286.\n\nLabel \"Settings\"\n\nOutput {\"label\": \"Settings\", \"x\": 130, \"y\": 286}\n\n",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Settings",
+          "x": 130,
+          "y": 286
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          16,
+          264,
+          228,
+          44
+        ],
+        "expected_center": [
+          130.0,
+          286.0
+        ],
+        "distance_to_center_px": 0.0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "ocr_buttons",
+      "run": 2,
+      "passed": true,
+      "latency_s": 4.72,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1386,
+        "completion_tokens": 47,
+        "total_tokens": 1433,
+        "prompt_tokens_details": {
+          "cached_tokens": 1385
+        }
+      },
+      "content": "Cancel, Save changes, Delete account",
+      "reasoning_content": "Look at three buttons bottom right. Reply only labels separated by commas left-to-right. No other text.\n\nButtons: Cancel, Save changes, Delete account",
+      "check": {
+        "passed": true,
+        "answer": "Cancel, Save changes, Delete account",
+        "expected_order": [
+          "Cancel",
+          "Save changes",
+          "Delete account"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "selected_sidebar",
+      "run": 2,
+      "passed": true,
+      "latency_s": 3.77,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1370,
+        "completion_tokens": 46,
+        "total_tokens": 1416,
+        "prompt_tokens_details": {
+          "cached_tokens": 1369
+        }
+      },
+      "content": "Settings",
+      "reasoning_content": "Which sidebar item is selected (highlighted in blue)? Reply with only its label and nothing else.\n\nImage: sidebar Home, Files, Search, Settings blue.\n\nAnswer: Settings",
+      "check": {
+        "passed": true,
+        "answer": "Settings",
+        "expected": "Settings"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "checkbox_state",
+      "run": 2,
+      "passed": true,
+      "latency_s": 3.57,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1371,
+        "completion_tokens": 44,
+        "total_tokens": 1415,
+        "prompt_tokens_details": {
+          "cached_tokens": 1370
+        }
+      },
+      "content": "checked",
+      "reasoning_content": "Is 'Email notifications' checkbox checked or unchecked? Reply only one word: checked or unchecked.\n\nImage shows blue checkmark. So checked.\n\nOutput only one word.",
+      "check": {
+        "passed": true,
+        "answer": "checked",
+        "expected": "checked"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "ground_delete_account",
+      "run": 2,
+      "passed": true,
+      "latency_s": 9.72,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1423,
+        "completion_tokens": 150,
+        "total_tokens": 1573,
+        "prompt_tokens_details": {
+          "cached_tokens": 1422
+        }
+      },
+      "content": "{\"label\": \"Delete account\", \"x\": 1185, \"y\": 650}",
+      "reasoning_content": "I want to delete my account. Reply only JSON one line: {\"label\": \"<button label>\", \"x\": <pixel x>, \"y\": <pixel y>} giving center of button to click. Coordinates pixels 1280x720 origin top-left.\n\nDelete account button bottom right red. Estimate center: x ~ 1180? Let's approximate. Button from maybe 1110 to 1260, center 1185. y from 620 to 680, center 650.\n\nProvide {\"label\": \"Delete account\", \"x\": 1185, \"y\": 650}\n\n",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Delete account",
+          "x": 1185,
+          "y": 650
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          1110,
+          620,
+          150,
+          56
+        ],
+        "expected_center": [
+          1185.0,
+          648.0
+        ],
+        "distance_to_center_px": 2.0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "ground_settings_sidebar",
+      "run": 2,
+      "passed": true,
+      "latency_s": 12.36,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1423,
+        "completion_tokens": 159,
+        "total_tokens": 1582,
+        "prompt_tokens_details": {
+          "cached_tokens": 1422
+        }
+      },
+      "content": "{\"label\": \"Settings\", \"x\": 130, \"y\": 286}",
+      "reasoning_content": "I want to open settings. Reply only JSON object one line: {\"label\": \"<item label>\", \"x\": <pixel x>, \"y\": <pixel y>} giving center of sidebar item to click. Coordinates pixels 1280x720 origin top-left.\n\nSettings sidebar blue. Approx x: sidebar width ~260? Item from 16 to 244? Center ~130. y: Settings row ~ 285? Let's estimate: image height 720. Settings button vertical: top ~265 bottom ~308 center ~286.\n\nLabel \"Settings\"\n\nOutput {\"label\": \"Settings\", \"x\": 130, \"y\": 286}\n\n",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Settings",
+          "x": 130,
+          "y": 286
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          16,
+          264,
+          228,
+          44
+        ],
+        "expected_center": [
+          130.0,
+          286.0
+        ],
+        "distance_to_center_px": 0.0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "ocr_buttons",
+      "run": 3,
+      "passed": true,
+      "latency_s": 4.16,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1386,
+        "completion_tokens": 47,
+        "total_tokens": 1433,
+        "prompt_tokens_details": {
+          "cached_tokens": 1385
+        }
+      },
+      "content": "Cancel, Save changes, Delete account",
+      "reasoning_content": "Look at three buttons bottom right. Reply only labels separated by commas left-to-right. No other text.\n\nButtons: Cancel, Save changes, Delete account",
+      "check": {
+        "passed": true,
+        "answer": "Cancel, Save changes, Delete account",
+        "expected_order": [
+          "Cancel",
+          "Save changes",
+          "Delete account"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "selected_sidebar",
+      "run": 3,
+      "passed": true,
+      "latency_s": 3.87,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1370,
+        "completion_tokens": 46,
+        "total_tokens": 1416,
+        "prompt_tokens_details": {
+          "cached_tokens": 1369
+        }
+      },
+      "content": "Settings",
+      "reasoning_content": "Which sidebar item is selected (highlighted in blue)? Reply with only its label and nothing else.\n\nImage: sidebar Home, Files, Search, Settings blue.\n\nAnswer: Settings",
+      "check": {
+        "passed": true,
+        "answer": "Settings",
+        "expected": "Settings"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "checkbox_state",
+      "run": 3,
+      "passed": true,
+      "latency_s": 3.34,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1371,
+        "completion_tokens": 44,
+        "total_tokens": 1415,
+        "prompt_tokens_details": {
+          "cached_tokens": 1370
+        }
+      },
+      "content": "checked",
+      "reasoning_content": "Is 'Email notifications' checkbox checked or unchecked? Reply only one word: checked or unchecked.\n\nImage shows blue checkmark. So checked.\n\nOutput only one word.",
+      "check": {
+        "passed": true,
+        "answer": "checked",
+        "expected": "checked"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "ground_delete_account",
+      "run": 3,
+      "passed": true,
+      "latency_s": 9.84,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1423,
+        "completion_tokens": 150,
+        "total_tokens": 1573,
+        "prompt_tokens_details": {
+          "cached_tokens": 1422
+        }
+      },
+      "content": "{\"label\": \"Delete account\", \"x\": 1185, \"y\": 650}",
+      "reasoning_content": "I want to delete my account. Reply only JSON one line: {\"label\": \"<button label>\", \"x\": <pixel x>, \"y\": <pixel y>} giving center of button to click. Coordinates pixels 1280x720 origin top-left.\n\nDelete account button bottom right red. Estimate center: x ~ 1180? Let's approximate. Button from maybe 1110 to 1260, center 1185. y from 620 to 680, center 650.\n\nProvide {\"label\": \"Delete account\", \"x\": 1185, \"y\": 650}\n\n",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Delete account",
+          "x": 1185,
+          "y": 650
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          1110,
+          620,
+          150,
+          56
+        ],
+        "expected_center": [
+          1185.0,
+          648.0
+        ],
+        "distance_to_center_px": 2.0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "model": "hf:magnitudedev/Muse-Glimmer-1.5-30B-Magnitude/EQ4/Muse-Glimmer-1.5-30B-EQ4.gguf",
+      "case": "ground_settings_sidebar",
+      "run": 3,
+      "passed": true,
+      "latency_s": 12.03,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1423,
+        "completion_tokens": 159,
+        "total_tokens": 1582,
+        "prompt_tokens_details": {
+          "cached_tokens": 1422
+        }
+      },
+      "content": "{\"label\": \"Settings\", \"x\": 130, \"y\": 286}",
+      "reasoning_content": "I want to open settings. Reply only JSON object one line: {\"label\": \"<item label>\", \"x\": <pixel x>, \"y\": <pixel y>} giving center of sidebar item to click. Coordinates pixels 1280x720 origin top-left.\n\nSettings sidebar blue. Approx x: sidebar width ~260? Item from 16 to 244? Center ~130. y: Settings row ~ 285? Let's estimate: image height 720. Settings button vertical: top ~265 bottom ~308 center ~286.\n\nLabel \"Settings\"\n\nOutput {\"label\": \"Settings\", \"x\": 130, \"y\": 286}\n\n",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Settings",
+          "x": 130,
+          "y": 286
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          16,
+          264,
+          228,
+          44
+        ],
+        "expected_center": [
+          130.0,
+          286.0
+        ],
+        "distance_to_center_px": 0.0
+      }
+    }
+  ]
+}
