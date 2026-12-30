@@ -46,5 +46,5 @@ Tested with Splash 1.9.1, `incoai/Qwen4-35B-A3B-DFlash2` draft, `--reasoning-eff
 
 ## Strata test (T24, queued 2026-12-29)
 
-Queued after T13 (Glimmer retest). Strata 0.2.45 (engine 0.1.97) fixes the macOS Metal blocker; T24 will serve Qwen4-35B-A3B on Strata (official Balanced package 22.6 GB or a pure GGUF), then compare hard gates, ToolCall-15, TTFT/decode/memory 1k-400k and one real task against the Splash T17 baseline. Plan: [2026-12-29-qwen4-strata.md](../plans/2026-12-29-qwen4-strata.md); issue [#26](https://github.com/wakim/local-llm/issues/26).
+Queued after T13 (Glimmer retest). Strata 0.2.42+ fixes the macOS Metal blocker; T24 will use the latest Strata version available at test time (0.2.47 / engine 0.1.99 is current on 2026-12-30) to serve Qwen4-35B-A3B on Strata (official Balanced package 22.6 GB or a pure GGUF), then compare hard gates, ToolCall-15, TTFT/decode/memory 1k-400k and one real task against the Splash T17 baseline. Plan: [2026-12-29-qwen4-strata.md](../plans/2026-12-29-qwen4-strata.md); issue [#26](https://github.com/wakim/local-llm/issues/26).
 
