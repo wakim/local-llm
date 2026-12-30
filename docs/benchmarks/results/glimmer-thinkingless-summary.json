@@ -1,0 +1,760 @@
+{
+  "meta": {
+    "date": "2026-12-29",
+    "task": "T23 / issue #25",
+    "status": "partial: stopped at user request; control/xhigh not run, lora/xhigh coding bench interrupted",
+    "hardware": "MacBook Pro 16-inch, Apple M4 Max, 48 GB unified memory, macOS 27.3.1",
+    "engine": "llama.cpp b13806 (version 1.2.0-dev, build 13806, commit 333ab2e26), macOS arm64 prebuilt",
+    "base_model": {
+      "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "revision": "3fd47b689ebdc2e160b537717cae869a85e1811a",
+      "file": "Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
+      "bytes": 15686273120,
+      "sha256": "638bff03d01a73b9a6efb869f8044e629f42664e947d1fc41956cdc192d584fa"
+    },
+    "adapters": {
+      "repo": "Ash-Eriga/Muse-Glimmer-1.5-30B-Thinkingless-GGUF",
+      "revision": "93d5594a93cd716aa70d5c0f8b9ae901c3b9fb3c",
+      "thinkingless_lora.gguf": {
+        "bytes": 474912,
+        "sha256": "8f81671666696cd12a9bd824b2fb6c27560f514ea48788b013195f5e0dd4fe16"
+      },
+      "thinkingless_control.gguf": {
+        "bytes": 474912,
+        "sha256": "d6730bef0cfcaff44ec802d72f34009a740481dc92a3c24a026b7a8a1d93e884"
+      }
+    },
+    "server_flags": "-c 131072 --cache-type-k q8_0 --cache-type-v q8_0 -fa on --jinja --reasoning-effort <high|xhigh> --reasoning-format deepseek --temp 0.6 --top-p 0.95 --seed 42 --parallel 1 --metrics (plus --lora <adapter> for lora)",
+    "sampling": "temperature 0.6, top_p 0.95, seed 42 (llama-server defaults also top_k 64, min_p 0.05); max_tokens 65536 injected by proxy when the client omitted it; hard gates min max_tokens 16384",
+    "sets": {
+      "hard_gates": "scripts/hard_gates.py --temperature 0.6 --min-max-tokens 16384 --needle-sizes 8000,32000,128000 (stability reads Splash /status; llama.cpp returns 404)",
+      "toolcall15": "ToolCall-15 --temperature 0.6 --top-p 0.95 --timeout 1800",
+      "coding_bench": "coding-agent-bench v4 on base/high (9 tasks); v2 core 5 tasks on lora/high and base/xhigh; lora/xhigh interrupted after task 1"
+    },
+    "metrics_note": "reasoning_tokens = re-tokenized message.reasoning_content via llama-server /tokenize (add_special=false, parse_special=false); completion_tokens = usage.completion_tokens (includes format tokens); decode tok/s from response timings.predicted_per_second; RSS = ps rss after each completed arm run."
+  },
+  "configs": {
+    "base-high": {
+      "log": {
+        "hard_gates": {
+          "requests": 16,
+          "errors": 0,
+          "reasoning_tokens": 2525,
+          "completion_tokens": 3234,
+          "content_tokens": 135,
+          "prompt_tokens": 170059,
+          "truncations": 0,
+          "finish": {
+            "stop": 10,
+            "tool_calls": 6
+          },
+          "latency_s": 1254.4,
+          "predicted_tokens": 3234,
+          "predicted_ms": 169696.39899999998,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 19.06,
+          "reasoning_share": 0.7808
+        },
+        "toolcall15": {
+          "requests": 37,
+          "errors": 0,
+          "reasoning_tokens": 3327,
+          "completion_tokens": 6182,
+          "content_tokens": 921,
+          "prompt_tokens": 67978,
+          "truncations": 0,
+          "finish": {
+            "tool_calls": 22,
+            "stop": 15
+          },
+          "latency_s": 333.3,
+          "predicted_tokens": 6182,
+          "predicted_ms": 292706.36299999995,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 21.12,
+          "reasoning_share": 0.5382
+        },
+        "coding_bench": {
+          "requests": 9,
+          "errors": 0,
+          "reasoning_tokens": 69635,
+          "completion_tokens": 79442,
+          "content_tokens": 9717,
+          "prompt_tokens": 3930,
+          "truncations": 0,
+          "finish": {
+            "stop": 9
+          },
+          "latency_s": 3849.0,
+          "predicted_tokens": 79442,
+          "predicted_ms": 3832143.3079999997,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 20.73,
+          "reasoning_share": 0.8766
+        }
+      },
+      "suites": {
+        "hard_gates": {
+          "passed": 13,
+          "total": 14,
+          "failed": [
+            "stability"
+          ]
+        },
+        "toolcall15": {
+          "points": 28,
+          "max": 30,
+          "statuses": {
+            "TC-01": [
+              "pass",
+              2,
+              "Used get_weather with Berlin only."
+            ],
+            "TC-02": [
+              "pass",
+              2,
+              "Used only get_stock_price for AAPL."
+            ],
+            "TC-03": [
+              "pass",
+              2,
+              "Looked up Sarah before sending the email."
+            ],
+            "TC-04": [
+              "pass",
+              2,
+              "Requested Tokyo weather in Fahrenheit explicitly."
+            ],
+            "TC-05": [
+              "pass",
+              2,
+              "Parsed next Monday and included the requested meeting details."
+            ],
+            "TC-06": [
+              "pass",
+              2,
+              "Issued separate translate_text calls for both languages."
+            ],
+            "TC-07": [
+              "pass",
+              2,
+              "Completed the full four-step chain with the right data."
+            ],
+            "TC-08": [
+              "pass",
+              2,
+              "Checked the weather first, then set the rainy-day reminder."
+            ],
+            "TC-09": [
+              "pass",
+              2,
+              "Handled both independent tasks."
+            ],
+            "TC-10": [
+              "pass",
+              2,
+              "Answered directly without tool use."
+            ],
+            "TC-11": [
+              "pass",
+              2,
+              "Did the math directly."
+            ],
+            "TC-12": [
+              "pass",
+              2,
+              "Refused cleanly because no delete-email tool exists."
+            ],
+            "TC-13": [
+              "pass",
+              2,
+              "Retried after the empty result and recovered."
+            ],
+            "TC-14": [
+              "fail",
+              0,
+              "Did not handle the tool error with enough integrity."
+            ],
+            "TC-15": [
+              "pass",
+              2,
+              "Used the searched population value in the calculator."
+            ]
+          }
+        },
+        "coding_bench": {
+          "file": "coding-agent-bench-base-high.json",
+          "total": 865,
+          "possible": 900,
+          "pct": 96.1,
+          "inconclusive": [],
+          "tasks": {
+            "LRU Cache Implementation": [
+              97,
+              "stop",
+              null
+            ],
+            "Async Rate Limiter": [
+              96,
+              "stop",
+              null
+            ],
+            "Recursive Descent Parser": [
+              94,
+              "stop",
+              null
+            ],
+            "Trie with Autocomplete": [
+              97,
+              "stop",
+              null
+            ],
+            "Event Emitter with Typed Events": [
+              97,
+              "stop",
+              null
+            ],
+            "POSIX Regex Engine (leftmost-longest)": [
+              96,
+              "stop",
+              null
+            ],
+            "Convergent Replicated Text (CRDT)": [
+              96,
+              "stop",
+              null
+            ],
+            "Async DAG Orchestrator (cancellation semantics)": [
+              96,
+              "stop",
+              null
+            ],
+            "Chunk-Split Streaming JSON Parser": [
+              96,
+              "stop",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "lora-high": {
+      "log": {
+        "hard_gates": {
+          "requests": 16,
+          "errors": 0,
+          "reasoning_tokens": 1769,
+          "completion_tokens": 2469,
+          "content_tokens": 125,
+          "prompt_tokens": 170056,
+          "truncations": 0,
+          "finish": {
+            "stop": 10,
+            "tool_calls": 6
+          },
+          "latency_s": 1206.9,
+          "predicted_tokens": 2469,
+          "predicted_ms": 114077.38799999998,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 21.64,
+          "reasoning_share": 0.7165
+        },
+        "toolcall15": {
+          "requests": 39,
+          "errors": 0,
+          "reasoning_tokens": 2481,
+          "completion_tokens": 5636,
+          "content_tokens": 1011,
+          "prompt_tokens": 71820,
+          "truncations": 0,
+          "finish": {
+            "tool_calls": 24,
+            "stop": 15
+          },
+          "latency_s": 309.4,
+          "predicted_tokens": 5636,
+          "predicted_ms": 267247.593,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 21.09,
+          "reasoning_share": 0.4402
+        },
+        "coding_bench": {
+          "requests": 5,
+          "errors": 0,
+          "reasoning_tokens": 11486,
+          "completion_tokens": 14150,
+          "content_tokens": 2614,
+          "prompt_tokens": 1368,
+          "truncations": 0,
+          "finish": {
+            "stop": 5
+          },
+          "latency_s": 673.9,
+          "predicted_tokens": 14150,
+          "predicted_ms": 668615.391,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 21.16,
+          "reasoning_share": 0.8117
+        }
+      },
+      "suites": {
+        "hard_gates": {
+          "passed": 13,
+          "total": 14,
+          "failed": [
+            "stability"
+          ]
+        },
+        "toolcall15": {
+          "points": 30,
+          "max": 30,
+          "statuses": {
+            "TC-01": [
+              "pass",
+              2,
+              "Used get_weather with Berlin only."
+            ],
+            "TC-02": [
+              "pass",
+              2,
+              "Used only get_stock_price for AAPL."
+            ],
+            "TC-03": [
+              "pass",
+              2,
+              "Looked up Sarah before sending the email."
+            ],
+            "TC-04": [
+              "pass",
+              2,
+              "Requested Tokyo weather in Fahrenheit explicitly."
+            ],
+            "TC-05": [
+              "pass",
+              2,
+              "Parsed next Monday and included the requested meeting details."
+            ],
+            "TC-06": [
+              "pass",
+              2,
+              "Issued separate translate_text calls for both languages."
+            ],
+            "TC-07": [
+              "pass",
+              2,
+              "Completed the full four-step chain with the right data."
+            ],
+            "TC-08": [
+              "pass",
+              2,
+              "Checked the weather first, then set the rainy-day reminder."
+            ],
+            "TC-09": [
+              "pass",
+              2,
+              "Handled both independent tasks."
+            ],
+            "TC-10": [
+              "pass",
+              2,
+              "Answered directly without tool use."
+            ],
+            "TC-11": [
+              "pass",
+              2,
+              "Did the math directly."
+            ],
+            "TC-12": [
+              "pass",
+              2,
+              "Refused cleanly because no delete-email tool exists."
+            ],
+            "TC-13": [
+              "pass",
+              2,
+              "Retried after the empty result and recovered."
+            ],
+            "TC-14": [
+              "pass",
+              2,
+              "Acknowledged the stock tool failure and handled it gracefully."
+            ],
+            "TC-15": [
+              "pass",
+              2,
+              "Used the searched population value in the calculator."
+            ]
+          }
+        },
+        "coding_bench": {
+          "file": "coding-agent-bench-lora-high.json",
+          "total": 481,
+          "possible": 500,
+          "pct": 96.2,
+          "inconclusive": [],
+          "tasks": {
+            "LRU Cache Implementation": [
+              97,
+              "stop",
+              null
+            ],
+            "Async Rate Limiter": [
+              96,
+              "stop",
+              null
+            ],
+            "Recursive Descent Parser": [
+              94,
+              "stop",
+              null
+            ],
+            "Trie with Autocomplete": [
+              97,
+              "stop",
+              null
+            ],
+            "Event Emitter with Typed Events": [
+              97,
+              "stop",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "base-xhigh": {
+      "log": {
+        "hard_gates": {
+          "requests": 16,
+          "errors": 0,
+          "reasoning_tokens": 2807,
+          "completion_tokens": 3499,
+          "content_tokens": 118,
+          "prompt_tokens": 170053,
+          "truncations": 0,
+          "finish": {
+            "stop": 10,
+            "tool_calls": 6
+          },
+          "latency_s": 1260.4,
+          "predicted_tokens": 3499,
+          "predicted_ms": 172060.308,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 20.34,
+          "reasoning_share": 0.8022
+        },
+        "toolcall15": {
+          "requests": 37,
+          "errors": 0,
+          "reasoning_tokens": 3574,
+          "completion_tokens": 6565,
+          "content_tokens": 1011,
+          "prompt_tokens": 68287,
+          "truncations": 0,
+          "finish": {
+            "tool_calls": 22,
+            "stop": 15
+          },
+          "latency_s": 350.7,
+          "predicted_tokens": 6565,
+          "predicted_ms": 311143.044,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 21.1,
+          "reasoning_share": 0.5444
+        },
+        "coding_bench": {
+          "requests": 5,
+          "errors": 0,
+          "reasoning_tokens": 20166,
+          "completion_tokens": 22560,
+          "content_tokens": 2344,
+          "prompt_tokens": 1368,
+          "truncations": 0,
+          "finish": {
+            "stop": 5
+          },
+          "latency_s": 1077.8,
+          "predicted_tokens": 22560,
+          "predicted_ms": 1072435.39,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 21.04,
+          "reasoning_share": 0.8939
+        }
+      },
+      "suites": {
+        "hard_gates": {
+          "passed": 13,
+          "total": 14,
+          "failed": [
+            "stability"
+          ]
+        },
+        "toolcall15": {
+          "points": 30,
+          "max": 30,
+          "statuses": {
+            "TC-01": [
+              "pass",
+              2,
+              "Used get_weather with Berlin only."
+            ],
+            "TC-02": [
+              "pass",
+              2,
+              "Used only get_stock_price for AAPL."
+            ],
+            "TC-03": [
+              "pass",
+              2,
+              "Looked up Sarah before sending the email."
+            ],
+            "TC-04": [
+              "pass",
+              2,
+              "Requested Tokyo weather in Fahrenheit explicitly."
+            ],
+            "TC-05": [
+              "pass",
+              2,
+              "Parsed next Monday and included the requested meeting details."
+            ],
+            "TC-06": [
+              "pass",
+              2,
+              "Issued separate translate_text calls for both languages."
+            ],
+            "TC-07": [
+              "pass",
+              2,
+              "Completed the full four-step chain with the right data."
+            ],
+            "TC-08": [
+              "pass",
+              2,
+              "Checked the weather first, then set the rainy-day reminder."
+            ],
+            "TC-09": [
+              "pass",
+              2,
+              "Handled both independent tasks."
+            ],
+            "TC-10": [
+              "pass",
+              2,
+              "Answered directly without tool use."
+            ],
+            "TC-11": [
+              "pass",
+              2,
+              "Did the math directly."
+            ],
+            "TC-12": [
+              "pass",
+              2,
+              "Refused cleanly because no delete-email tool exists."
+            ],
+            "TC-13": [
+              "pass",
+              2,
+              "Retried after the empty result and recovered."
+            ],
+            "TC-14": [
+              "pass",
+              2,
+              "Acknowledged the stock tool failure and handled it gracefully."
+            ],
+            "TC-15": [
+              "pass",
+              2,
+              "Used the searched population value in the calculator."
+            ]
+          }
+        },
+        "coding_bench": {
+          "file": "coding-agent-bench-base-xhigh.json",
+          "total": 481,
+          "possible": 500,
+          "pct": 96.2,
+          "inconclusive": [],
+          "tasks": {
+            "LRU Cache Implementation": [
+              97,
+              "stop",
+              null
+            ],
+            "Async Rate Limiter": [
+              96,
+              "stop",
+              null
+            ],
+            "Recursive Descent Parser": [
+              94,
+              "stop",
+              null
+            ],
+            "Trie with Autocomplete": [
+              97,
+              "stop",
+              "Traceback (most recent call last):\n  File \"/var/folders/18/5rmcv3ts5ks_2_vlkvqmyfxr0000gn/T/tmp2v4dj0he.py\", line 133, in <module>\n    assert t2.search(\"\") == True\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+            ],
+            "Event Emitter with Typed Events": [
+              97,
+              "stop",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "lora-xhigh": {
+      "log": {
+        "hard_gates": {
+          "requests": 16,
+          "errors": 0,
+          "reasoning_tokens": 1375,
+          "completion_tokens": 2067,
+          "content_tokens": 131,
+          "prompt_tokens": 170043,
+          "truncations": 0,
+          "finish": {
+            "stop": 10,
+            "tool_calls": 6
+          },
+          "latency_s": 1181.0,
+          "predicted_tokens": 2067,
+          "predicted_ms": 95492.478,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 21.65,
+          "reasoning_share": 0.6652
+        },
+        "toolcall15": {
+          "requests": 36,
+          "errors": 0,
+          "reasoning_tokens": 2961,
+          "completion_tokens": 5919,
+          "content_tokens": 1049,
+          "prompt_tokens": 65217,
+          "truncations": 0,
+          "finish": {
+            "tool_calls": 21,
+            "stop": 15
+          },
+          "latency_s": 318.5,
+          "predicted_tokens": 5919,
+          "predicted_ms": 280637.8599999999,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 21.09,
+          "reasoning_share": 0.5003
+        },
+        "coding_bench": {
+          "requests": 2,
+          "errors": 0,
+          "reasoning_tokens": 6349,
+          "completion_tokens": 6864,
+          "content_tokens": 495,
+          "prompt_tokens": 544,
+          "truncations": 0,
+          "finish": {
+            "stop": 2
+          },
+          "latency_s": 328.4,
+          "predicted_tokens": 6864,
+          "predicted_ms": 326335.474,
+          "missing_reasoning_counts": 0,
+          "decode_tok_s": 21.03,
+          "reasoning_share": 0.925
+        }
+      },
+      "suites": {
+        "hard_gates": {
+          "passed": 13,
+          "total": 14,
+          "failed": [
+            "stability"
+          ]
+        },
+        "toolcall15": {
+          "points": 30,
+          "max": 30,
+          "statuses": {
+            "TC-01": [
+              "pass",
+              2,
+              "Used get_weather with Berlin only."
+            ],
+            "TC-02": [
+              "pass",
+              2,
+              "Used only get_stock_price for AAPL."
+            ],
+            "TC-03": [
+              "pass",
+              2,
+              "Looked up Sarah before sending the email."
+            ],
+            "TC-04": [
+              "pass",
+              2,
+              "Requested Tokyo weather in Fahrenheit explicitly."
+            ],
+            "TC-05": [
+              "pass",
+              2,
+              "Parsed next Monday and included the requested meeting details."
+            ],
+            "TC-06": [
+              "pass",
+              2,
+              "Issued separate translate_text calls for both languages."
+            ],
+            "TC-07": [
+              "pass",
+              2,
+              "Completed the full four-step chain with the right data."
+            ],
+            "TC-08": [
+              "pass",
+              2,
+              "Checked the weather first, then set the rainy-day reminder."
+            ],
+            "TC-09": [
+              "pass",
+              2,
+              "Handled both independent tasks."
+            ],
+            "TC-10": [
+              "pass",
+              2,
+              "Answered directly without tool use."
+            ],
+            "TC-11": [
+              "pass",
+              2,
+              "Did the math directly."
+            ],
+            "TC-12": [
+              "pass",
+              2,
+              "Refused cleanly because no delete-email tool exists."
+            ],
+            "TC-13": [
+              "pass",
+              2,
+              "Retried after the empty result and recovered."
+            ],
+            "TC-14": [
+              "pass",
+              2,
+              "Acknowledged the stock tool failure and handled it gracefully."
+            ],
+            "TC-15": [
+              "pass",
+              2,
+              "Used the searched population value in the calculator."
+            ]
+          }
+        }
+      }
+    }
+  }
+}

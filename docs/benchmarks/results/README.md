@@ -112,6 +112,10 @@ Splash 1.9.1, `mlx-community/Qwen4-35B-A3B-4bit`, `incoai/Qwen4-35B-A3B-DFlash2`
 All sizes fit inside the 36G cap. Other Qwen4 results (2026-12-24 and 2026-12-29): hard gates 14/14, vision 15/15, ToolCall-15 93/100, coding-agent-bench mean 62.2% (3 runs), local-agent-evals 66.7% / 11/12 / 6/6, own real tasks 6/18 (pass^3 1/6). Raw: `hard-gates-qwen4.json`, `vision-qwen4.json`, `toolcall15-qwen4.json`, `coding-agent-bench-qwen4_r1..3.json`, `local-agent-evals-*-qwen4.json`, `real-tasks-qwen4.jsonl`.
 
 
+## Muse Glimmer 1.5 30B Thinkingless — T23 partial experiment (2026-12-29)
+
+llama.cpp b13806 on the Mac, base `unsloth/Muse-Glimmer-1.5-30B-GGUF` `UD-Q4_K_XL` (15.69 GB) with 452 KiB `thinkingless_lora.gguf` via `--lora`, sampling temp 0.6 / top_p 0.95 / seed 42, max_tokens 65536. Paused at the user's request after 3/5 arms; server stopped and Mac shut down. Paired hard gates+ToolCall-15 reasoning tokens: **−29.9% / −25.4%** (combined −27.4%) at high and **−51.0% / −17.2%** (combined −32.1%) at xhigh, with quality parity on completed sets (gates 13/14 both — only the Splash `/status` stability check; ToolCall-15 93→100 high and 100→100 xhigh; coding-agent-bench v2 481/500 high both arms). lora/xhigh coding bench interrupted and control/xhigh not run. Full report: [glimmer-thinkingless.md](glimmer-thinkingless.md); model card: [muse-glimmer-thinkingless.md](../../models/muse-glimmer-thinkingless.md); raw files: `glimmer-thinkingless-summary.json`, `hard-gates-thinkingless-*.json`, `toolcall15-thinkingless-*.json`, `coding-agent-bench-thinkingless-*.json`, `requests-thinkingless-*.jsonl`.
+
 ## Result files
 
 | File | What it records |

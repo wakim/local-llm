@@ -1,7 +1,18 @@
 # Experiment: Muse Glimmer 1.5 30B Thinkingless
 
 Task T23 ([#25](https://github.com/wakim/local-llm/issues/25)), opened 2026-12-29.
-Model card (to create): `docs/models/muse-glimmer-thinkingless.md`.
+Model card: `docs/models/muse-glimmer-thinkingless.md`.
+
+**Status 2026-12-29: PAUSED at the user's request (~23:07).** Partial results and
+raw JSON are in `docs/benchmarks/results/glimmer-thinkingless.md`; llama-server
+and proxy were stopped and the Mac was shut down. Completed: base/high,
+lora/high, base/xhigh, plus lora/xhigh hard gates and ToolCall-15. Remaining:
+control/xhigh (~40 min) and lora/xhigh coding-agent-bench v2 (~15 min).
+Implementation notes: base used unsloth `UD-Q4_K_XL` (no plain Q4_K_M base
+published); hard gates ran with `--min-max-tokens 16384`; coding-agent-bench
+v4 ran on base/high only (54 min) and v2 (5 core tasks) on the other arms.
+Verdict so far: partial — reasoning tokens −27.4% (high) and −32.1% (xhigh)
+on hard gates+ToolCall-15 with parity on completed quality sets; control untested.
 
 Source: [Ash_Eriga on X](https://x.com/Ash_Eriga/status/2137977443826774209)
 (2026-12-29): "Muse Glimmer 1.5 30B Thinkingless - our training-free, weight

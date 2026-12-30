@@ -1,0 +1,131 @@
+{
+ "display": "glimmer-base-xhigh",
+ "server": "http://127.0.0.1:8010/v1/chat/completions",
+ "model": "glimmer-base",
+ "suite": "v2",
+ "temperature": 0.6,
+ "max_tokens": null,
+ "runner": "run_direct.py",
+ "mode": "direct-api",
+ "total": 481,
+ "possible": 500,
+ "pct": 96.2,
+ "inconclusive": [],
+ "scored_tasks": 5,
+ "total_tasks": 5,
+ "results": [
+  {
+   "name": "LRU Cache Implementation",
+   "status": "PASS",
+   "score": 97,
+   "max_score": 100,
+   "pct": 97.0,
+   "scores": {
+    "basic_correctness": 30,
+    "edge_capacity_1": 10,
+    "edge_update_lru": 15,
+    "edge_overwrite": 10,
+    "performance": 15,
+    "code_quality": 17
+   },
+   "time": 43.2,
+   "tokens": 903,
+   "tps": 20.92,
+   "finish_reason": "stop",
+   "error": null,
+   "response_len": 573,
+   "code_len": 559
+  },
+  {
+   "name": "Async Rate Limiter",
+   "status": "PASS",
+   "score": 96,
+   "max_score": 100,
+   "pct": 96.0,
+   "scores": {
+    "basic_try_acquire": 25,
+    "token_refill": 20,
+    "async_acquire": 20,
+    "multi_token": 10,
+    "code_quality": 21
+   },
+   "time": 497.9,
+   "tokens": 10369,
+   "tps": 20.83,
+   "finish_reason": "stop",
+   "error": null,
+   "response_len": 3081,
+   "code_len": 3081
+  },
+  {
+   "name": "Recursive Descent Parser",
+   "status": "PASS",
+   "score": 94,
+   "max_score": 100,
+   "pct": 94.0,
+   "scores": {
+    "basic_arithmetic": 15,
+    "operator_precedence": 20,
+    "parentheses": 15,
+    "unary_minus": 15,
+    "floating_point": 10,
+    "error_handling": 10,
+    "code_quality": 9
+   },
+   "time": 201.7,
+   "tokens": 4244,
+   "tps": 21.04,
+   "finish_reason": "stop",
+   "error": null,
+   "response_len": 3044,
+   "code_len": 3044
+  },
+  {
+   "name": "Trie with Autocomplete",
+   "status": "PARTIAL",
+   "score": 97,
+   "max_score": 100,
+   "pct": 97.0,
+   "scores": {
+    "insert_search": 20,
+    "starts_with": 10,
+    "autocomplete_basic": 15,
+    "autocomplete_limit": 10,
+    "delete_basic": 15,
+    "delete_preserves_prefix": 10,
+    "code_quality": 17
+   },
+   "time": 124.9,
+   "tokens": 2632,
+   "tps": 21.07,
+   "finish_reason": "stop",
+   "error": "Traceback (most recent call last):\n  File \"/var/folders/18/5rmcv3ts5ks_2_vlkvqmyfxr0000gn/T/tmp2v4dj0he.py\", line 133, in <module>\n    assert t2.search(\"\") == True\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+   "response_len": 2430,
+   "code_len": 2416
+  },
+  {
+   "name": "Event Emitter with Typed Events",
+   "status": "PASS",
+   "score": 97,
+   "max_score": 100,
+   "pct": 97.0,
+   "scores": {
+    "basic_on_emit": 15,
+    "multiple_listeners": 10,
+    "unsubscribe_return": 15,
+    "once": 15,
+    "off": 10,
+    "remove_all": 10,
+    "kwargs": 5,
+    "code_quality": 17
+   },
+   "time": 210.1,
+   "tokens": 4412,
+   "tps": 21.0,
+   "finish_reason": "stop",
+   "error": null,
+   "response_len": 1779,
+   "code_len": 1779
+  }
+ ]
+}

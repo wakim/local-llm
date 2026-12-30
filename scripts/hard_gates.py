@@ -151,7 +151,7 @@ class Runner:
             "model": self.args.model,
             "messages": messages,
             "temperature": self.args.temperature,
-            "max_tokens": max_tokens,
+            "max_tokens": max(max_tokens, self.args.min_max_tokens),
             "stream": False,
         }
         if tools is not None:
@@ -205,7 +205,7 @@ class Runner:
             "model": self.args.model,
             "messages": [{"role": "user", "content": "Say hello in one word."}],
             "temperature": self.args.temperature,
-            "max_tokens": 64,
+            "max_tokens": max(64, self.args.min_max_tokens),
             "stream": True,
             "stream_options": {"include_usage": True},
         }, self.args.timeout)
@@ -545,6 +545,8 @@ def main():
     ap.add_argument("--base-url", default="http://127.0.0.1:8000")
     ap.add_argument("--model", default="Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX")
     ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--min-max-tokens", type=int, default=0,
+                    help="Floor for every gate's max_tokens (reasoning models spend it on thinking)")
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--needle-sizes", type=lambda s: [int(x) for x in s.split(",")],
                     default=[8000, 32000, 128000])
@@ -563,6 +565,7 @@ def main():
             "date": date.today().isoformat(),
             "model": args.model,
             "temperature": args.temperature,
+            "min_max_tokens": args.min_max_tokens,
             "timeout_s": args.timeout,
             "needle_sizes": args.needle_sizes,
             "summary": summary,

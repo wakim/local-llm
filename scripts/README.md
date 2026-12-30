@@ -8,7 +8,8 @@ Scripts used against the Mac endpoint (`http://127.0.0.1:8000` through the SSH t
 | `prewarm.py` | Send a minimal request with the same system prompt/tools prefix after a server restart to warm the prefix cache |
 | `find-mac.ps1` | Rediscover the Mac on the LAN after a DHCP change and fix the SSH alias `HostName` |
 | `vision_smoke.py` | Send the synthetic screenshot fixture to a vision endpoint and run deterministic OCR/grounding checks |
-| `hard_gates.py` | Run the deterministic hard gates (OpenAI compatibility, tool calls, needle retrieval, exact formats, stability) and write per-gate JSON results |
+| `hard_gates.py` | Run the deterministic hard gates (OpenAI compatibility, tool calls, needle retrieval, exact formats, stability) and write per-gate JSON results; `--min-max-tokens` raises the small per-gate caps for reasoning models |
+| `recording_proxy.py` | Pass-through HTTP proxy that logs request settings and response reasoning/content/usage/tool calls per chat completion (used for T23) |
 | `run_real_tasks.py` | Run the own real tasks (RT-01..RT-06) through OpenCode and grade them with hidden unit tests |
 | `verify_real_tasks.py` | Check that each real-task stub fails and a reference solution passes its hidden tests |
 
