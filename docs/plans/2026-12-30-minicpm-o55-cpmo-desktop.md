@@ -1,5 +1,15 @@
 # T28 - Run MiniCPM-o 5.5 on the Mac with CPM-o Desktop on the Windows PC
 
+**Status 2026-12-30: CANCELLED at the user's request.** CPM-o Desktop
+0.2.75 and MiniCPM-o 5.5 Q4_K_M were installed on the Mac (app + ~43 GB
+weights/cache) and the CPM-o Desktop harness on Windows, the Mac gateway
+reached ready and the WS handshake worked through the SSH tunnel, but no
+voice/action/delegation smoke tests ran (CPM-o Desktop requires a separate
+background task model in onboarding). Everything was uninstalled and the
+tunnel stopped: apps, `~/.cpm-harness`, the Mac weight/build cache and the
+Windows installer were removed. No results report; issue #30 closed as
+cancelled.
+
 Issue: https://github.com/wakim/local-llm/issues/30 (T28), opened 2026-12-30.
 Outside the model-selection round: T19/ADR 0002 keep Muse Glimmer 1.5 30B on
 Splash as the primary coding backend. This is a desktop-agent spike: use
