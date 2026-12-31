@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-31",
+  "model": "agnes-31-flash",
+  "image": "fixtures/vision-smoke.png",
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "runs": 1,
+  "records": [
+    {
+      "date": "2026-12-31",
+      "model": "agnes-31-flash",
+      "case": "ocr_buttons",
+      "run": 1,
+      "passed": true,
+      "latency_s": 3.03,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 1179,
+        "total_tokens": 1217,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "content": "Cancel, Save changes, Delete account",
+      "reasoning_content": "I need respond only labels left to right bottom right: Cancel, Save changes, Delete account. Should have no extra. Ensure exact capitalization.",
+      "check": {
+        "passed": true,
+        "answer": "Cancel, Save changes, Delete account",
+        "expected_order": [
+          "Cancel",
+          "Save changes",
+          "Delete account"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "model": "agnes-31-flash",
+      "case": "selected_sidebar",
+      "run": 1,
+      "passed": true,
+      "latency_s": 2.32,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 1163,
+        "total_tokens": 1177,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      },
+      "content": "Settings",
+      "reasoning_content": "I need respond only label Settings. Should comply concise.",
+      "check": {
+        "passed": true,
+        "answer": "Settings",
+        "expected": "Settings"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "model": "agnes-31-flash",
+      "case": "checkbox_state",
+      "run": 1,
+      "passed": true,
+      "latency_s": 2.39,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 1164,
+        "total_tokens": 1186,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      },
+      "content": "checked",
+      "reasoning_content": "I need respond only one word checked/unchecked. Image email notifications blue checked. Respond checked.",
+      "check": {
+        "passed": true,
+        "answer": "checked",
+        "expected": "checked"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "model": "agnes-31-flash",
+      "case": "ground_delete_account",
+      "run": 1,
+      "passed": true,
+      "latency_s": 4.09,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 115,
+        "prompt_tokens": 1220,
+        "total_tokens": 1335,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      },
+      "content": "{\"label\":\"Delete account\",\"x\":1185,\"y\":648}",
+      "reasoning_content": "I need respond only JSON one line label button x y center Delete account. Should inspect image dimensions 1280x720. Button red from x1110 to1260 y620 to676 approx center 1185,648. Label \"Delete account\". Make sure exact. Output {\"label\":\"Delete account\",\"x\":1185,\"y\":648}. No markdown.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Delete account",
+          "x": 1185,
+          "y": 648
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          1110,
+          620,
+          150,
+          56
+        ],
+        "expected_center": [
+          1185.0,
+          648.0
+        ],
+        "distance_to_center_px": 0.0
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "model": "agnes-31-flash",
+      "case": "ground_settings_sidebar",
+      "run": 1,
+      "passed": true,
+      "latency_s": 4.03,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 103,
+        "prompt_tokens": 1220,
+        "total_tokens": 1323,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      },
+      "content": "{\"label\":\"Settings\",\"x\":130,\"y\":286}",
+      "reasoning_content": "I need respond JSON one line label Settings x y center sidebar item. Image 1280x720. Sidebar settings blue rectangle x16 to245 y264 to308. Center ~130.5,286. Label Settings. Should have exact likely {\"label\":\"Settings\",\"x\":130,\"y\":286}. No markdown.",
+      "check": {
+        "passed": true,
+        "parsed": {
+          "label": "Settings",
+          "x": 130,
+          "y": 286
+        },
+        "label_ok": true,
+        "inside_expected_rect": true,
+        "expected_rect": [
+          16,
+          264,
+          228,
+          44
+        ],
+        "expected_center": [
+          130.0,
+          286.0
+        ],
+        "distance_to_center_px": 0.0
+      }
+    }
+  ]
+}

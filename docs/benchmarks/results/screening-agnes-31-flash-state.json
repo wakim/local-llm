@@ -1,0 +1,34 @@
+{
+  "steps": {
+    "gates": {
+      "status": "done",
+      "seconds": 68.8,
+      "notes": "12/13 passed; failed: stability"
+    },
+    "suites": {
+      "status": "done",
+      "seconds": 464.1,
+      "notes": "fetched: toolcall15, runner, briefing, shuffle"
+    },
+    "ttft": {
+      "status": "done",
+      "seconds": 82.8,
+      "notes": "chat:1230:1k,agent:5000:5k,agent:13150:10k,agent:32000:30k; runs=2"
+    },
+    "real-tasks": {
+      "status": "done",
+      "seconds": 310.7,
+      "notes": "2/3 trials passed"
+    },
+    "vision": {
+      "status": "done",
+      "seconds": 16.1,
+      "notes": "5/5 checks passed"
+    },
+    "report": {
+      "status": "done",
+      "seconds": 0,
+      "notes": "C:\\Users\\wakim\\Projects\\local-llm\\docs\\benchmarks\\results\\screening-agnes-31-flash.md"
+    }
+  }
+}

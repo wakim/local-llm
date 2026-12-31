@@ -67,7 +67,22 @@ more); weak tau3-Banking; vendor numbers, no independent evaluation yet.
 
 ## Test results (T29)
 
-Planned; see [2026-12-31-agnes-31-flash.md](../plans/2026-12-31-agnes-31-flash.md)
-and issue [#31](https://github.com/wakim/local-llm/issues/31). No test has run
-on this hardware yet (Mac was off on 2026-12-31; download pending user
-approval).
+Screening battery on the M4 Max 48 GB (2026-12-31), llama.cpp b13876,
+Preyazz IQ4_XS + mmproj-F16, 131072 context, `--reasoning-effort low`,
+`--presence-penalty 1.0`, `--think true` for local-agent-evals. **Verdict: does
+not advance** under the pre-declared T26 rule (runner 66.7% < 80%).
+
+| Test | Result |
+| --- | --- |
+| Hard gates (needle 8k/32k) | 12/13; only `stability` fails (llama.cpp has no Splash `/status`) |
+| ToolCall-15 | 93/100 (only TC-12 failed) |
+| local-agent-evals runner | 66.7% (Net Frontier Tax; tool calling 36/36, math 5/5, self-healing 0/10 starved at 2,048 tokens) |
+| briefing / shuffle | 12/12 pass^3 / 6/6 strict, 0 hijacks |
+| Own real tasks (RT-01/03/05 x 1) | 2/3 (RT-01 pass 110.3 s, RT-03 pass 93.6 s, RT-05 fail 105.7 s) |
+| Vision smoke | 5/5 |
+| TTFT/decode | cold 1.4 s (1k) / 7.2 s (5k) / 16.8 s (10k) / 39.2 s (30k); decode 55-57 tok/s; RSS ~27.3 GB |
+| MTP `--spec-type draft-mtp --spec-draft-n-max 2` | 61.8 tok/s with 32% acceptance vs 62.2 without; not used |
+
+Report: [screening-agnes-31-flash.md](../benchmarks/results/screening-agnes-31-flash.md).
+[Plan](../plans/2026-12-31-agnes-31-flash.md), issue
+[#31](https://github.com/wakim/local-llm/issues/31).

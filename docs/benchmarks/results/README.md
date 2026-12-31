@@ -136,6 +136,10 @@ llama.cpp **b13806** (commit 333ab2e26) on the Mac, **unsloth/Qwen4-35B-A3B-GGUF
 
 First real screening report with `scripts/run_screening.py`: **Qwen4-35B-A3B UD3.5 UD-Q3_K_XL on llama.cpp b13806**, 131072 context, `-mm mmproj-F16.gguf`, `--think true` for local-agent-evals. **Verdict: does not advance** under the pre-declared rule — hard gates **12/13** (`stability` fails on `/status` 404; 8k/32k screen has 13 gates), real tasks **1/3** (RT-03 pass; RT-01/RT-05 fail). Passing: ToolCall-15 **100/100**, runner **93.3%**, briefing **12/12**, shuffle **6/6** (0 hijacks), vision **5/5**; TTFT cold 1.1 s (1k) / 4.5 s (5k) / 10.7 s (10k) / 25.3 s (30k), decode ~70–73 tok/s. Report: [screening-qwen4-ud35.md](screening-qwen4-ud35.md); raw: `screening-qwen4-ud35-*.json|csv|jsonl`.
 
+## Screening battery — agnes-31-flash (T29, 2026-12-31)
+
+**Agnes 3.1 Flash, Preyazz IQ4_XS + mmproj-F16 on llama.cpp b13876**, 131072 context, `--reasoning-effort low --presence-penalty 1.0`, `--think true` for local-agent-evals. **Verdict: does not advance** under the pre-declared T26 rule — **local-agent-evals runner 66.7% (<80)** (tool calling 36/36, math 5/5, self-healing 0/10 starved at 2,048 eval tokens with thinking on). Passing: hard gates **12/13** (`stability` fails on `/status`; 8k/32k screen has 13 gates), ToolCall-15 **93/100** (TC-12), briefing **12/12**, shuffle **6/6** (0 hijacks), real tasks **2/3** (RT-01/RT-03 pass, RT-05 fail), vision **5/5**; TTFT cold 1.4 s (1k) / 7.2 s (5k) / 16.8 s (10k) / 39.2 s (30k), decode ~55–57 tok/s, RSS ~27.3 GB; MTP-2 slower (61.8 vs 62.2 tok/s, 32% acceptance). Report: [screening-agnes-31-flash.md](screening-agnes-31-flash.md); raw: `screening-agnes-31-flash-*.json|csv|jsonl`.
+
 ## Result files
 
 | File | What it records |
@@ -174,6 +178,7 @@ First real screening report with `scripts/run_screening.py`: **Qwen4-35B-A3B UD3
 | `ttft-qwen4-ud35.csv` | 1k chat TTFT/decode for UD-Q3_K_XL on llama.cpp (T21) |
 | `hard-gates-qwen4-ud35.json`, `toolcall15-qwen4-ud35.json`, `real-tasks-qwen4-ud35.jsonl` | T21 raw hard gates, ToolCall-15 and RT-03 results |
 | `screening-qwen4-ud35.md`, `screening-qwen4-ud35-*` | T26 first screening report and raw artifacts (hard gates, ToolCall-15, LAE, TTFT, RT, vision, state) |
+| `screening-agnes-31-flash.md`, `screening-agnes-31-flash-*` | T29 screening report and raw artifacts for Agnes 3.1 Flash (llama.cpp b13876, Preyazz IQ4_XS) |
 
 ## Measurement checklist
 

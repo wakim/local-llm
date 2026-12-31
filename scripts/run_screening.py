@@ -194,7 +194,7 @@ def step_ttft(args, outdir, state, force):
                "--model", args.model, "--kind", kind, "--target-tokens", n,
                "--runs", str(args.ttft_runs), "--label", "cold", "--timeout", str(args.ttft_timeout),
                "--csv", str(target), "--notes", f"screening {args.slug}; ~{tag} target tokens"]
-        for flag, val in (("--quant", args.quant), ("--draft", args.draft), ("--engine", args.engine),
+        for flag, val in (("--quant", args.quant), ("--draft", args.draft or "none"), ("--engine", args.engine),
                           ("--engine-version", args.engine_version), ("--flags", args.flags)):
             if val:
                 cmd += [flag, val]
