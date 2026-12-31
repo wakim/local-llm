@@ -1,0 +1,34 @@
+{
+  "steps": {
+    "gates": {
+      "status": "done",
+      "seconds": 52.4,
+      "notes": "12/13 passed; failed: stability"
+    },
+    "suites": {
+      "status": "done",
+      "seconds": 252.9,
+      "notes": "fetched: toolcall15, runner, briefing, shuffle"
+    },
+    "ttft": {
+      "status": "done",
+      "seconds": 51.5,
+      "notes": "chat:1230:1k,agent:5000:5k,agent:13150:10k,agent:32000:30k; runs=2"
+    },
+    "real-tasks": {
+      "status": "done",
+      "seconds": 267.7,
+      "notes": "1/3 trials passed"
+    },
+    "vision": {
+      "status": "done",
+      "seconds": 15.5,
+      "notes": "5/5 checks passed"
+    },
+    "report": {
+      "status": "done",
+      "seconds": 0,
+      "notes": "C:\\Users\\wakim\\Projects\\local-llm\\docs\\benchmarks\\results\\screening-qwen4-ud35.md"
+    }
+  }
+}

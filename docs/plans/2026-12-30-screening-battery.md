@@ -4,6 +4,18 @@ Issue: https://github.com/wakim/local-llm/issues/28 (T26), opened 2026-12-30.
 Outside the model-selection round: the official composite score and T19 stay as
 they are.
 
+**Status 2026-12-31: first screening recorded on `qwen4-ud35` (Qwen4-35B-A3B
+UD3.5 UD-Q3_K_XL on llama.cpp b13806).** Report:
+[screening-qwen4-ud35.md](../benchmarks/results/screening-qwen4-ud35.md).
+Verdict under the pre-declared rule: **does not advance** — hard gates 12/13
+(`stability` fails on llama.cpp's missing `/status`; 13 gates run without the
+128k needle) and real tasks 1/3 (RT-01 and RT-05 failed, RT-03 passed). Passing
+scores: ToolCall-15 100/100, runner 93.3%, briefing 12/12, shuffle 6/6 (0
+hijacks), vision 5/5. Run required `--think true` on the server with
+`--reasoning-effort low`; script fixes from the run (CRLF-safe SSH stdin,
+`LLM_MODELS` for ToolCall-15, progress-log-safe JSON parser, `--think`
+propagated to briefing/shuffle) are merged in `scripts/run_screening.py`.
+
 ## Why
 
 Full validation costs hours per model (coding-agent-bench v4 x 3 runs ~54 min,
@@ -66,12 +78,14 @@ results.
 
 - [x] Write `scripts/run_screening.py` and document it in `scripts/README.md`.
 - [x] Self-test the report parser on archived Glimmer artifacts.
-- [ ] Run it on the next candidate (T25 Magnitude Precise or T23 control arm);
-  record `docs/benchmarks/results/screening-<slug>.md` and copy the raw JSON to
-  `docs/benchmarks/results/` when the run is recorded.
+- [x] Run it on a real candidate: **qwen4-ud35** (T21 GGUF, llama.cpp b13806,
+  131072 context + mmproj); recorded
+  `docs/benchmarks/results/screening-qwen4-ud35.md` and copied all raw JSON/CSV
+  to `docs/benchmarks/results/screening-qwen4-ud35-*`.
 - [ ] Compare two candidates with the same battery and same settings; note
-  engine/quant flags in the report header.
-- [ ] Stop server and tunnel after the runs.
+  engine/quant flags in the report header. (First candidate only so far; apply
+  to the next candidate/quant when it arrives.)
+- [x] Stop server and tunnel after the runs.
 
 ## Open risks
 

@@ -118,7 +118,7 @@ def remote_suite_script(args, suffix):
         f"U={q(args.base_url)}",
         'O="$HOME/llm/suites/out"',
         'echo "== toolcall15 $(date +%T)"',
-        f'(cd ToolCall-15 && LLAMACPP_HOST="$U" node dist-cli/cli/run.js --model "llamacpp:$M" --temperature 0 --json > "$O/{suffix}-toolcall15.json" 2> "$O/{suffix}-toolcall15.err"); echo "toolcall15 exit $?"',
+        f'(cd ToolCall-15 && LLAMACPP_HOST="$U" LLM_MODELS="llamacpp:$M" node dist-cli/cli/run.js --model "llamacpp:$M" --temperature 0 --json > "$O/{suffix}-toolcall15.json" 2> "$O/{suffix}-toolcall15.err"); echo "toolcall15 exit $?"',
         'cd local-agent-evals || exit 1',
         'for s in runner briefing_eval shuffle_eval; do',
         '  n=${s%_eval}',
@@ -126,7 +126,7 @@ def remote_suite_script(args, suffix):
     ]
     think_flag = f"--tool-temp 0.2 --think {think}"
     lines += [
-        f'  if [ "$s" = runner ]; then EXTRA="{think_flag}"; else EXTRA=""; fi',
+        f'  if [ "$s" = runner ]; then EXTRA="{think_flag}"; else EXTRA="--think {think}"; fi',
         f'  ../venv/bin/python -m evals.$s --api openai --base-url "$U" --models "$M" --runs 3 $EXTRA --output "../out/{suffix}-$n.json"',
         '  echo "$s exit $?"',
         'done',
@@ -156,15 +156,17 @@ def step_suites(args, outdir, state, force):
     script = remote_suite_script(args, f"screening-{suffix}")
     log(f"suites: running on Mac via ssh {args.mac_ssh}")
     t0 = time.perf_counter()
+    # Send bytes so Windows text mode does not turn LF into CRLF on the remote sh.
     proc = subprocess.run(
         ["ssh", "-o", "BatchMode=yes", "-o", "ServerAliveInterval=30", args.mac_ssh, "sh -s"],
-        input=script, text=True, encoding="utf-8", errors="replace",
-        capture_output=True,
+        input=script.encode("utf-8"), capture_output=True,
     )
     secs = time.perf_counter() - t0
-    print((proc.stdout or "")[-4000:], flush=True)
-    if proc.stderr and proc.stderr.strip():
-        print(proc.stderr[-2000:], flush=True)
+    out_text = (proc.stdout or b"").decode("utf-8", errors="replace")
+    err_text = (proc.stderr or b"").decode("utf-8", errors="replace")
+    print(out_text[-4000:], flush=True)
+    if err_text.strip():
+        print(err_text[-2000:], flush=True)
     got, missing = [], []
     for key, pattern in SUITE_FILES.items():
         remote_name = pattern.format(suffix=suffix)
@@ -294,7 +296,14 @@ def parse_toolcall(outdir):
     p = outdir / "toolcall15.json"
     if not p.exists():
         return None
-    d = json.loads(p.read_text(encoding="utf-8"))
+    raw = p.read_text(encoding="utf-8")
+    # ToolCall-15 prints progress lines before the JSON payload; keep the JSON object.
+    idx = raw.find("\n{")
+    if raw.lstrip().startswith("{"):
+        idx = raw.find("{")
+    elif idx >= 0:
+        idx += 1
+    d = json.loads(raw[idx:] if idx >= 0 else raw)
     scenarios = d.get("scenarios", [])
     points = 0
     failed = []

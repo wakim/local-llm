@@ -132,6 +132,10 @@ Strata 0.2.48 (Control 0.1.100, Qwen4 engine 0.1.100) on the Mac, official **Bal
 
 llama.cpp **b13806** (commit 333ab2e26) on the Mac, **unsloth/Qwen4-35B-A3B-GGUF** **UD-Q3_K_XL** (2 shards, **30.9 GB**; mmproj-F16 downloaded but not loaded), `-c 196608 -ctk q8_0 -ctv q8_0 --jinja --reasoning-effort low --reasoning-format deepseek --temp 1.0 --top-p 0.95 --top-k 20 -np 1`. 1k chat TTFT **1.681 s fresh-load** (667 tok/s; 1.127 s after warm-up) vs Splash T17 0.681 s, cached 0.079–0.096 s (equal), decode **72–73 tok/s** vs 145–187, RSS **33.4 GB** vs 21.5 GB. Hard gates **13/14** (only `stability` fails on llama.cpp `/status` 404; first pass at 131k context missed `needle_128k` because the prompt is 142,540 tokens; at 196k context it passed in 206 s), **ToolCall-15 100/100** (30/30, vs Splash Qwen4 93/100), **RT-03 pass** (1/1, 83.9 s, 4/4 hidden tests). Verdict: UD3.5 works on llama.cpp with strong quality smoke, but is ~1.7–2.5× slower at prefill and ~2× at decode with ~12 GB more RSS; no basis to replace the Splash Qwen4 build. Full report: [gguf-qwen4-ud35.md](gguf-qwen4-ud35.md); raw: [ttft-qwen4-ud35.csv](ttft-qwen4-ud35.csv), [hard-gates-qwen4-ud35.json](hard-gates-qwen4-ud35.json), [toolcall15-qwen4-ud35.json](toolcall15-qwen4-ud35.json), [real-tasks-qwen4-ud35.jsonl](real-tasks-qwen4-ud35.jsonl).
 
+## Screening battery — qwen4-ud35 (T26, 2026-12-31)
+
+First real screening report with `scripts/run_screening.py`: **Qwen4-35B-A3B UD3.5 UD-Q3_K_XL on llama.cpp b13806**, 131072 context, `-mm mmproj-F16.gguf`, `--think true` for local-agent-evals. **Verdict: does not advance** under the pre-declared rule — hard gates **12/13** (`stability` fails on `/status` 404; 8k/32k screen has 13 gates), real tasks **1/3** (RT-03 pass; RT-01/RT-05 fail). Passing: ToolCall-15 **100/100**, runner **93.3%**, briefing **12/12**, shuffle **6/6** (0 hijacks), vision **5/5**; TTFT cold 1.1 s (1k) / 4.5 s (5k) / 10.7 s (10k) / 25.3 s (30k), decode ~70–73 tok/s. Report: [screening-qwen4-ud35.md](screening-qwen4-ud35.md); raw: `screening-qwen4-ud35-*.json|csv|jsonl`.
+
 ## Result files
 
 | File | What it records |
@@ -169,6 +173,7 @@ llama.cpp **b13806** (commit 333ab2e26) on the Mac, **unsloth/Qwen4-35B-A3B-GGUF
 | `gguf-qwen4-ud35.md` | Qwen4-35B-A3B Unsloth UD3.5 UD-Q3_K_XL on llama.cpp (T21 report) |
 | `ttft-qwen4-ud35.csv` | 1k chat TTFT/decode for UD-Q3_K_XL on llama.cpp (T21) |
 | `hard-gates-qwen4-ud35.json`, `toolcall15-qwen4-ud35.json`, `real-tasks-qwen4-ud35.jsonl` | T21 raw hard gates, ToolCall-15 and RT-03 results |
+| `screening-qwen4-ud35.md`, `screening-qwen4-ud35-*` | T26 first screening report and raw artifacts (hard gates, ToolCall-15, LAE, TTFT, RT, vision, state) |
 
 ## Measurement checklist
 

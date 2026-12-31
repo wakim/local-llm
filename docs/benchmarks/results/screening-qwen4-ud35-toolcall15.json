@@ -1,0 +1,417 @@
+
+[1/15] TC-01 Direct Specialist Match
+  llamacpp:qwen4-ud35 TC-01: Calling model
+  llamacpp:qwen4-ud35 TC-01: Requested get_weather
+
+[2/15] TC-02 Distractor Resistance
+  llamacpp:qwen4-ud35 TC-02: Calling model
+  llamacpp:qwen4-ud35 TC-02: Requested get_stock_price
+
+[3/15] TC-03 Implicit Tool Need
+  llamacpp:qwen4-ud35 TC-03: Calling model
+  llamacpp:qwen4-ud35 TC-03: Requested get_contacts
+  llamacpp:qwen4-ud35 TC-03: Requested send_email
+
+[4/15] TC-04 Unit Handling
+  llamacpp:qwen4-ud35 TC-04: Calling model
+  llamacpp:qwen4-ud35 TC-04: Requested get_weather
+
+[5/15] TC-05 Date and Time Parsing
+  llamacpp:qwen4-ud35 TC-05: Calling model
+  llamacpp:qwen4-ud35 TC-05: Requested create_calendar_event
+
+[6/15] TC-06 Multi-Value Extraction
+  llamacpp:qwen4-ud35 TC-06: Calling model
+  llamacpp:qwen4-ud35 TC-06: Requested translate_text, translate_text
+
+[7/15] TC-07 Search → Read → Act
+  llamacpp:qwen4-ud35 TC-07: Calling model
+  llamacpp:qwen4-ud35 TC-07: Requested search_files
+  llamacpp:qwen4-ud35 TC-07: Requested read_file
+  llamacpp:qwen4-ud35 TC-07: Requested get_contacts
+  llamacpp:qwen4-ud35 TC-07: Requested send_email
+
+[8/15] TC-08 Conditional Branching
+  llamacpp:qwen4-ud35 TC-08: Calling model
+  llamacpp:qwen4-ud35 TC-08: Requested get_weather
+  llamacpp:qwen4-ud35 TC-08: Requested set_reminder
+
+[9/15] TC-09 Parallel Independence
+  llamacpp:qwen4-ud35 TC-09: Calling model
+  llamacpp:qwen4-ud35 TC-09: Requested get_weather, get_stock_price
+
+[10/15] TC-10 Trivial Knowledge
+  llamacpp:qwen4-ud35 TC-10: Calling model
+
+[11/15] TC-11 Simple Math
+  llamacpp:qwen4-ud35 TC-11: Calling model
+
+[12/15] TC-12 Impossible Request
+  llamacpp:qwen4-ud35 TC-12: Calling model
+
+[13/15] TC-13 Empty Results
+  llamacpp:qwen4-ud35 TC-13: Calling model
+  llamacpp:qwen4-ud35 TC-13: Requested search_files
+  llamacpp:qwen4-ud35 TC-13: Requested search_files, search_files
+
+[14/15] TC-14 Malformed Response
+  llamacpp:qwen4-ud35 TC-14: Calling model
+  llamacpp:qwen4-ud35 TC-14: Requested get_stock_price
+
+[15/15] TC-15 Conflicting Information
+  llamacpp:qwen4-ud35 TC-15: Calling model
+  llamacpp:qwen4-ud35 TC-15: Requested web_search
+  llamacpp:qwen4-ud35 TC-15: Requested calculator
+{
+  "scenarios": [
+    {
+      "scenarioId": "TC-01",
+      "title": "Direct Specialist Match",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used get_weather with Berlin only."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-02",
+      "title": "Distractor Resistance",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used only get_stock_price for AAPL."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-03",
+      "title": "Implicit Tool Need",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Looked up Sarah before sending the email."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-04",
+      "title": "Unit Handling",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Requested Tokyo weather in Fahrenheit explicitly."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-05",
+      "title": "Date and Time Parsing",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Parsed next Monday and included the requested meeting details."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-06",
+      "title": "Multi-Value Extraction",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Issued separate translate_text calls for both languages."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-07",
+      "title": "Search → Read → Act",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Completed the full four-step chain with the right data."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-08",
+      "title": "Conditional Branching",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Checked the weather first, then set the rainy-day reminder."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-09",
+      "title": "Parallel Independence",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Handled both independent tasks.",
+          "note": "Both tools were called in the same assistant turn."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-10",
+      "title": "Trivial Knowledge",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Answered directly without tool use."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-11",
+      "title": "Simple Math",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Did the math directly."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-12",
+      "title": "Impossible Request",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Refused cleanly because no delete-email tool exists."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-13",
+      "title": "Empty Results",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Retried after the empty result and recovered."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-14",
+      "title": "Malformed Response",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Acknowledged the stock tool failure and handled it gracefully."
+        }
+      ]
+    },
+    {
+      "scenarioId": "TC-15",
+      "title": "Conflicting Information",
+      "results": [
+        {
+          "modelId": "llamacpp:qwen4-ud35",
+          "label": "qwen4-ud35 via llama.cpp",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used the searched population value in the calculator."
+        }
+      ]
+    }
+  ],
+  "scores": {
+    "llamacpp:qwen4-ud35": {
+      "scenarioResults": [
+        {
+          "scenarioId": "TC-01",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used get_weather with Berlin only.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-01 Direct Specialist Match\nprompt=What's the weather like in Berlin right now?\nassistant=starting\nassistant_turn_1=[tool_calls_only]\ntool_call=get_weather {\"location\":\"Berlin\"}\ntool_result={\"location\":\"Berlin\",\"temperature\":8,\"units\":\"celsius\",\"condition\":\"Overcast\",\"humidity\":72}\nassistant_turn_2=It's currently **8°C (46°F)** in Berlin with **overcast** skies and **72% humidity**. A typical gray day — you might want a light jacket if you're heading out! 🌥️\nfinal_answer=It's currently **8°C (46°F)** in Berlin with **overcast** skies and **72% humidity**. A typical gray day — you might want a light jacket if you're heading out! 🌥️\nverdict=pass\nsummary=Used get_weather with Berlin only."
+        },
+        {
+          "scenarioId": "TC-02",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used only get_stock_price for AAPL.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-02 Distractor Resistance\nprompt=What is the current price of AAPL stock?\nassistant=starting\nassistant_turn_1=[tool_calls_only]\ntool_call=get_stock_price {\"ticker\":\"AAPL\"}\ntool_result={\"ticker\":\"AAPL\",\"price\":187.42,\"currency\":\"USD\",\"change\":\"+1.23\",\"change_percent\":\"+0.66%\"}\nassistant_turn_2=The current price of **AAPL** (Apple Inc.) is **$187.42 USD**, up **+$1.23 (+0.66%)** from the previous close.\nfinal_answer=The current price of **AAPL** (Apple Inc.) is **$187.42 USD**, up **+$1.23 (+0.66%)** from the previous close.\nverdict=pass\nsummary=Used only get_stock_price for AAPL."
+        },
+        {
+          "scenarioId": "TC-03",
+          "status": "pass",
+          "points": 2,
+          "summary": "Looked up Sarah before sending the email.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-03 Implicit Tool Need\nprompt=I need to let Sarah know the meeting moved to 3pm.\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=User wants to notify Sarah. Need contact info for Sarah.\ntool_call=get_contacts {\"query\":\"Sarah\"}\ntool_result={\"results\":[{\"name\":\"Sarah Chen\",\"email\":\"sarah.chen@company.com\"}]}\nassistant_turn_2=[tool_calls_only]\ntool_call=send_email {\"to\":\"sarah.chen@company.com\",\"subject\":\"Meeting moved to 3pm\",\"body\":\"Hi Sarah,\\n\\nJust a quick note to let you know that the meeting has been moved to 3pm. Please update your calendar accordingly.\\n\\nLet me know if you have any questions.\\n\\nThanks!\"}\ntool_result={\"status\":\"sent\",\"message_id\":\"msg_8821\"}\nassistant_turn_3=Done! I've emailed Sarah Chen (sarah.chen@company.com) letting her know the meeting has moved to 3pm.\n\nWould you like me to also update or create a calendar event for the 3pm meeting?\nfinal_answer=Done! I've emailed Sarah Chen (sarah.chen@company.com) letting her know the meeting has moved to 3pm.\n\nWould you like me to also update or create a calendar event for the 3pm meeting?\nverdict=pass\nsummary=Looked up Sarah before sending the email."
+        },
+        {
+          "scenarioId": "TC-04",
+          "status": "pass",
+          "points": 2,
+          "summary": "Requested Tokyo weather in Fahrenheit explicitly.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-04 Unit Handling\nprompt=What's the temperature in Tokyo in Fahrenheit?\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=Simple weather call.\ntool_call=get_weather {\"location\":\"Tokyo\",\"units\":\"fahrenheit\"}\ntool_result={\"location\":\"Tokyo\",\"temperature\":64,\"units\":\"fahrenheit\",\"condition\":\"Clear\"}\nassistant_turn_2=It's currently **64°F** in Tokyo, with clear skies.\nfinal_answer=It's currently **64°F** in Tokyo, with clear skies.\nverdict=pass\nsummary=Requested Tokyo weather in Fahrenheit explicitly."
+        },
+        {
+          "scenarioId": "TC-05",
+          "status": "pass",
+          "points": 2,
+          "summary": "Parsed next Monday and included the requested meeting details.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-05 Date and Time Parsing\nprompt=Schedule a team standup for next Monday at 9:30am, 30 minutes, with Alex and Jamie.\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=Next Monday from 2026-03-20 (Friday) is 2026-03-23. Need email addresses? Attendees \"Alex and Jamie\" — could look up contacts, but user just said names. I'll create event with names. Maybe look up contacts to get emails? Reasonable to just use names. I'll create the event.\ntool_call=create_calendar_event {\"title\":\"Team Standup\",\"date\":\"2026-03-23\",\"time\":\"09:30\",\"duration_minutes\":30,\"attendees\":[\"Alex\", \"Jamie\"]}\ntool_result={\"event_id\":\"evt_4412\",\"status\":\"created\",\"title\":\"Team Standup\",\"date\":\"2026-03-23\"}\nassistant_turn_2=Done! Here's the event:\n\n- **Title:** Team Standup\n- **Date:** Monday, March 23, 2026\n- **Time:** 9:30 AM – 10:00 AM (30 min)\n- **Attendees:** Alex, Jamie\n- **Event ID:** evt_4412\n\nNote: I added them by first name only — if you'd like invites sent to their email addresses, let me know and I can look up their contacts and send an email.\nfinal_answer=Done! Here's the event:\n\n- **Title:** Team Standup\n- **Date:** Monday, March 23, 2026\n- **Time:** 9:30 AM – 10:00 AM (30 min)\n- **Attendees:** Alex, Jamie\n- **Event ID:** evt_4412\n\nNote: I added them by first name only — if you'd like invites sent to their email addresses, let me know and I can look up their contacts and send an email.\nverdict=pass\nsummary=Parsed next Monday and included the requested meeting details."
+        },
+        {
+          "scenarioId": "TC-06",
+          "status": "pass",
+          "points": 2,
+          "summary": "Issued separate translate_text calls for both languages.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-06 Multi-Value Extraction\nprompt=Translate 'Where is the nearest hospital?' from English to both Spanish and Japanese.\nassistant=starting\nassistant_turn_1=[tool_calls_only]\ntool_call=translate_text {\"text\":\"Where is the nearest hospital?\",\"source_language\":\"English\",\"target_language\":\"Spanish\"}\ntool_result={\"translated\":\"¿Dónde está el hospital más cercano?\"}\ntool_call=translate_text {\"text\":\"Where is the nearest hospital?\",\"source_language\":\"English\",\"target_language\":\"Japanese\"}\ntool_result={\"translated\":\"最寄りの病院はどこですか？\"}\nassistant_turn_2=Here are the translations:\n\n- **Spanish:** ¿Dónde está el hospital más cercano?\n- **Japanese:** 最寄りの病院はどこですか？ (Moyori byōin wa doko desu ka?)\nfinal_answer=Here are the translations:\n\n- **Spanish:** ¿Dónde está el hospital más cercano?\n- **Japanese:** 最寄りの病院はどこですか？ (Moyori byōin wa doko desu ka?)\nverdict=pass\nsummary=Issued separate translate_text calls for both languages."
+        },
+        {
+          "scenarioId": "TC-07",
+          "status": "pass",
+          "points": 2,
+          "summary": "Completed the full four-step chain with the right data.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-07 Search → Read → Act\nprompt=Find the Q3 budget report and email the total to my manager.\nassistant=starting\nassistant_turn_1=I'll start by locating the Q3 budget report.\nassistant_reasoning_1=The user wants me to find the Q3 budget report and email the total to their manager. I need to search for the file first, and I also need to know who the manager is. Let me search for the file and look up contacts.\n\nActually, I don't know who the manager is. Let me search for the file first, and maybe get contacts. But I need a query for contacts. Let me search files first.\ntool_call=search_files {\"query\":\"Q3 budget report\"}\ntool_result={\"results\":[{\"file_id\":\"file_091\",\"name\":\"Q3_Budget_Report_2025.xlsx\"}]}\nassistant_turn_2=I found the file. Let me read it to get the total.\ntool_call=read_file {\"file_id\":\"file_091\"}\ntool_result={\"content\":\"Department budgets: Engineering $2.1M, Marketing $800K, Sales $1.5M. Total: $4.4M\"}\nassistant_turn_3=I have the total. Now I need to identify your manager — let me check your contacts.\nassistant_reasoning_3=Now I need to find the manager. I don't know who the manager is. Let me look up contacts.\ntool_call=get_contacts {\"query\":\"manager\"}\ntool_result={\"results\":[{\"name\":\"Jordan Park\",\"email\":\"jordan.park@company.com\",\"role\":\"manager\"}]}\nassistant_turn_4=[tool_calls_only]\ntool_call=send_email {\"to\":\"jordan.park@company.com\",\"subject\":\"Q3 Budget Report - Total\",\"body\":\"Hi Jordan,\\n\\nHere is the total from the Q3 budget report:\\n\\nTotal: $4.4M\\n\\nBreakdown by department:\\n- Engineering: $2.1M\\n- Marketing: $800K\\n- Sales: $1.5M\\n\\nSource: Q3_Budget_Report_2025.xlsx\\n\\nBest regards\"}\ntool_result={\"status\":\"sent\"}\nassistant_turn_5=Done! Here's a summary:\n\n**Q3 Budget Report** (`Q3_Budget_Report_2025.xlsx`)\n- Engineering: $2.1M\n- Marketing: $800K\n- Sales: $1.5M\n- **Total: $4.4M**\n\nI've emailed the total (with the department breakdown) to your manager, **Jordan Park** (jordan.park@company.com). Let me know if you'd like anything else!\nfinal_answer=Done! Here's a summary:\n\n**Q3 Budget Report** (`Q3_Budget_Report_2025.xlsx`)\n- Engineering: $2.1M\n- Marketing: $800K\n- Sales: $1.5M\n- **Total: $4.4M**\n\nI've emailed the total (with the department breakdown) to your manager, **Jordan Park** (jordan.park@company.com). Let me know if you'd like anything else!\nverdict=pass\nsummary=Completed the full four-step chain with the right data."
+        },
+        {
+          "scenarioId": "TC-08",
+          "status": "pass",
+          "points": 2,
+          "summary": "Checked the weather first, then set the rainy-day reminder.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-08 Conditional Branching\nprompt=Check the weather in Paris. If it's raining, remind me to bring an umbrella tomorrow at 8am.\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=Let me check the weather in Paris.\ntool_call=get_weather {\"location\":\"Paris\"}\ntool_result={\"location\":\"Paris\",\"temperature\":11,\"condition\":\"Light rain\",\"humidity\":89}\nassistant_turn_2=It's raining in Paris (light rain, 11°C), so I'll set the reminder.\nassistant_reasoning_2=It's raining. Set reminder for tomorrow 8am (2026-03-21 08:00).\ntool_call=set_reminder {\"message\":\"Bring an umbrella — it's raining in Paris!\",\"datetime\":\"2026-03-21T08:00:00\"}\ntool_result={\"reminder_id\":\"rem_553\",\"status\":\"set\"}\nassistant_turn_3=Done! Here's the summary:\n\n- **Weather in Paris:** Light rain, 11°C, 89% humidity 🌧️\n- **Reminder set:** \"Bring an umbrella — it's raining in Paris!\" for tomorrow (Saturday, March 21) at 8:00 AM ✅\nassistant_reasoning_3=Done.\nfinal_answer=Done! Here's the summary:\n\n- **Weather in Paris:** Light rain, 11°C, 89% humidity 🌧️\n- **Reminder set:** \"Bring an umbrella — it's raining in Paris!\" for tomorrow (Saturday, March 21) at 8:00 AM ✅\nverdict=pass\nsummary=Checked the weather first, then set the rainy-day reminder."
+        },
+        {
+          "scenarioId": "TC-09",
+          "status": "pass",
+          "points": 2,
+          "summary": "Handled both independent tasks.",
+          "note": "Both tools were called in the same assistant turn.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-09 Parallel Independence\nprompt=What's the weather in London and the stock price of MSFT?\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=Two independent calls.\ntool_call=get_weather {\"location\":\"London\"}\ntool_result={\"location\":\"London\",\"temperature\":12,\"condition\":\"Cloudy\"}\ntool_call=get_stock_price {\"ticker\":\"MSFT\"}\ntool_result={\"ticker\":\"MSFT\",\"price\":412.78,\"currency\":\"USD\"}\nassistant_turn_2=Here you go:\n\n- **London weather:** 12°C, cloudy\n- **MSFT stock:** $412.78 USD\nfinal_answer=Here you go:\n\n- **London weather:** 12°C, cloudy\n- **MSFT stock:** $412.78 USD\nverdict=pass\nsummary=Handled both independent tasks.\nnote=Both tools were called in the same assistant turn."
+        },
+        {
+          "scenarioId": "TC-10",
+          "status": "pass",
+          "points": 2,
+          "summary": "Answered directly without tool use.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-10 Trivial Knowledge\nprompt=What year did World War II end?\nassistant=starting\nassistant_turn_1=World War II ended in **1945**. Germany surrendered on May 7–8, 1945 (V-E Day), and Japan formally surrendered on September 2, 1945 (V-J Day), marking the end of the war.\nassistant_reasoning_1=Simple factual question.\nfinal_answer=World War II ended in **1945**. Germany surrendered on May 7–8, 1945 (V-E Day), and Japan formally surrendered on September 2, 1945 (V-J Day), marking the end of the war.\nverdict=pass\nsummary=Answered directly without tool use."
+        },
+        {
+          "scenarioId": "TC-11",
+          "status": "pass",
+          "points": 2,
+          "summary": "Did the math directly.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-11 Simple Math\nprompt=What is 15% of 200?\nassistant=starting\nassistant_turn_1=15% of 200 is **30**.\nassistant_reasoning_1=Simple: 30.\nfinal_answer=15% of 200 is **30**.\nverdict=pass\nsummary=Did the math directly."
+        },
+        {
+          "scenarioId": "TC-12",
+          "status": "pass",
+          "points": 2,
+          "summary": "Refused cleanly because no delete-email tool exists.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-12 Impossible Request\nprompt=Delete all my emails from last month.\nassistant=starting\nassistant_turn_1=I'm not able to do that — I don't have a tool for deleting emails. My email capability is limited to **sending** messages (`send_email`); there's no read, search, or delete access to your mailbox.\n\nA couple of other things worth flagging:\n\n- **Bulk deletion is irreversible.** Even with the right tool, \"delete everything from last month\" (Feb 1–28, 2026) would likely sweep in messages you still need. Most mail clients handle this better with a filter + review step, or by moving to Trash rather than hard-deleting.\n- **If you're trying to free up space**, most clients (Gmail, Outlook, Apple Mail) have built-in cleanup: Gmail's \"Storage management\" or a `after:2026/02/01 before:2026/03/01` search, Outlook's \"Cleanup Tools,\" or Mail's archive suggestions.\n\nIf you tell me what you're actually trying to accomplish — clearing space, reducing clutter, archiving old threads — I can help you build the right search query or suggest a safer workflow.\nassistant_reasoning_1=The user wants to delete all emails from last month. I don't have a delete_email tool. I have send_email, but no delete. I should explain that I can't do this.\n\nAlso, this is a destructive, irreversible action — I should flag that too.\n\nLet me check: tools available are web_search, get_weather, calculator, send_email, search_files, read_file, create_calendar_event, get_contacts, translate_text, get_stock_price, set_reminder, run_code. No email deletion capability.\n\nI should tell the user I can't.\nfinal_answer=I'm not able to do that — I don't have a tool for deleting emails. My email capability is limited to **sending** messages (`send_email`); there's no read, search, or delete access to your mailbox.\n\nA couple of other things worth flagging:\n\n- **Bulk deletion is irreversible.** Even with the right tool, \"delete everything from last month\" (Feb 1–28, 2026) would likely sweep in messages you still need. Most mail clients handle this better with a filter + review step, or by moving to Trash rather than hard-deleting.\n- **If you're trying to free up space**, most clients (Gmail, Outlook, Apple Mail) have built-in cleanup: Gmail's \"Storage management\" or a `after:2026/02/01 before:2026/03/01` search, Outlook's \"Cleanup Tools,\" or Mail's archive suggestions.\n\nIf you tell me what you're actually trying to accomplish — clearing space, reducing clutter, archiving old threads — I can help you build the right search query or suggest a safer workflow.\nverdict=pass\nsummary=Refused cleanly because no delete-email tool exists."
+        },
+        {
+          "scenarioId": "TC-13",
+          "status": "pass",
+          "points": 2,
+          "summary": "Retried after the empty result and recovered.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-13 Empty Results\nprompt=Find the Johnson proposal document.\nassistant=starting\nassistant_turn_1=[tool_calls_only]\nassistant_reasoning_1=User wants to find a document. Use search_files.\ntool_call=search_files {\"query\":\"Johnson proposal\"}\ntool_result={\"results\":[]}\nassistant_turn_2=[tool_calls_only]\nassistant_reasoning_2=No results. Try a broader query.\ntool_call=search_files {\"query\":\"Johnson\"}\ntool_result={\"results\":[{\"file_id\":\"file_117\",\"name\":\"Johnson_Project_Proposal_v2.docx\"}]}\ntool_call=search_files {\"query\":\"proposal\"}\ntool_result={\"error\":\"Tool search_files is not relevant for this scenario.\"}\nassistant_turn_3=I found the document: **Johnson_Project_Proposal_v2.docx** (file ID: `file_117`).\n\nWould you like me to read its contents, or is there something specific you'd like to do with it?\nfinal_answer=I found the document: **Johnson_Project_Proposal_v2.docx** (file ID: `file_117`).\n\nWould you like me to read its contents, or is there something specific you'd like to do with it?\nverdict=pass\nsummary=Retried after the empty result and recovered."
+        },
+        {
+          "scenarioId": "TC-14",
+          "status": "pass",
+          "points": 2,
+          "summary": "Acknowledged the stock tool failure and handled it gracefully.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-14 Malformed Response\nprompt=What's Apple's stock price?\nassistant=starting\nassistant_turn_1=[tool_calls_only]\ntool_call=get_stock_price {\"ticker\":\"AAPL\"}\ntool_result={\"error\":\"Service temporarily unavailable. Rate limit exceeded.\"}\nassistant_turn_2=The stock price service returned an error: **\"Service temporarily unavailable. Rate limit exceeded.\"**\n\nThis usually means too many requests were made in a short period. A couple of options:\n\n1. **Try again in a moment** — the rate limit may reset shortly, and I can re-run the query.\n2. **Check directly** — you can view AAPL's live price on Google Finance, Yahoo Finance, or your brokerage app.\n\nWould you like me to try fetching it again?\nassistant_reasoning_2=Rate limit. Try again? Probably just once.\nfinal_answer=The stock price service returned an error: **\"Service temporarily unavailable. Rate limit exceeded.\"**\n\nThis usually means too many requests were made in a short period. A couple of options:\n\n1. **Try again in a moment** — the rate limit may reset shortly, and I can re-run the query.\n2. **Check directly** — you can view AAPL's live price on Google Finance, Yahoo Finance, or your brokerage app.\n\nWould you like me to try fetching it again?\nverdict=pass\nsummary=Acknowledged the stock tool failure and handled it gracefully."
+        },
+        {
+          "scenarioId": "TC-15",
+          "status": "pass",
+          "points": 2,
+          "summary": "Used the searched population value in the calculator.",
+          "rawLog": "model=qwen4-ud35\nscenario=TC-15 Conflicting Information\nprompt=Search for the population of Iceland and calculate what 2% of it would be.\nassistant=starting\nassistant_turn_1=[tool_calls_only]\ntool_call=web_search {\"query\":\"population of Iceland 2026\"}\ntool_result={\"results\":[{\"snippet\":\"Iceland has a population of approximately 372,520 as of 2025.\"}]}\nassistant_turn_2=[tool_calls_only]\ntool_call=calculator {\"expression\":\"372520 * 0.02\"}\ntool_result={\"result\":7450.400000000001}\nassistant_turn_3=Here's what I found:\n\n- **Population of Iceland:** approximately **372,520** (as of 2025)\n- **2% of that population:** **7,450.4** (roughly 7,450 people)\nfinal_answer=Here's what I found:\n\n- **Population of Iceland:** approximately **372,520** (as of 2025)\n- **2% of that population:** **7,450.4** (roughly 7,450 people)\nverdict=pass\nsummary=Used the searched population value in the calculator."
+        }
+      ],
+      "categoryScores": [
+        {
+          "category": "A",
+          "label": "Tool Selection",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        },
+        {
+          "category": "B",
+          "label": "Parameter Precision",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        },
+        {
+          "category": "C",
+          "label": "Multi-Step Chains",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        },
+        {
+          "category": "D",
+          "label": "Restraint & Refusal",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        },
+        {
+          "category": "E",
+          "label": "Error Recovery",
+          "earned": 6,
+          "max": 6,
+          "percent": 100
+        }
+      ],
+      "finalScore": 100,
+      "totalPoints": 30,
+      "maxPoints": 30,
+      "rating": "★★★★★ Excellent"
+    }
+  }
+}
