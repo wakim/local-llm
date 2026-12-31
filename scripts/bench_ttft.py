@@ -179,6 +179,8 @@ def main():
             "run_kind": f"{args.kind}-{args.target_tokens}",
             "cold_warm": args.label if args.runs == 1 else f"{args.label}-{run}",
             "ttft_s": round(ttft, 3) if ttft else None,
+            # cold run only: first-token latency approximates prefill speed
+            "prefill_tok_s": round(prompt_tokens / ttft, 1) if prompt_tokens and ttft and run == 1 else None,
             "decode_tok_s": round(decode, 1) if decode else None,
             "peak_mem_gb": round(peak, 1) if peak else None,
             "notes": args.notes,
@@ -186,10 +188,23 @@ def main():
         rows.append(row)
         print(json.dumps(row))
     if args.csv:
-        new = not os.path.exists(args.csv)
+        fieldnames = list(rows[0].keys())
         os.makedirs(os.path.dirname(args.csv) or ".", exist_ok=True)
+        if os.path.exists(args.csv):
+            with open(args.csv, newline="", encoding="utf-8") as f:
+                header = next(csv.reader(f), [])
+            if header and header != fieldnames:
+                # older CSV without the new columns: migrate in place, blank for old rows
+                with open(args.csv, newline="", encoding="utf-8") as f:
+                    old_rows = list(csv.DictReader(f))
+                with open(args.csv, "w", newline="", encoding="utf-8") as f:
+                    writer = csv.DictWriter(f, fieldnames=fieldnames)
+                    writer.writeheader()
+                    for old in old_rows:
+                        writer.writerow({k: old.get(k, "") for k in fieldnames})
+        new = not os.path.exists(args.csv)
         with open(args.csv, "a", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
             if new:
                 writer.writeheader()
             writer.writerows(rows)

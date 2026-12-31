@@ -60,12 +60,12 @@ RT-01/RT-03/RT-05 x 1 trial; vision smoke test.
 
 ## TTFT, decode and memory
 
-| Run kind | Prompt tokens | Cold TTFT (s) | Warm TTFT (s) | Decode tok/s | Peak memory (GB) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| chat-1230 | 1360 | 1.4 | 0.1 | 54.5 | n/a |
-| agent-5000 | 4961 | 7.2 | 0.1 | 57.1 | n/a |
-| agent-13150 | 11285 | 16.8 | 0.1 | 56.6 | n/a |
-| agent-32000 | 26013 | 39.2 | 0.1 | 55.0 | n/a |
+| Run kind | Prompt tokens | Cold TTFT (s) | Prefill tok/s | Warm TTFT (s) | Decode tok/s | Peak memory (GB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| chat-1230 | 1360 | 1.4 | 970.0 | 0.1 | 54.5 | n/a |
+| agent-5000 | 4961 | 7.2 | 684.7 | 0.1 | 57.1 | n/a |
+| agent-13150 | 11285 | 16.8 | 673.6 | 0.1 | 56.6 | n/a |
+| agent-32000 | 26013 | 39.2 | 663.5 | 0.1 | 55.0 | n/a |
 
 Sizes run on one server with a reused prefix cache, so cold TTFT is the first uncached run of each size only. Full long-context numbers belong to the full round.
 

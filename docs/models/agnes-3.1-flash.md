@@ -80,7 +80,7 @@ not advance** under the pre-declared T26 rule (runner 66.7% < 80%).
 | briefing / shuffle | 12/12 pass^3 / 6/6 strict, 0 hijacks |
 | Own real tasks (RT-01/03/05 x 1) | 2/3 (RT-01 pass 110.3 s, RT-03 pass 93.6 s, RT-05 fail 105.7 s) |
 | Vision smoke | 5/5 |
-| TTFT/decode | cold 1.4 s (1k) / 7.2 s (5k) / 16.8 s (10k) / 39.2 s (30k); decode 55-57 tok/s; RSS ~27.3 GB |
+| TTFT/decode | cold 1.4 s (1k) / 7.2 s (5k) / 16.8 s (10k) / 39.2 s (30k); prefill 970 / 685 / 674 / 664 tok/s; decode 55-57 tok/s; RSS ~27.3 GB |
 | MTP `--spec-type draft-mtp --spec-draft-n-max 2` | 61.8 tok/s with 32% acceptance vs 62.2 without; not used |
 
 Report: [screening-agnes-31-flash.md](../benchmarks/results/screening-agnes-31-flash.md).

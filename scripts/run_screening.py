@@ -370,10 +370,16 @@ def parse_ttft(outdir):
         cold = f(rs[0].get("ttft_s"))
         rest = [f(r.get("ttft_s")) for r in rs[1:]]
         dec = [f(r.get("decode_tok_s")) for r in rs]
+        pre = f(rs[0].get("prefill_tok_s"))
+        if pre is None and cold:
+            # older CSVs have no prefill column: derive from prompt tokens / cold TTFT
+            toks = f(rs[0].get("prompt_tokens"))
+            pre = round(toks / cold, 1) if toks else None
         out.append({
             "kind": kind,
             "prompt_tokens": rs[0].get("prompt_tokens"),
             "cold_ttft_s": cold,
+            "prefill_tok_s": pre,
             "warm_ttft_s": _median(rest) if rest else cold,
             "decode_tok_s": _median(dec),
             "peak_mem_gb": f(rs[0].get("peak_mem_gb")),
@@ -484,7 +490,7 @@ def build_report(args, outdir, state):
     for row in ttft:
         ttft_cells.append(
             f"{row['kind']}: {_fmt(row['prompt_tokens'])} tok, cold {_fmt(row['cold_ttft_s'], ' s')}, "
-            f"warm {_fmt(row['warm_ttft_s'], ' s')}, {_fmt(row['decode_tok_s'], ' tok/s')}, {_fmt(row['peak_mem_gb'], ' GB')}")
+            f"warm {_fmt(row['warm_ttft_s'], ' s')}, prefill {_fmt(row['prefill_tok_s'], ' tok/s')}, {_fmt(row['decode_tok_s'], ' tok/s')}, {_fmt(row['peak_mem_gb'], ' GB')}")
     lines.append(f"| TTFT/decode | {'<br>'.join(ttft_cells) if ttft_cells else 'not run'} | {_fmt(secs)} | one server, cache reused |")
 
     status, secs, notes = st("real-tasks")
@@ -529,10 +535,10 @@ def build_report(args, outdir, state):
         lines.append("")
     if ttft:
         lines += ["## TTFT, decode and memory", "",
-                  "| Run kind | Prompt tokens | Cold TTFT (s) | Warm TTFT (s) | Decode tok/s | Peak memory (GB) |",
-                  "| --- | ---: | ---: | ---: | ---: | ---: |"]
+                  "| Run kind | Prompt tokens | Cold TTFT (s) | Prefill tok/s | Warm TTFT (s) | Decode tok/s | Peak memory (GB) |",
+                  "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
         for row in ttft:
-            lines.append(f"| {row['kind']} | {_fmt(row['prompt_tokens'])} | {_fmt(row['cold_ttft_s'])} | {_fmt(row['warm_ttft_s'])} | {_fmt(row['decode_tok_s'])} | {_fmt(row['peak_mem_gb'])} |")
+            lines.append(f"| {row['kind']} | {_fmt(row['prompt_tokens'])} | {_fmt(row['cold_ttft_s'])} | {_fmt(row['prefill_tok_s'])} | {_fmt(row['warm_ttft_s'])} | {_fmt(row['decode_tok_s'])} | {_fmt(row['peak_mem_gb'])} |")
         lines.append("")
         lines.append("Sizes run on one server with a reused prefix cache, so cold TTFT is the first uncached run of each size only. Full long-context numbers belong to the full round.")
         lines.append("")

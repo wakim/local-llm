@@ -303,6 +303,8 @@ Raw results side by side:
 | Vision smoke test | 15/15 | 15/15 | 15/15 | n/a (text only) | n/a (text only) |
 | Decode tok/s (agent ~10k) | 104-108 | 115-145 | 128-177 | not run | 21.6 |
 | Cold TTFT agent ~10k | 22.2 s | 8.9 s | 5.71 s | not run | 52.1 s |
+| Prefill tok/s (~10k, cold) | 468 | ~1,250 | ~1,936 | not run | ~168 |
+| Cold TTFT agent ~30k | 66.7 s (29,259 tok) | 18.6 s (25,664 tok) | 13.2 s (25,774 tok) | not run | not run |
 
 Qwen4 is the fastest eligible model (cold TTFT 5.71 s and 128-187 tok/s decode,
 up to 447,598 tokens at 25.8 GB), but its quality suites are the weakest of the
