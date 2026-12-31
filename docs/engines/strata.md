@@ -2,12 +2,12 @@
 
 Mac inference engine and structured package ecosystem by `Niko1221`: https://github.com/Niko1221/Strata (MIT license).
 
-**Status 2026-12-30:** Strata 0.2.47 (engine/Control 0.1.99) is installed on the Mac for the CLI; the macOS Metal blocker is fixed in 0.2.42+ and Glimmer now launches on macOS 27.3.1. T13 ([#14](https://github.com/wakim/local-llm/issues/14)) benchmarks are pending (user runs later); Qwen4-35B-A3B on Strata is queued as T24 ([#26](https://github.com/wakim/local-llm/issues/26)) after T13. Tests use the latest Strata version available at test time.
+**Status 2026-12-31:** Strata 0.2.48 (Control 0.1.100; main engine 0.1.98; Glimmer engine 0.1.99) is installed on the Mac. T13 ([#14](https://github.com/wakim/local-llm/issues/14)) is complete: Glimmer 1.5 GSQ-RCO-IQ3_S runs on macOS 27.3.1, but it is much slower than Splash 1.9.1 on the M4 Max (cold TTFT 50.3 s vs 22.2 s, decode 21.6 vs ~107 tok/s, 29.2 vs 20.5 GB) and is not supported as a Splash replacement; see [strata-glimmer.md](../benchmarks/results/strata-glimmer.md). Qwen4-35B-A3B on Strata is queued as T24 ([#26](https://github.com/wakim/local-llm/issues/26)). Tests use the latest Strata version available at test time.
 
 ## Why consider it
 
 - Official ready-made `.strata` packages for Glimmer/Qwen4/Inkling; app for Mac.
-- `0.2.42+` fixes the macOS Metal shader target that broke Glimmer on macOS 26.x; at test time run `strata update` and use the **latest version available** (0.2.47 / engine 0.1.99 is current on 2026-12-30; 0.2.45 / engine 0.1.97 was current on 2026-12-29). Use **>= 0.2.39** at minimum for the earlier >2,000-token bug fix (present in 0.2.35-0.2.38, PR #10751).
+- `0.2.42+` fixes the macOS Metal shader target that broke Glimmer on macOS 26.x; at test time run `strata update` and use the **latest version available** (0.2.48 / Control 0.1.100 is current on 2026-12-31; 0.2.47 / Control 0.1.99 was current on 2026-12-30). Use **>= 0.2.39** at minimum for the earlier >2,000-token bug fix (present in 0.2.35-0.2.38, PR #10751).
 - Better speed retention than oMLX at long context in one M5 Ultra 96 GB comparison, though behind Splash:
 
   | Engine | Prompt read (512k context) | Generation |
@@ -41,7 +41,9 @@ On 2026-12-23, Strata.app 0.2.40 with Glimmer engine 0.1.91 failed at startup on
 - 0.2.45 also brings pure-GGUF loading on Apple Silicon (no `--pack`), zero-copy unified memory loading, "full M1–M4 compatibility", a redesigned desktop app, built-in 4-stage benchmark, desktop-safe 70% CPU Vision cap, and Glimmer 1.5 speedups (M5 Max numbers only; no M4 Max data).
 - Windows gets official WinGet support (`winget install Niko1221.Strata`), plus NVIDIA/AMD/Intel Arc GPU support; not needed for this Mac benchmark.
 
-Updated on this Mac on 2026-12-30: `strata update --yes --app` installed Control 0.1.99 and engines 0.1.98 (main) / 0.1.99 (Glimmer) and downloaded/verified the app 0.2.47 installer (`~/.local/share/strata/components/.updates/app/Strata.app.tar.gz`, not installed yet; the `/Applications/Strata.app` bundle is still 0.2.40). The CLI at `/Applications/Strata.app/Contents/Resources/control/bin/strata` reports `strata 0.2.47 (build 0.1.99)`. Glimmer GSQ-RCO-IQ3_S launched and served on macOS 27.3.1 (`strata launch --model GSQ-RCO-IQ3_S --family glimmer --context 32k --drafting auto --parallel 1 --tune skip --no-tui --yes --port 8000 --access local`); T13 benchmarks are still pending. Recheck `sw_vers` and run `strata update` again at test time.
+Updated on this Mac on 2026-12-30: `strata update --yes --app` installed Control 0.1.99 and engines 0.1.98 (main) / 0.1.99 (Glimmer) and downloaded/verified the app 0.2.47 installer (`~/.local/share/strata/components/.updates/app/Strata.app.tar.gz`, not installed yet; the `/Applications/Strata.app` bundle is still 0.2.40). The CLI at `/Applications/Strata.app/Contents/Resources/control/bin/strata` reports `strata 0.2.47 (build 0.1.99)`. Glimmer GSQ-RCO-IQ3_S launched and served on macOS 27.3.1 (`strata launch --model GSQ-RCO-IQ3_S --family glimmer --context 32k --drafting auto --parallel 1 --tune skip --no-tui --yes --port 8000 --access local`).
+
+On 2026-12-31 `strata update --yes` moved Control to 0.1.100 (Strata 0.2.48); main engine 0.1.98 and Glimmer engine 0.1.99 were already current in the feed. **T13 ran and closed the same day:** Glimmer GSQ-RCO-IQ3_S served on macOS 27.3.1 with DFlash2 and a 32k fp16 KV cache. At the ~10.7k agent prompt, cold TTFT was **50.284 s** (206 tok/s prefill) vs 22.194 s (468 tok/s) on Splash 1.9.1, cached TTFT 0.349–0.371 s vs 0.24 s, decode **21.6 tok/s** vs 104–108 tok/s, and device memory **29.20 GiB** vs 20.5–20.6 GB. Verdict: engine works but is ~2.3x slower at prefill and ~4.9x slower at decode; not supported as a Splash replacement. Report: [strata-glimmer.md](../benchmarks/results/strata-glimmer.md); raw: [ttft-strata.csv](../benchmarks/results/ttft-strata.csv).
 
 ### Path to run it (T13)
 

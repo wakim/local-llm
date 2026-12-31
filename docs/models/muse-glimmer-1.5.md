@@ -72,6 +72,20 @@ suite quality holds, but speed drops ~2-3x and pass^3 loses one task. Details:
 [magnitude-glimmer-elastic.md](../benchmarks/results/magnitude-glimmer-elastic.md),
 engine notes [magnitude.md](../engines/magnitude.md).
 
+### Strata 0.2.48 (tested in T13, 2026-12-31)
+
+Strata 0.2.48 (Control 0.1.100, Glimmer engine 0.1.99) runs the official
+**GSQ-RCO IQ3_S** GGUF (13 GB) with DFlash2 Q4_K drafter and Q8_0 projector
+(15.5 GB total) on macOS 27.3.1, 32k context, fp16 KV, drafting auto. At the
+~10.7k agent prompt: cold TTFT **50.3 s** (206 tok/s prefill) vs 22.2 s (468
+tok/s) on Splash 1.9.1, cached TTFT 0.35–0.37 s vs 0.24 s, decode **21.6
+tok/s** vs 104–108 tok/s, device memory **29.2 GiB** vs 20.5–20.6 GB.
+The Metal blocker is fixed, but on the M4 Max 48 GB Strata is ~2.3x slower at
+cold prefill and ~4.9x slower at decode with ~9 GB more memory: **not
+supported as a Splash replacement**. Details:
+[strata-glimmer.md](../benchmarks/results/strata-glimmer.md); engine notes
+[strata.md](../engines/strata.md).
+
 ### oMLX (fallback / alternative)
 
 Minimum oMLX >= 0.8.7. Example `model_settings.json` from the model author (replace `<dir-name>` and the absolute draft path):

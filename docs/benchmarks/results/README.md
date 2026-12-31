@@ -120,6 +120,10 @@ llama.cpp b13806 on the Mac, base `unsloth/Muse-Glimmer-1.5-30B-GGUF` `UD-Q4_K_X
 
 Magnitude 0.3.59 on the Mac, `magnitudedev/Muse-Glimmer-1.5-30B-Magnitude` **EQ4 (Precise)** (13.95 GB + 1.66 GB projector + 1.88 GB DFlash2 drafter), 1M context, sampling temp 1.0 / top_p 0.95 / top_k 64, reasoning_effort low injected by `scripts/magnitude_v1_proxy.py`. Same full tests as the round: hard gates **13/14** (`stability` fails only on Splash `/status`), ToolCall-15 **100/100**, coding-agent-bench v4 **91.0% mean** (871/750/837 of 900), local-agent-evals runner **100%** / briefing 12/12 / shuffle 6/6, real tasks **15/18 (83.3%), pass^3 4/6** (median 184.6 s), vision **15/15**, TTFT 10k **54.4 s** / 64k 416.8 s / 128k 990.4 s / 400k **4,893.6 s** with decode ~15–20 tok/s at 64–128k and 8–10 tok/s at 400k. Verdict: not supported as a Splash replacement (quality parity/edge, 2–3× slower, pass^3 4/6 vs 5/6). Full report: [magnitude-glimmer-elastic.md](magnitude-glimmer-elastic.md); engine: [magnitude.md](../../engines/magnitude.md); raw files: `hard-gates-magnitude-eq4.json`, `toolcall15-magnitude-eq4.json`, `coding-agent-bench-magnitude-eq4_r1..3.json`, `local-agent-evals-*-magnitude-eq4.json`, `real-tasks-magnitude-eq4.jsonl`, `ttft-magnitude-glimmer.csv`, `vision-magnitude-eq4.json`.
 
+## Strata 0.2.48 for Muse Glimmer 1.5 30B - T13 experiment (2026-12-31)
+
+Strata 0.2.48 (Control 0.1.100, Glimmer engine 0.1.99) on the Mac, official Glimmer **GSQ-RCO IQ3_S** GGUF (13 GB) + DFlash2 Q4_K drafter (1.5 GB) + Q8_0 projector (1.9 GB), 32k context, fp16 KV, parallel 1, drafting auto, sampling temp 1.0 / top_p 0.95 / top_k 64. At the ~10.7k agent prompt (`agent-13150`, 10,338 tokens): cold TTFT **50.284 s** (206 tok/s prefill), cached 0.35–0.37 s, decode **21.6 tok/s**, device memory **29.2 GiB** (engine log; no `/status`). Splash 1.9.1 baseline: 22.194 s (468 tok/s), 0.24 s, 104–108 tok/s, 20.5–20.6 GB. Verdict: the Metal blocker is fixed and Strata serves Glimmer on macOS 27.3.1, but it is ~2.3x slower at cold prefill and ~4.9x slower at decode with ~9 GB more memory; **not supported as a Splash replacement**. Full report: [strata-glimmer.md](strata-glimmer.md); engine notes: [strata.md](../../engines/strata.md); raw: [ttft-strata.csv](ttft-strata.csv).
+
 ## Result files
 
 | File | What it records |
@@ -151,6 +155,8 @@ Magnitude 0.3.59 on the Mac, `magnitudedev/Muse-Glimmer-1.5-30B-Magnitude` **EQ4
 | `real-tasks-qwen4.jsonl` | Raw per-trial results of the 6 own real tasks for Qwen4-35B-A3B |
 | `magnitude-glimmer-elastic.md` | Magnitude Elastic EQ4 (T25) full report, raw files and verdict |
 | `ttft-magnitude-glimmer.csv` | TTFT/decode for Magnitude EQ4, 1k to 400k (T25) |
+| `strata-glimmer.md` | Strata 0.2.48 vs Splash for Muse Glimmer 1.5 (T13) report and verdict |
+| `ttft-strata.csv` | TTFT/decode for Strata 0.2.48, ~10.7k agent prompt (T13) |
 
 ## Measurement checklist
 
