@@ -86,3 +86,13 @@ not advance** under the pre-declared T26 rule (runner 66.7% < 80%).
 Report: [screening-agnes-31-flash.md](../benchmarks/results/screening-agnes-31-flash.md).
 [Plan](../plans/2026-12-31-agnes-31-flash.md), issue
 [#31](https://github.com/wakim/local-llm/issues/31).
+
+Follow-up (2026-12-31): the runner 0/10 was thinking-budget starvation at the
+runner's 2,048-token cap. With the server started with `--reasoning-budget
+1024` and the standard runner (`--think true`) the runner scored **96.7%
+Unattended Ready** (9/10 -> 9/10); `--reasoning off` + `--think false` gave
+66.7% (9/10 -> 0/10, no starvation); a self-heal budget of 8,192 gave Turn 2
+9, 10, 9 /10 over 3 trials. See
+[runner-thinking-budget.md](../benchmarks/results/runner-thinking-budget.md).
+The pre-declared T29 verdict is unchanged until a full re-screen with amended
+flags.

@@ -284,6 +284,14 @@ Nanbeige4.3-33B (outside the round) have no composite.
 | Inkling 2 Mini | 11/18 = 61.1% | 93 / 77.1% / 91.5% → 87.19% | 37.01 s mean (fastest, 100%) | **76.71** |
 | Qwen4-35B-A3B | 6/18 = 33.3% | 93 / 62.2% / 66.7% → 73.96% | 95.13 s mean (38.9% of fastest) | **46.63** |
 
+\* **Correction 2026-12-31:** the Qwen4 Splash runner 66.7% was a configuration
+artifact (`--reasoning-effort low` on Splash does not honor per-request
+`enable_thinking: false`, so the self-healing turns starved at 2,048 tokens).
+With `--thinking-token-budget 1024` + `--think true` or `--reasoning-effort
+none` + `--think false` the runner scores 100%; recalculated suites average
+85.07% and composite ~49.95 (was 46.63); ranking unchanged. See
+[runner-thinking-budget.md](runner-thinking-budget.md).
+
 Glimmer leads Inkling by 5.1 points, above the 1-2 point tie threshold, so the
 time tie-breaker is not needed. Sensitivity: median instead of mean time gives
 Glimmer 79.61 / Inkling 76.71 / Qwen4 47.76; pass^3 instead of per-trial real
@@ -297,7 +305,7 @@ Raw results side by side:
 | Hard gates | 14/14 | 14/14 | 14/14 | 13/14 (stability: oMLX `/status`) | 12/13 (stability: oMLX `/status`; 128k needle not run) |
 | ToolCall-15 | 93/100 | 93/100 | 93/100 | 70/100 | **100/100** |
 | coding-agent-bench v4 | 88.3% mean (3 runs) | 77.1% mean (3 runs) | 62.2% mean (3 runs) | 59.9% mean (3 runs) | not run |
-| local-agent-evals runner | 93.3% | 91.5% | 66.7% | 73.7% | not run |
+| local-agent-evals runner | 93.3% | 91.5% | 66.7%* | 73.7% | not run |
 | briefing / shuffle | 12/12 / 6/6 | 12/12 / 6/6 | 11/12 / 6/6 | 6/12 / 0/6 | not run |
 | Own real tasks (3 trials) | 15/18 (83.3%) | 11/18 (61.1%) | 6/18 (33.3%) | stopped | RT-01, 1 trial: failed, timeout 900 s |
 | Vision smoke test | 15/15 | 15/15 | 15/15 | n/a (text only) | n/a (text only) |

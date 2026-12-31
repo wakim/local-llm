@@ -140,6 +140,10 @@ First real screening report with `scripts/run_screening.py`: **Qwen4-35B-A3B UD3
 
 **Agnes 3.1 Flash, Preyazz IQ4_XS + mmproj-F16 on llama.cpp b13876**, 131072 context, `--reasoning-effort low --presence-penalty 1.0`, `--think true` for local-agent-evals. **Verdict: does not advance** under the pre-declared T26 rule — **local-agent-evals runner 66.7% (<80)** (tool calling 36/36, math 5/5, self-healing 0/10 starved at 2,048 eval tokens with thinking on). Passing: hard gates **12/13** (`stability` fails on `/status`; 8k/32k screen has 13 gates), ToolCall-15 **93/100** (TC-12), briefing **12/12**, shuffle **6/6** (0 hijacks), real tasks **2/3** (RT-01/RT-03 pass, RT-05 fail), vision **5/5**; TTFT cold 1.4 s (1k) / 7.2 s (5k) / 16.8 s (10k) / 39.2 s (30k), decode ~55–57 tok/s, RSS ~27.3 GB; MTP-2 slower (61.8 vs 62.2 tok/s, 32% acceptance). Report: [screening-agnes-31-flash.md](screening-agnes-31-flash.md); raw: `screening-agnes-31-flash-*.json|csv|jsonl`.
 
+## Runner self-healing starvation — thinking budget (2026-12-31)
+
+Exploratory follow-up after T29 and T17: the `local-agent-evals` runner hardcodes `max_tokens=2048` for the self-healing turns; with thinking on, models spend all 2,048 tokens reasoning and return no code (starved). **Agnes** (llama.cpp `--reasoning-budget 1024`, standard runner, `--think true`): **96.7% Unattended Ready** (9/10 -> 9/10) vs 66.7% baseline starved. `--reasoning off` + `--think false`: 66.7% (9/10 -> 0/10, no starvation). Harness budget 8,192 in the self-heal only (3 trials): 9/10 -> 9, 10, 9 /10 (~97.8% composite). **Qwen4 Splash**: T17 66.7% reproduced with `--reasoning-effort low` + `--think false` (thinking not actually disabled; also `--think true` starves); `--reasoning-effort none` + `--think false` = **100%** (8 -> 10); `--reasoning-effort low --thinking-token-budget 1024` + `--think true` = **100%** (10 -> 10). Recommended rule amendment: declare a server-side thinking budget (llama.cpp `--reasoning-budget N`, Splash `--thinking-token-budget N`) or disable thinking for real; Qwen4 T17 runner corrected to 100% (composite ~49.95, ranking unchanged); Agnes T29 verdict stands until a full re-screen under the amended flags. Report: [runner-thinking-budget.md](runner-thinking-budget.md); raw: `explore-*.json`.
+
 ## Result files
 
 | File | What it records |
@@ -179,6 +183,7 @@ First real screening report with `scripts/run_screening.py`: **Qwen4-35B-A3B UD3
 | `hard-gates-qwen4-ud35.json`, `toolcall15-qwen4-ud35.json`, `real-tasks-qwen4-ud35.jsonl` | T21 raw hard gates, ToolCall-15 and RT-03 results |
 | `screening-qwen4-ud35.md`, `screening-qwen4-ud35-*` | T26 first screening report and raw artifacts (hard gates, ToolCall-15, LAE, TTFT, RT, vision, state) |
 | `screening-agnes-31-flash.md`, `screening-agnes-31-flash-*` | T29 screening report and raw artifacts for Agnes 3.1 Flash (llama.cpp b13876, Preyazz IQ4_XS) |
+| `runner-thinking-budget.md`, `explore-*.json` | 2026-12-31 exploratory runner self-healing/thinking-budget investigation (Agnes llama.cpp, Qwen4 Splash) |
 
 ## Measurement checklist
 

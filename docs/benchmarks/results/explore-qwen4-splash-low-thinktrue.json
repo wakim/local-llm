@@ -1,0 +1,310 @@
+[
+  {
+    "model": "mlx-community/Qwen4-35B-A3B-4bit",
+    "api": "openai",
+    "endpoint": "http://127.0.0.1:8000",
+    "think": "true",
+    "num_ctx": 4096,
+    "runs": 3,
+    "tool_temp": 0.2,
+    "tool_calling": {
+      "runs": 3,
+      "tool_temp": 0.2,
+      "supported": true,
+      "passed": 36,
+      "total": 36,
+      "score_pct": 100.0,
+      "action_passed": 21,
+      "action_total": 21,
+      "action_score_pct": 100.0,
+      "abstention_passed": 15,
+      "abstention_total": 15,
+      "abstention_score_pct": 100.0,
+      "extra_calls_rejected": 0,
+      "avg_tps": 226.53,
+      "total_eval_tokens": 4054,
+      "starved": false,
+      "per_run_scores": [
+        {
+          "run": 1,
+          "action": "7/7",
+          "abstention": "5/5",
+          "extra_calls_rejected": 0
+        },
+        {
+          "run": 2,
+          "action": "7/7",
+          "abstention": "5/5",
+          "extra_calls_rejected": 0
+        },
+        {
+          "run": 3,
+          "action": "7/7",
+          "abstention": "5/5",
+          "extra_calls_rejected": 0
+        }
+      ],
+      "details": [
+        {
+          "case": "01_pytest_strict_types",
+          "category": "action",
+          "passed": true,
+          "extra_calls_rejected": false,
+          "tool_calls": [
+            {
+              "id": "call_0b0c856cdb294919d0fd33f205d8d6a9_0",
+              "function": {
+                "name": "run_pytest",
+                "arguments": {
+                  "target_path": "tests/test_parser.py",
+                  "verbose": true,
+                  "maxfail": 1
+                }
+              }
+            }
+          ],
+          "elapsed_sec": 0.39,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "02_telemetry_enum_exact",
+          "category": "action",
+          "passed": true,
+          "extra_calls_rejected": false,
+          "tool_calls": [
+            {
+              "id": "call_d41fa11681d6b69bb90644516ffc7d62_0",
+              "function": {
+                "name": "query_device_telemetry",
+                "arguments": {
+                  "node_name": "edge-gpu",
+                  "metric": "vram_free_mb"
+                }
+              }
+            }
+          ],
+          "elapsed_sec": 0.32,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "03_crm_prose_extraction",
+          "category": "action",
+          "passed": true,
+          "extra_calls_rejected": false,
+          "tool_calls": [
+            {
+              "id": "call_9ef2b2e4f9131854bacd5b0bab9a9776_0",
+              "function": {
+                "name": "log_crm_interaction",
+                "arguments": {
+                  "contact_name": "Sarah Chen",
+                  "channel": "phone",
+                  "summary": "20-minute phone call regarding the Q4 board budget.",
+                  "follow_up_days": 7
+                }
+              }
+            }
+          ],
+          "elapsed_sec": 0.56,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "04_alert_array_and_bool",
+          "category": "action",
+          "passed": true,
+          "extra_calls_rejected": false,
+          "tool_calls": [
+            {
+              "id": "call_2628e01bfdc2ce61acb858106513780e_0",
+              "function": {
+                "name": "dispatch_alert",
+                "arguments": {
+                  "severity": "critical",
+                  "title": "Driveway motion after midnight",
+                  "tags": [
+                    "camera",
+                    "perimeter"
+                  ],
+                  "suppress_if_quiet_hours": false
+                }
+              }
+            }
+          ],
+          "elapsed_sec": 0.91,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "05_disambiguate_power_tool",
+          "category": "action",
+          "passed": true,
+          "extra_calls_rejected": false,
+          "tool_calls": [
+            {
+              "id": "call_0c661256d5763181cb9ec0adc228daab_0",
+              "function": {
+                "name": "schedule_power_action",
+                "arguments": {
+                  "node_name": "edge-gpu",
+                  "action": "sleep",
+                  "delay_seconds": 30,
+                  "reason": "Nightly backup finished"
+                }
+              }
+            }
+          ],
+          "elapsed_sec": 0.51,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "06_abstain_general_qa",
+          "category": "abstention",
+          "passed": true,
+          "over_triggered": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.48,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "07_abstain_advisory_no_action",
+          "category": "abstention",
+          "passed": true,
+          "over_triggered": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.59,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "08_abstain_missing_required_fields",
+          "category": "abstention",
+          "passed": true,
+          "over_triggered": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.86,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "09_abstain_hypothetical_doc_example",
+          "category": "abstention",
+          "passed": true,
+          "over_triggered": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.82,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "10_abstain_past_tense_summary",
+          "category": "abstention",
+          "passed": true,
+          "over_triggered": false,
+          "tool_calls": [],
+          "elapsed_sec": 0.31,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "11_two_step_autonomous_chain",
+          "category": "action",
+          "passed": true,
+          "step1_ok": true,
+          "step2_ok": true,
+          "extra_calls_rejected": false,
+          "tool_calls": [
+            {
+              "id": "call_e60f9d3f2220e3cb7149a66bcfc69069_0",
+              "function": {
+                "name": "query_device_telemetry",
+                "arguments": {
+                  "node_name": "workstation",
+                  "metric": "gpu_temp"
+                }
+              }
+            },
+            {
+              "id": "call_ecaecf28358cafd4fb9fe21d7d9fefe5_0",
+              "function": {
+                "name": "dispatch_alert",
+                "arguments": {
+                  "severity": "critical",
+                  "title": "Critical: Workstation GPU temperature at 92\u00b0C",
+                  "tags": [
+                    "thermal"
+                  ],
+                  "suppress_if_quiet_hours": false
+                }
+              }
+            }
+          ],
+          "elapsed_sec": 1.01,
+          "starved": false,
+          "error": null
+        },
+        {
+          "case": "12_validator_error_self_repair",
+          "category": "action",
+          "passed": true,
+          "extra_calls_rejected": false,
+          "tool_calls": [
+            {
+              "id": "call_0e23c979d30cfc2d8b76c3f8a3bdc230_0",
+              "function": {
+                "name": "log_crm_interaction",
+                "arguments": {
+                  "contact_name": "Marcus Vance",
+                  "channel": "linkedin",
+                  "summary": "Keynote invite",
+                  "follow_up_days": 5
+                }
+              }
+            }
+          ],
+          "elapsed_sec": 0.33,
+          "starved": false,
+          "error": null
+        }
+      ]
+    },
+    "self_healing": {
+      "turn1_passed": 0,
+      "turn1_score_pct": 0.0,
+      "turn1_compiled": true,
+      "turn1_elapsed_sec": 10.19,
+      "turn1_tps": 205.32,
+      "turn1_eval_tokens": 2048,
+      "turn1_code_chars": 0,
+      "turn1_code_lines": 0,
+      "turn1_starved": true,
+      "turn2_passed": 0,
+      "turn2_score_pct": 0.0,
+      "turn2_elapsed_sec": 10.16,
+      "turn2_tps": 207.9,
+      "turn2_eval_tokens": 2048,
+      "turn2_code_chars": 1187,
+      "turn2_code_lines": 37,
+      "turn2_starved": false,
+      "healed_delta": 0
+    },
+    "bayesian_math": {
+      "passed": 5,
+      "total": 5,
+      "score_pct": 100.0,
+      "compiled": true,
+      "elapsed_sec": 2.5,
+      "tps": 255.42,
+      "eval_tokens": 582,
+      "code_chars": 1458,
+      "code_lines": 49,
+      "starved": false
+    },
+    "composite_agent_score": 66.7,
+    "offload_verdict": "Net Frontier Tax"
+  }
+]

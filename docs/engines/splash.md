@@ -68,6 +68,7 @@ splash serve \
 - Splash uses Meta's sampling defaults (1.0 / 0.95 / 64) when a request sends none; it cannot override sampling sent by a client. Use `--sampling-default temperature=1.0` etc. if your client omits fields.
 - `--reasoning-effort low` pins effort for every Chat/Responses/Messages request (or each request's own value). `none`/`off` disables thinking.
 - Recommended starting point for Glimmer: `--reasoning-effort low` (tuned score 124-125/134 with ~11k quality tokens; `xhigh` costs 5x tokens for similar score).
+- Per-request `enable_thinking: false` (local-agent-evals `--think false`) is not honored while the server pins `--reasoning-effort low`: Qwen4 still reasoned through the 2,048-token cap and returned no code (runner 66.7%). Use `--reasoning-effort none` to genuinely disable thinking, or cap it with `--thinking-token-budget N` (e.g. 1024 makes Qwen4 reach 100% on the runner with `--think true`). See `docs/benchmarks/results/runner-thinking-budget.md`.
 
 ## Caching and prompt reuse
 
