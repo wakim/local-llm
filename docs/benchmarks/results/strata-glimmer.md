@@ -67,7 +67,9 @@ because of the tokenizer.
 Strata 0.2.48 works for Glimmer 1.5 on the M4 Max running macOS 27.3.1, but it
 is far behind Splash 1.9.1 on every metric measured here. **Not supported as a
 replacement for Splash**; T13 is closed with this result. T24 (Qwen4-35B-A3B
-on Strata) stays queued and its scope can be reconsidered given this result.
+on Strata) later closed partial on 2026-12-31 with the same conclusion
+(5.4–8.1x slower cold prefill, 400k extrapolated ~32–40 min); see
+[strata-qwen4.md](strata-qwen4.md).
 
 ```bash
 # On the Mac (after `strata update`), one model at a time:

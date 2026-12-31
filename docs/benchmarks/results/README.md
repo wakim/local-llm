@@ -124,6 +124,10 @@ Magnitude 0.3.59 on the Mac, `magnitudedev/Muse-Glimmer-1.5-30B-Magnitude` **EQ4
 
 Strata 0.2.48 (Control 0.1.100, Glimmer engine 0.1.99) on the Mac, official Glimmer **GSQ-RCO IQ3_S** GGUF (13 GB) + DFlash2 Q4_K drafter (1.5 GB) + Q8_0 projector (1.9 GB), 32k context, fp16 KV, parallel 1, drafting auto, sampling temp 1.0 / top_p 0.95 / top_k 64. At the ~10.7k agent prompt (`agent-13150`, 10,338 tokens): cold TTFT **50.284 s** (206 tok/s prefill), cached 0.35–0.37 s, decode **21.6 tok/s**, device memory **29.2 GiB** (engine log; no `/status`). Splash 1.9.1 baseline: 22.194 s (468 tok/s), 0.24 s, 104–108 tok/s, 20.5–20.6 GB. Verdict: the Metal blocker is fixed and Strata serves Glimmer on macOS 27.3.1, but it is ~2.3x slower at cold prefill and ~4.9x slower at decode with ~9 GB more memory; **not supported as a Splash replacement**. Full report: [strata-glimmer.md](strata-glimmer.md); engine notes: [strata.md](../../engines/strata.md); raw: [ttft-strata.csv](ttft-strata.csv).
 
+## Strata 0.2.48 for Qwen4-35B-A3B Balanced - T24 experiment, partial (2026-12-31)
+
+Strata 0.2.48 (Control 0.1.100, Qwen4 engine 0.1.100) on the Mac, official **Balanced** package (23 GB `.strata` + 11 GB PLE-Q4 + MTP + Vision, ~35 GB), 512k context, fresh server restart per size, sampling temp 1.0 / top_p 0.95 / top_k 20 (thinking), MTP drafting, loop off. Measured 1k–64k: cold TTFT **3.709 s** (1k, 1121 tok) / 14.837 s (5k) / **33.627 s** (10k) / 106.832 s (30k) / **292.833 s** (64k) vs Splash T17 0.681 / 2.628 / 5.705 / 13.177 / 38.928 s (**5.4–8.1× slower**); decode **55–102 tok/s** vs 128–190; cached TTFT 0.06–0.15 s (equal-or-better); GPU working set 30.3–36.0 of 37.4 GiB vs Splash 21.5–21.8 GB. First-ever cold run at 1k took 23.254 s including a one-time 19.17 s Metal prompt-kernel compile. Engine warned 0/10240 expert slots resident at 512k context (experts from SSD). **400k extrapolated to ~1,900–2,400 s (32–40 min) vs Splash 297.9 s** (128k run cancelled, 400k not run); hard gates, ToolCall-15 and real task skipped at user request. Verdict: works, but **not supported as a Splash replacement for Qwen4**. Full report: [strata-qwen4.md](strata-qwen4.md); raw: [ttft-strata.csv](ttft-strata.csv) (Qwen4 rows).
+
 ## Result files
 
 | File | What it records |
@@ -156,7 +160,8 @@ Strata 0.2.48 (Control 0.1.100, Glimmer engine 0.1.99) on the Mac, official Glim
 | `magnitude-glimmer-elastic.md` | Magnitude Elastic EQ4 (T25) full report, raw files and verdict |
 | `ttft-magnitude-glimmer.csv` | TTFT/decode for Magnitude EQ4, 1k to 400k (T25) |
 | `strata-glimmer.md` | Strata 0.2.48 vs Splash for Muse Glimmer 1.5 (T13) report and verdict |
-| `ttft-strata.csv` | TTFT/decode for Strata 0.2.48, ~10.7k agent prompt (T13) |
+| `ttft-strata.csv` | TTFT/decode for Strata 0.2.48: Glimmer ~10.7k (T13) and Qwen4 1k–64k Balanced (T24) |
+| `strata-qwen4.md` | Strata 0.2.48 vs Splash for Qwen4-35B-A3B Balanced (T24 partial + 400k extrapolation) |
 
 ## Measurement checklist
 
