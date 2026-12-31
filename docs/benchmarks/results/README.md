@@ -128,6 +128,10 @@ Strata 0.2.48 (Control 0.1.100, Glimmer engine 0.1.99) on the Mac, official Glim
 
 Strata 0.2.48 (Control 0.1.100, Qwen4 engine 0.1.100) on the Mac, official **Balanced** package (23 GB `.strata` + 11 GB PLE-Q4 + MTP + Vision, ~35 GB), 512k context, fresh server restart per size, sampling temp 1.0 / top_p 0.95 / top_k 20 (thinking), MTP drafting, loop off. Measured 1k–64k: cold TTFT **3.709 s** (1k, 1121 tok) / 14.837 s (5k) / **33.627 s** (10k) / 106.832 s (30k) / **292.833 s** (64k) vs Splash T17 0.681 / 2.628 / 5.705 / 13.177 / 38.928 s (**5.4–8.1× slower**); decode **55–102 tok/s** vs 128–190; cached TTFT 0.06–0.15 s (equal-or-better); GPU working set 30.3–36.0 of 37.4 GiB vs Splash 21.5–21.8 GB. First-ever cold run at 1k took 23.254 s including a one-time 19.17 s Metal prompt-kernel compile. Engine warned 0/10240 expert slots resident at 512k context (experts from SSD). **400k extrapolated to ~1,900–2,400 s (32–40 min) vs Splash 297.9 s** (128k run cancelled, 400k not run); hard gates, ToolCall-15 and real task skipped at user request. Verdict: works, but **not supported as a Splash replacement for Qwen4**. Full report: [strata-qwen4.md](strata-qwen4.md); raw: [ttft-strata.csv](ttft-strata.csv) (Qwen4 rows).
 
+## Qwen4-35B-A3B Unsloth Dynamic v3.5 UD-Q3_K_XL on llama.cpp - T21 experiment (2026-12-31)
+
+llama.cpp **b13806** (commit 333ab2e26) on the Mac, **unsloth/Qwen4-35B-A3B-GGUF** **UD-Q3_K_XL** (2 shards, **30.9 GB**; mmproj-F16 downloaded but not loaded), `-c 196608 -ctk q8_0 -ctv q8_0 --jinja --reasoning-effort low --reasoning-format deepseek --temp 1.0 --top-p 0.95 --top-k 20 -np 1`. 1k chat TTFT **1.681 s fresh-load** (667 tok/s; 1.127 s after warm-up) vs Splash T17 0.681 s, cached 0.079–0.096 s (equal), decode **72–73 tok/s** vs 145–187, RSS **33.4 GB** vs 21.5 GB. Hard gates **13/14** (only `stability` fails on llama.cpp `/status` 404; first pass at 131k context missed `needle_128k` because the prompt is 142,540 tokens; at 196k context it passed in 206 s), **ToolCall-15 100/100** (30/30, vs Splash Qwen4 93/100), **RT-03 pass** (1/1, 83.9 s, 4/4 hidden tests). Verdict: UD3.5 works on llama.cpp with strong quality smoke, but is ~1.7–2.5× slower at prefill and ~2× at decode with ~12 GB more RSS; no basis to replace the Splash Qwen4 build. Full report: [gguf-qwen4-ud35.md](gguf-qwen4-ud35.md); raw: [ttft-qwen4-ud35.csv](ttft-qwen4-ud35.csv), [hard-gates-qwen4-ud35.json](hard-gates-qwen4-ud35.json), [toolcall15-qwen4-ud35.json](toolcall15-qwen4-ud35.json), [real-tasks-qwen4-ud35.jsonl](real-tasks-qwen4-ud35.jsonl).
+
 ## Result files
 
 | File | What it records |
@@ -162,6 +166,9 @@ Strata 0.2.48 (Control 0.1.100, Qwen4 engine 0.1.100) on the Mac, official **Bal
 | `strata-glimmer.md` | Strata 0.2.48 vs Splash for Muse Glimmer 1.5 (T13) report and verdict |
 | `ttft-strata.csv` | TTFT/decode for Strata 0.2.48: Glimmer ~10.7k (T13) and Qwen4 1k–64k Balanced (T24) |
 | `strata-qwen4.md` | Strata 0.2.48 vs Splash for Qwen4-35B-A3B Balanced (T24 partial + 400k extrapolation) |
+| `gguf-qwen4-ud35.md` | Qwen4-35B-A3B Unsloth UD3.5 UD-Q3_K_XL on llama.cpp (T21 report) |
+| `ttft-qwen4-ud35.csv` | 1k chat TTFT/decode for UD-Q3_K_XL on llama.cpp (T21) |
+| `hard-gates-qwen4-ud35.json`, `toolcall15-qwen4-ud35.json`, `real-tasks-qwen4-ud35.jsonl` | T21 raw hard gates, ToolCall-15 and RT-03 results |
 
 ## Measurement checklist
 
